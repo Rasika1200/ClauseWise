@@ -1,0 +1,79 @@
+name: Keep live demo awake
+
+# Streamlit Community Cloud puts apps to sleep after ~12 hours without visitors.
+# This opens the app in a real (headless) browser every 3 hours, clicks the
+# "wake up" button if the app is asleep, and fails loudly if it doesn't come up,
+# so GitHub emails you before a recruiter finds it broken.
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # every 3 hours, at :17
+  workflow_dispatch:          # "Run workflow" button for a manual check
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install headless browser
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+
+      - name: Visit the app (and wake it if asleep)
+        env:
+          APP_URL: https://clausewise-rasika.streamlit.app
+        run: |
+          python - <<'EOF'
+          import os, sys, time
+          from playwright.sync_api import sync_playwright
+
+          url = os.environ["APP_URL"]
+          READY_TEXT = "Load Demo Contract"   # appears only once the app itself has rendered
+
+          def app_ready(page):
+              for frame in page.frames:
+                  try:
+                      if frame.get_by_text(READY_TEXT).count() > 0:
+                          return True
+                  except Exception:
+                      pass
+              return False
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page(viewport={"width": 1280, "height": 900})
+              page.goto(url, wait_until="domcontentloaded", timeout=120_000)
+              page.wait_for_timeout(15_000)
+
+              wake = page.get_by_role("button", name="Yes, get this app back up!")
+              if wake.count() > 0:
+                  print("App was asleep, waking it up...")
+                  wake.click()
+
+              deadline = time.time() + 8 * 60
+              while time.time() < deadline:
+                  if app_ready(page):
+                      print("App is up.")
+                      page.wait_for_timeout(20_000)   # stay connected briefly so the visit counts
+                      browser.close()
+                      sys.exit(0)
+                  page.wait_for_timeout(10_000)
+
+              page.screenshot(path="not-ready.png", full_page=True)
+              browser.close()
+              print("App did not come up within 8 minutes.")
+              sys.exit(1)
+          EOF
+
+      - name: Save screenshot if it failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: not-ready-screenshot
+          path: not-ready.png
+          if-no-files-found: ignore
