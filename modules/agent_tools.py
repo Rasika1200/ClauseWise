@@ -20,7 +20,7 @@ from modules.grounding import check_quote, norm
 
 PLAYBOOK_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "playbooks")
 SEVERITIES = ("high", "medium", "low")
-SEARCH_CHARS = 700       # per retrieved passage returned to the LLM
+SEARCH_CHARS = 500       # per retrieved passage returned to the LLM
 MAX_TEXT_CHARS = 2000    # clause text accepted by compare_to_playbook
 
 
@@ -95,11 +95,15 @@ def _bm25_fallback(ctx: AgentContext, query: str, k: int) -> List[Dict]:
     return [{"text": ctx.chunk_texts[i], "metadata": {}} for i in order if overlap[i] > 0][:k]
 
 
-def search_contract(ctx: AgentContext, query: str, k: int = 4) -> Dict:
+def search_contract(ctx: AgentContext, query: str, k: int = 3) -> Dict:
     """Hybrid RAG (dense + BM25, RRF, re-rank) over this contract, as used by the Q&A page."""
     query = (query or "").strip()
     if not query:
         return {"error": "query is empty"}
+    try:
+        k = min(max(int(k), 3), 5)        # the model sometimes asks for k=1, which hides relevant passages
+    except (TypeError, ValueError):
+        k = 3
     passages, method = [], "hybrid"
     try:
         from modules.rag_pipeline import rag_retrieve_and_assemble
@@ -109,13 +113,37 @@ def search_contract(ctx: AgentContext, query: str, k: int = 4) -> Dict:
         print(f"search_contract: hybrid retrieval failed ({e}); using BM25 over chunks.")
     if not passages:
         passages, method = _bm25_fallback(ctx, query, k), "bm25"
-    return {
+    out = {
         "query": query,
         "method": method,
         "passages": [{"n": i + 1,
                       "clause_type": (p.get("metadata") or {}).get("clause_type", ""),
+                      "red_flags": _pattern_hits(ctx, p["text"]),
                       "text": p["text"][:SEARCH_CHARS]} for i, p in enumerate(passages)],
     }
+    recorded = {f["playbook_issue"] for f in ctx.findings}
+    flagged = sorted({k for p in out["passages"] for k in p["red_flags"]} - recorded)
+    if flagged:
+        out["hint"] = (f"These passages contain wording linked to: {', '.join(flagged)}. If one of them hurts the "
+                       f"{ctx.playbook['sides'][ctx.side]}, call record_finding now with an exact sentence from it.")
+    return out
+
+
+def _pattern_hits(ctx: AgentContext, text: str) -> List[str]:
+    """Playbook issues (for this side) whose red-flag patterns appear in the text."""
+    return [i["key"] for i in side_issues(ctx.playbook, ctx.side)
+            if any(re.search(p, text or "", re.I) for p in i["patterns"])]
+
+
+def closest_sentences(ctx: AgentContext, quote: str, n: int = 2, max_chars: int = 300) -> List[str]:
+    """The contract sentences that share the most words with a (rejected) quote, to copy from."""
+    tok = lambda t: set(re.findall(r"[a-z0-9]{3,}", t.lower()))
+    want = tok(quote)
+    if not want:
+        return []
+    sentences = [s.strip() for s in re.split(r"(?<=[.;:])\s+", re.sub(r"\s+", " ", ctx.full_text)) if len(s.split()) >= 5]
+    ranked = sorted(sentences, key=lambda s: len(want & tok(s)), reverse=True)
+    return [s[:max_chars] for s in ranked[:n] if want & tok(s)]
 
 
 def get_key_terms(ctx: AgentContext, doc_type: Optional[str] = None) -> Dict:
@@ -147,8 +175,7 @@ def compare_to_playbook(ctx: AgentContext, clause_type: str, text: str) -> Dict:
     """
     text = (text or "")[:MAX_TEXT_CHARS]
     candidates = _match_issues(ctx, clause_type)
-    hits = [i["key"] for i in side_issues(ctx.playbook, ctx.side)
-            if any(re.search(p, text, re.I) for p in i["patterns"])]
+    hits = _pattern_hits(ctx, text)
     if not candidates:
         candidates = [i for i in side_issues(ctx.playbook, ctx.side) if i["key"] in hits]
     return {
@@ -176,9 +203,13 @@ def record_finding(ctx: AgentContext, playbook_issue: str, quote: str, severity:
         severity = "medium"
     grounding = check_quote(quote, ctx._text_norm)
     if grounding["status"] not in ("verbatim", "near_verbatim"):
-        reason = ("Quote is too short; copy at least one full sentence." if grounding["status"] == "too_short"
-                  else "Quote was not found in the contract. Copy the exact words from a search result.")
-        return {"accepted": False, "reason": reason, "grounding": grounding}
+        if grounding["status"] == "too_short":
+            return {"accepted": False, "reason": "Quote is too short; copy at least one full sentence.",
+                    "grounding": grounding}
+        return {"accepted": False, "grounding": grounding,
+                "reason": "Quote was not found in the contract. Do not quote from memory. If the contract has "
+                          "this issue, copy exact words from one of these sentences; otherwise move on.",
+                "closest_contract_sentences": closest_sentences(ctx, quote)}
     if any(f["playbook_issue"] == playbook_issue and norm(f["quote"]) == norm(quote) for f in ctx.findings):
         return {"accepted": False, "reason": "Duplicate finding (same issue and quote)."}
     finding = {"id": f"F{len(ctx.findings) + 1}", "playbook_issue": playbook_issue, "label": issue["label"],
@@ -269,7 +300,7 @@ def _fn(name: str, description: str, properties: Dict, required: List[str]) -> D
 
 def review_tool_schemas(ctx: AgentContext) -> List[Dict]:
     return [
-        _fn("search_contract", "Search this contract for passages about a topic. Returns up to 4 passages.",
+        _fn("search_contract", "Search this contract for passages about a topic. Returns up to 3 passages.",
             {"query": {"type": "string", "description": "What to look for, e.g. 'limitation of liability cap'"}},
             ["query"]),
         _fn("get_key_terms", "Get the key-terms checklist for this contract (value, favorable/standard/unfavorable, quote).",
@@ -321,9 +352,13 @@ def run_tool(ctx: AgentContext, name: str, arguments: Dict) -> Dict:
     fn = TOOLS.get(name)
     if fn is None:
         return {"error": f"Unknown tool '{name}'."}
+    import inspect
+    params = [p for p in inspect.signature(fn).parameters if p != "ctx"]
+    # Models sometimes add arguments a tool doesn't take (e.g. doc_type on search_contract): ignore them
+    arguments = {k: v for k, v in (arguments or {}).items() if k in params}
     try:
-        return fn(ctx, **(arguments or {}))
+        return fn(ctx, **arguments)
     except TypeError as e:
-        return {"error": f"Bad arguments for {name}: {e}"}
+        return {"error": f"Bad arguments for {name}: {e}. Its parameters are: {', '.join(params)}."}
     except Exception as e:
         return {"error": f"{name} failed: {e}"}

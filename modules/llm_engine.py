@@ -66,6 +66,7 @@ def _groq_create(kwargs: dict, json_mode: bool = False):
     One Groq chat completion with the shared retry policy:
     - rate limit (free-tier TPM): wait as long as Groq asks (capped at 20s), up to 3 retries
     - model rejects reasoning_effort / JSON mode: drop that option and retry
+    - Groq 400 "tool_use_failed" (the model wrote malformed tool-call JSON): sample again
     Returns the raw Groq response; raises the last error if every attempt fails.
     """
     from groq import Groq
@@ -87,6 +88,9 @@ def _groq_create(kwargs: dict, json_mode: bool = False):
             msg = str(err).lower()
             if _is_rate_limit(err) and attempt < 3:
                 time.sleep(min(_retry_after_seconds(err), 20.0))
+            elif ("tool_use_failed" in msg or "failed to parse tool call" in msg) and attempt < 3:
+                # At temperature 0 a retry tends to repeat the same bad output, so resample warmer
+                kwargs["temperature"] = max(float(kwargs.get("temperature") or 0.0), 0.7)
             elif "reasoning_effort" in msg and "reasoning_effort" in kwargs:
                 kwargs.pop("reasoning_effort", None)
             elif "response_format" in kwargs and json_mode:

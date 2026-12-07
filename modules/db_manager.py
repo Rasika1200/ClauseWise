@@ -83,6 +83,25 @@ def init_db():
             logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
         """)
+        # 5. agent_runs (Negotiation Agent: one row per run, trace as JSON)
+        conn.execute("""
+        CREATE TABLE IF NOT EXISTS agent_runs (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            run_id TEXT,
+            contract_name TEXT,
+            doc_type TEXT,
+            side TEXT,
+            status TEXT,
+            steps INTEGER,
+            tokens INTEGER,
+            seconds REAL,
+            findings INTEGER,
+            approved INTEGER,
+            redlines INTEGER,
+            trace TEXT,
+            logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+        """)
         conn.commit()
     finally:
         conn.close()
@@ -336,3 +355,20 @@ if __name__ == "__main__":
     assert metrics["accepted"] >= 1, "Feedback metrics calculation issue!"
 
     print("db_manager verification passed")
+
+
+def save_agent_run(run_id: str, contract_name: str, doc_type: str, side: str, status: str,
+                   steps: int, tokens: int, seconds: float, findings: int, approved: int,
+                   redlines: int, trace: List[Dict[str, Any]]):
+    """Log one Negotiation Agent run (its step-by-step trace is stored as JSON)."""
+    conn = get_connection()
+    try:
+        conn.execute("""
+        INSERT INTO agent_runs (run_id, contract_name, doc_type, side, status, steps, tokens, seconds,
+                                findings, approved, redlines, trace)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (run_id, contract_name, doc_type, side, status, steps, tokens, round(seconds, 2),
+              findings, approved, redlines, json.dumps(trace, default=str)))
+        conn.commit()
+    finally:
+        conn.close()

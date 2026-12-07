@@ -90,3 +90,12 @@ def test_call_llm_still_uses_groq_with_retry(fake_groq):
     assert llm_engine.call_llm("hi", json_mode=True) == '{"ok": true}'
     assert fake_groq.calls[1]["response_format"] == {"type": "json_object"}
     assert llm_engine.LAST_LLM_ERROR == ""
+
+
+def test_malformed_tool_call_from_model_is_resampled(fake_groq):
+    fake_groq.script = [Exception("Error code: 400 - {'error': {'message': 'Failed to parse tool call arguments as JSON', "
+                                  "'code': 'tool_use_failed'}}"),
+                        _response(tool_calls=[_tool_call("search_contract", '{"query": "x"}')])]
+    out = llm_engine.call_llm_tools([], tools=[])
+    assert out["tool_calls"][0]["name"] == "search_contract" and len(fake_groq.calls) == 2
+    assert fake_groq.calls[1]["temperature"] >= 0.7                 # resampled, not a deterministic repeat

@@ -45,7 +45,7 @@ def test_search_contract_uses_hybrid_rag(ctx, mocker):
     rag = mocker.patch("modules.rag_pipeline.rag_retrieve_and_assemble",
                        return_value=("ctx", [{"text": "x" * 2000, "metadata": {"clause_type": "liability"}}]))
     out = T.search_contract(ctx, "liability cap")
-    rag.assert_called_once_with(query="liability cap", top_k=4, filter_source_file="test.pdf")
+    rag.assert_called_once_with(query="liability cap", top_k=3, filter_source_file="test.pdf")
     assert out["method"] == "hybrid"
     assert len(out["passages"][0]["text"]) == T.SEARCH_CHARS
     assert out["passages"][0]["clause_type"] == "liability"
@@ -159,7 +159,13 @@ def test_schemas_constrain_issue_keys_to_our_side(ctx):
 
 def test_run_tool_reports_errors_instead_of_raising(ctx):
     assert "Unknown tool" in T.run_tool(ctx, "delete_everything", {})["error"]
-    assert "Bad arguments" in T.run_tool(ctx, "search_contract", {"q": "x"})["error"]
+    assert "Its parameters are: query, k" in T.run_tool(ctx, "search_contract", {"q": "x"})["error"]
+
+
+def test_run_tool_ignores_extra_arguments(ctx, mocker):
+    mocker.patch("modules.rag_pipeline.rag_retrieve_and_assemble", return_value=("", []))
+    out = T.run_tool(ctx, "search_contract", {"query": "renew", "doc_type": "commercial"})
+    assert "error" not in out
 
 
 # ── token meter ──────────────────────────────────────────────────────────────
@@ -179,3 +185,24 @@ def test_usage_meter_counts_calls_made_inside_tools(monkeypatch):
         llm_engine.call_llm("a")
         llm_engine.call_llm("b")
     assert m == {"prompt_tokens": 200, "completion_tokens": 40, "total_tokens": 240, "calls": 2}
+
+
+# ── hints that help the agent recover ────────────────────────────────────────
+def test_search_marks_red_flags(ctx, mocker):
+    mocker.patch("modules.rag_pipeline.rag_retrieve_and_assemble", return_value=("", []))
+    out = T.search_contract(ctx, "automatically renew successive terms")
+    assert "auto_renewal" in out["passages"][0]["red_flags"]
+
+
+def test_rejected_quote_comes_back_with_real_sentences(ctx):
+    out = T.record_finding(ctx, "minimum_commitment",
+                           "Customer shall purchase a minimum of 50,000 units with a shortfall payment", "high", "x")
+    assert out["accepted"] is False
+    assert any("not less than 10,000 units" in s for s in out["closest_contract_sentences"])
+
+
+def test_search_hints_at_unrecorded_red_flags(ctx, mocker):
+    mocker.patch("modules.rag_pipeline.rag_retrieve_and_assemble", return_value=("", []))
+    assert "auto_renewal" in T.search_contract(ctx, "automatically renew successive terms")["hint"]
+    T.record_finding(ctx, "auto_renewal", "shall automatically renew for successive one-year terms", "medium", "x")
+    assert "auto_renewal" not in T.search_contract(ctx, "automatically renew successive terms").get("hint", "")
