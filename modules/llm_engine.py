@@ -61,12 +61,65 @@ def _retry_after_seconds(err: Exception, default: float = 6.0) -> float:
     return default
 
 
+def _failed_generation(err) -> str:
+    """The model output Groq rejected (400 tool_use_failed), if the error carries it."""
+    body = getattr(err, "body", None)
+    if isinstance(body, dict):
+        gen = (body.get("error") or {}).get("failed_generation")
+        if isinstance(gen, str):
+            return gen
+    m = re.search(r"'failed_generation': '(.*)'\}\}?\s*$", str(err), re.S)
+    return m.group(1) if m else ""
+
+
+def _salvage_tool_call(err, kwargs: dict):
+    """
+    gpt-oss-20b sometimes writes a tool call with a broken trailing argument, e.g.
+    {"name": "search_contract", "arguments": {"query":"liability cap",""}"}, and Groq rejects the
+    whole turn. The tool name and real arguments are intact, so repair them instead of failing.
+    Returns a response-like object, or None if the output can't be repaired safely.
+    """
+    from types import SimpleNamespace
+    text = _failed_generation(err)
+    names = {t.get("function", {}).get("name") for t in kwargs.get("tools") or []}
+    m = re.search(r'"name"\s*:\s*"([\w-]+)"', text)
+    if not m or m.group(1) not in names:
+        return None
+    args = None
+    a = re.search(r'"arguments"\s*:\s*', text)
+    if a:
+        start = text.find("{", a.end())
+        for j in [i for i, ch in enumerate(text) if ch == "}" and i > start >= 0]:
+            cand = text[start:j + 1]
+            cand = re.sub(r',\s*"[^"]*"\s*(?=})', "", cand)      # dangling key with no value
+            cand = re.sub(r",\s*(?=})", "", cand)                  # trailing comma
+            try:
+                parsed = json.loads(cand)
+            except Exception:
+                continue
+            if isinstance(parsed, dict):
+                args = parsed
+                break
+    if args is None:
+        return None
+    est_prompt = len(json.dumps(kwargs.get("messages", ""))) // 4 + len(json.dumps(kwargs.get("tools", ""))) // 4
+    est_completion = max(len(text) // 4, 1)
+    call = SimpleNamespace(id=f"salvaged_{abs(hash(text)) % 10**8}",
+                           function=SimpleNamespace(name=m.group(1), arguments=json.dumps(args)))
+    return SimpleNamespace(
+        choices=[SimpleNamespace(message=SimpleNamespace(content="", tool_calls=[call]))],
+        usage=SimpleNamespace(prompt_tokens=est_prompt, completion_tokens=est_completion,
+                              total_tokens=est_prompt + est_completion),
+        salvaged=True)
+
+
 def _groq_create(kwargs: dict, json_mode: bool = False):
     """
     One Groq chat completion with the shared retry policy:
     - rate limit (free-tier TPM): wait as long as Groq asks (capped at 20s), up to 3 retries
     - model rejects reasoning_effort / JSON mode: drop that option and retry
-    - Groq 400 "tool_use_failed" (the model wrote malformed tool-call JSON): sample again
+    - Groq 400 "tool_use_failed" (the model wrote malformed tool-call JSON): repair the call from
+      the rejected output if possible (tool turns only), otherwise sample again at a higher temperature
     Returns the raw Groq response; raises the last error if every attempt fails.
     """
     from groq import Groq
@@ -88,6 +141,10 @@ def _groq_create(kwargs: dict, json_mode: bool = False):
             msg = str(err).lower()
             if _is_rate_limit(err) and attempt < 3:
                 time.sleep(min(_retry_after_seconds(err), 20.0))
+            elif ("tool_use_failed" in msg or "failed to parse tool call" in msg) and kwargs.get("tools") \
+                    and (salvaged := _salvage_tool_call(err, kwargs)) is not None:
+                _record_usage(salvaged)                       # estimated: Groq reports no usage for it
+                return salvaged
             elif ("tool_use_failed" in msg or "failed to parse tool call" in msg) and attempt < 3:
                 # At temperature 0 a retry tends to repeat the same bad output, so resample warmer
                 kwargs["temperature"] = max(float(kwargs.get("temperature") or 0.0), 0.7)
@@ -211,7 +268,8 @@ def call_llm_tools(messages: List[Dict], tools: List[Dict], tool_choice="auto",
         assistant["tool_calls"] = [{"id": c["id"], "type": "function",
                                     "function": {"name": c["name"], "arguments": c["raw_arguments"]}}
                                    for c in calls]
-    return {"content": content, "tool_calls": calls, "usage": usage_d, "message": assistant}
+    return {"content": content, "tool_calls": calls, "usage": usage_d, "message": assistant,
+            "salvaged": bool(getattr(response, "salvaged", False))}
 
 
 # ── Safe JSON parsing ─────────────────────────────────────────────────────────

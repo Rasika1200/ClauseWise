@@ -152,6 +152,8 @@ def score_run(sc, res):
                                    if f["playbook_issue"] in tp and _evidence_match(f["quote"], sc["expected"][f["playbook_issue"]])),
         "record_attempts": len(records), "quote_checked": len(quote_checked), "quote_ok": len(quote_ok),
         "tool_calls": len(tools), "invalid_calls": len(invalid),
+        "llm_turns": sum(1 for e in trace if e.get("kind") == "plan"),
+        "repaired_turns": sum(1 for e in trace if e.get("kind") == "plan" and e.get("salvaged")),
         "checks": checks,
         "finalize_fallback": any(e.get("kind") == "tool" and e.get("phase") == "finalize" for e in trace),
         "review_limit": limit, "status": res["status"],
@@ -255,6 +257,7 @@ def aggregate():
         "ungrounded_reaching_review": sum(1 for r in runs for f in r["result"]["findings"]
                                           if f["grounding"]["status"] not in ("verbatim", "near_verbatim")),
         "tool_calls": {"total": sum(s["tool_calls"] for s in S), "invalid": sum(s["invalid_calls"] for s in S)},
+        "repaired": {"turns": sum(s.get("repaired_turns", 0) for s in S), "of": sum(s.get("llm_turns", 0) for s in S)},
         "checks": {k: sum(s["checks"][k] for s in S) for k in S[0]["checks"]},
         "all_checks": sum(all(s["checks"].values()) for s in S),
         "finalize_fallback": sum(s["finalize_fallback"] for s in S),
@@ -290,7 +293,8 @@ def render_tables(a):
           f"| Quotes that passed the grounding check (record_finding attempts) | {qg['ok']} / {qg['checked']} ({_pct(qg['ok'], qg['checked'])}) |",
           f"| Ungrounded findings that reached human review | {a['ungrounded_reaching_review']} |",
           f"| Correct findings whose quote matches the annotated evidence | {a['evidence_match']['matched']} / {a['evidence_match']['of_tp']} ({_pct(a['evidence_match']['matched'], a['evidence_match']['of_tp'])}) |",
-          f"| Valid tool calls (known tool, valid arguments, not a refused repeat) | {tc['total'] - tc['invalid']} / {tc['total']} ({_pct(tc['total'] - tc['invalid'], tc['total'])}) |"]
+          f"| Valid tool calls (known tool, valid arguments, not a refused repeat) | {tc['total'] - tc['invalid']} / {tc['total']} ({_pct(tc['total'] - tc['invalid'], tc['total'])}) |",
+          f"| LLM turns whose malformed tool-call JSON was repaired (Groq `tool_use_failed`) | {a['repaired']['turns']} / {a['repaired']['of']} ({_pct(a['repaired']['turns'], a['repaired']['of'])}) |"]
     labels = {"searched_before_recording": "Searched before its first finding",
               "recorded_when_issues_exist": "Recorded at least one finding when issues exist",
               "drafter_redlined_every_approved": "Drafter redlined every approved finding itself",

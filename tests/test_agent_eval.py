@@ -49,6 +49,7 @@ def test_score_run_counts_hits_misses_extras_and_evidence():
          "grounding": {"status": "verbatim"}},
     ]
     trace = _trace(
+        {"kind": "plan", "phase": "review", "decision": "search_contract", "salvaged": True},
         {"kind": "tool", "phase": "review", "name": "search_contract", "ok": True, "summary": "3 passages"},
         {"kind": "tool", "phase": "review", "name": "record_finding", "ok": False, "summary": "rejected: not found",
          "grounding": "not_found", "accepted": False},
@@ -71,6 +72,7 @@ def test_score_run_counts_hits_misses_extras_and_evidence():
     assert s["checks"] == {"searched_before_recording": True, "recorded_when_issues_exist": True,
                            "drafter_redlined_every_approved": False, "drafter_wrote_email": True}
     assert s["finalize_fallback"] and s["review_limit"] == "step_limit"
+    assert (s["llm_turns"], s["repaired_turns"]) == (1, 1)
 
 
 def test_quota_errors_are_not_counted_as_agent_failures():

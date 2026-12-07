@@ -236,6 +236,7 @@ def _llm_turn(state: AgentState, config, phase: str) -> Dict:
                               "decision": call["name"] if call else "(no tool call)",
                               "args": call["arguments"] if call else {},
                               "thought": (res.get("content") or "")[:240],
+                              "salvaged": bool(res.get("salvaged")),
                               "tokens": used["total_tokens"], "ms": int(secs * 1000)})]
     return update
 

@@ -99,3 +99,27 @@ def test_malformed_tool_call_from_model_is_resampled(fake_groq):
     out = llm_engine.call_llm_tools([], tools=[])
     assert out["tool_calls"][0]["name"] == "search_contract" and len(fake_groq.calls) == 2
     assert fake_groq.calls[1]["temperature"] >= 0.7                 # resampled, not a deterministic repeat
+
+
+SEARCH_TOOL = [{"type": "function", "function": {"name": "search_contract", "parameters": {}}}]
+
+
+def test_broken_tool_call_is_repaired_from_groq_error(fake_groq):
+    # The exact output gpt-oss-20b produced that Groq rejected
+    err = Exception("Error code: 400 - {'error': {'message': 'Failed to parse tool call arguments as JSON', "
+                    "'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': "
+                    "'{\"name\": \"search_contract\", \"arguments\": {\"query\":\"liability cap\",\"\"}\"}'}}")
+    fake_groq.script = [err]
+    with llm_engine.usage_meter() as used:
+        out = llm_engine.call_llm_tools([{"role": "user", "content": "go"}], tools=SEARCH_TOOL)
+    assert out["tool_calls"][0]["name"] == "search_contract"
+    assert out["tool_calls"][0]["arguments"] == {"query": "liability cap"}
+    assert len(fake_groq.calls) == 1 and used["calls"] == 1 and used["total_tokens"] > 0   # estimate counted
+
+
+def test_unrepairable_tool_call_falls_back_to_resampling(fake_groq):
+    err = Exception("Error code: 400 - {'error': {'code': 'tool_use_failed', "
+                    "'failed_generation': '{\"name\": \"delete_everything\", \"arguments\": {}}'}}")
+    fake_groq.script = [err, _response(tool_calls=[_tool_call("search_contract", '{"query": "x"}')])]
+    out = llm_engine.call_llm_tools([], tools=SEARCH_TOOL)
+    assert out["tool_calls"][0]["arguments"] == {"query": "x"} and len(fake_groq.calls) == 2
