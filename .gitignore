@@ -10,7 +10,7 @@ env/
 .env
 
 # Streamlit
-.streamlit/
+.streamlit/secrets.toml
 
 # Vector DB / Generated data
 data/chroma_db/
