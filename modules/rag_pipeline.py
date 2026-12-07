@@ -198,6 +198,8 @@ def retrieve(
 
 _reranker_model = None
 _reranker_failed = False
+import threading as _threading
+_reranker_lock = _threading.Lock()
 
 def get_reranker():
     """
@@ -208,16 +210,19 @@ def get_reranker():
     from modules.embedder import neural_models_enabled
     if _reranker_failed or not neural_models_enabled():
         return None
-    if _reranker_model is None:
-        try:
-            import torch
-            torch.set_num_threads(1)
-            from sentence_transformers import CrossEncoder
-            _reranker_model = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2", device="cpu")
-        except Exception as e:
-            print(f"Cross-encoder unavailable ({e}); ranking by retrieval score instead.")
-            _reranker_failed = True
-            return None
+    if _reranker_model is not None:
+        return _reranker_model
+    with _reranker_lock:
+        if _reranker_model is None and not _reranker_failed:
+            try:
+                import torch
+                torch.set_num_threads(1)
+                from sentence_transformers import CrossEncoder
+                _reranker_model = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2", device="cpu")
+            except Exception as e:
+                print(f"Cross-encoder unavailable ({e}); ranking by retrieval score instead.")
+                _reranker_failed = True
+                return None
     return _reranker_model
 
 def rerank(query: str, candidates: List[Dict]) -> List[Dict]:

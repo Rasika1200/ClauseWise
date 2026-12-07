@@ -87,27 +87,60 @@ def neural_models_enabled() -> bool:
 
 _neural_embedder = None
 _neural_failed = False
+import threading as _threading
+_neural_lock = _threading.Lock()   # warm-up thread and requests must not load the model twice
 
 def _get_neural_embedder():
     """Load all-MiniLM-L6-v2 once; on any failure fall back to TF-IDF for the rest of the session."""
     global _neural_embedder, _neural_failed
     if _neural_failed or not neural_models_enabled():
         return None
-    if _neural_embedder is None:
-        try:
-            import torch
-            torch.set_num_threads(1)
-            from sentence_transformers import SentenceTransformer
-            _neural_embedder = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2", device="cpu")
-        except Exception as e:
-            print(f"Neural embedder unavailable ({e}); using TF-IDF embeddings.")
-            _neural_failed = True
-            return None
+    if _neural_embedder is not None:
+        return _neural_embedder
+    with _neural_lock:
+        if _neural_embedder is None and not _neural_failed:
+            try:
+                import torch
+                torch.set_num_threads(1)
+                from sentence_transformers import SentenceTransformer
+                _neural_embedder = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2", device="cpu")
+            except Exception as e:
+                print(f"Neural embedder unavailable ({e}); using TF-IDF embeddings.")
+                _neural_failed = True
+                return None
     return _neural_embedder
 
 
-def embedding_backend() -> str:
-    return "MiniLM-L6-v2 (HuggingFace)" if _get_neural_embedder() is not None else "TF-IDF"
+def embedding_backend(load: bool = False) -> str:
+    """Name of the embedding backend. With load=False it never triggers a model load (safe to call while rendering)."""
+    if load:
+        return "MiniLM-L6-v2 (HuggingFace)" if _get_neural_embedder() is not None else "TF-IDF"
+    if _neural_failed or not neural_models_enabled():
+        return "TF-IDF"
+    return "MiniLM-L6-v2 (HuggingFace)" if _neural_embedder is not None else "MiniLM-L6-v2 (HuggingFace, warming up)"
+
+
+_warmup_started = False
+
+def warm_up_models_in_background() -> None:
+    """Load the embedder and cross-encoder in a daemon thread so the first demo click is fast
+    without ever blocking a page render. Safe to call on every rerun; it only starts once per process."""
+    global _warmup_started
+    if _warmup_started or not neural_models_enabled():
+        return
+    _warmup_started = True
+    import threading
+
+    def _work():
+        try:
+            _get_neural_embedder()
+            from modules.rag_pipeline import get_reranker
+            get_reranker()
+            print("Model warm-up finished.")
+        except Exception as e:
+            print(f"Model warm-up skipped ({e}).")
+
+    threading.Thread(target=_work, name="clausewise-warmup", daemon=True).start()
 
 
 def embed_texts(texts: List[str]) -> List[List[float]]:

@@ -465,7 +465,7 @@ with st.sidebar:
         st.session_state.rag_rerank_enabled = rerank_enabled
         try:
             from modules.embedder import embedding_backend, neural_models_enabled
-            _emb = embedding_backend()
+            _emb = embedding_backend(load=False)   # never load models while rendering the sidebar
             _rr = "Cross-encoder (ms-marco-MiniLM)" if (rerank_enabled and neural_models_enabled() and _emb != "TF-IDF") else "Retrieval-score order"
             st.caption(f"Embeddings: {_emb} · Re-ranking: {_rr}")
         except Exception:
@@ -1792,3 +1792,10 @@ elif page == "compare":
                              "B_value": rb["value"], "B_assessment": rb["assessment"]}
                             for ra, rb in zip(res["rows_a"], res["rows_b"])]).to_csv(index=False)
         st.download_button("📥 Download comparison (CSV)", csv, file_name="clausewise_comparison.csv", mime="text/csv")
+
+# ── Warm up the neural models after the page has rendered (cold starts stay fast) ──
+try:
+    from modules.embedder import warm_up_models_in_background
+    warm_up_models_in_background()
+except Exception:
+    pass
