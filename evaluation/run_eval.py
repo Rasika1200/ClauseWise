@@ -32,7 +32,6 @@ import re
 import sys
 import time
 from collections import defaultdict
-from difflib import SequenceMatcher
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,6 +39,8 @@ sys.path.insert(0, str(ROOT))
 os.chdir(ROOT)
 
 from dotenv import load_dotenv  # noqa: E402
+
+from modules.grounding import norm, quote_coverage  # noqa: E402  (shared with the agent guardrail)
 
 load_dotenv(ROOT / ".env")
 
@@ -104,26 +105,6 @@ def load_cuad():
 
 def gold_types(contract):
     return {t for t, cats in TAXONOMY_TO_CUAD.items() if any(contract["cats"].get(c) for c in cats)}
-
-
-def norm(s):
-    s = s.lower().replace("“", '"').replace("”", '"').replace("’", "'").replace("‘", "'")
-    return re.sub(r"\s+", " ", re.sub(r"[^\w\s]", " ", s)).strip()
-
-
-def quote_coverage(quote, text_norm):
-    """Fraction of the quote covered by its longest contiguous match in the contract (1.0 = verbatim)."""
-    q = norm(quote)
-    if not q:
-        return 0.0
-    if q in text_norm:
-        return 1.0
-    # longest common block, then check a window around it for near-verbatim matches
-    m = SequenceMatcher(None, text_norm, q, autojunk=False).find_longest_match(0, len(text_norm), 0, len(q))
-    start = max(0, m.a - m.b - 20)
-    window = text_norm[start:start + len(q) + 40]
-    blocks = SequenceMatcher(None, window, q, autojunk=False).get_matching_blocks()
-    return round(sum(b.size for b in blocks) / len(q), 4)
 
 
 def chunk_contract(contract):

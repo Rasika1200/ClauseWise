@@ -34,49 +34,55 @@ def _retry_after_seconds(err: Exception, default: float = 6.0) -> float:
     return default
 
 
-def call_llm(prompt, json_mode=False):
+def _groq_create(kwargs: dict, json_mode: bool = False):
+    """
+    One Groq chat completion with the shared retry policy:
+    - rate limit (free-tier TPM): wait as long as Groq asks (capped at 20s), up to 3 retries
+    - model rejects reasoning_effort / JSON mode: drop that option and retry
+    Returns the raw Groq response; raises the last error if every attempt fails.
+    """
     from groq import Groq
-    import requests
-    import time
+    client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+    if kwargs.get("model", "").startswith("openai/gpt-oss"):
+        # Short reasoning keeps token use (and rate-limit pressure) down
+        kwargs.setdefault("reasoning_effort", "low")
+    if json_mode:
+        kwargs["response_format"] = {"type": "json_object"}
+
+    last_err = None
+    for attempt in range(4):
+        try:
+            return client.chat.completions.create(**kwargs)
+        except Exception as err:
+            last_err = err
+            msg = str(err).lower()
+            if _is_rate_limit(err) and attempt < 3:
+                time.sleep(min(_retry_after_seconds(err), 20.0))
+            elif "reasoning_effort" in msg and "reasoning_effort" in kwargs:
+                kwargs.pop("reasoning_effort", None)
+            elif "response_format" in kwargs and json_mode:
+                # Some models reject JSON mode; _parse_json handles raw text
+                kwargs.pop("response_format", None)
+            else:
+                raise
+    raise last_err
+
+
+def groq_model() -> str:
+    return os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
+
+
+def call_llm(prompt, json_mode=False):
     global LAST_LLM_ERROR
 
     # 1. Try Groq (Cloud API)
-    api_key = os.getenv("GROQ_API_KEY")
-    if api_key:
+    if os.getenv("GROQ_API_KEY"):
         try:
-            client = Groq(api_key=api_key)
-            model = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
-            kwargs = {
-                "model": model,
+            response = _groq_create({
+                "model": groq_model(),
                 "messages": [{"role": "user", "content": prompt}],
                 "temperature": 0.0,
-            }
-            if model.startswith("openai/gpt-oss"):
-                # Short reasoning keeps token use (and rate-limit pressure) down
-                kwargs["reasoning_effort"] = "low"
-            if json_mode:
-                kwargs["response_format"] = {"type": "json_object"}
-
-            response, last_err = None, None
-            for attempt in range(4):
-                try:
-                    response = client.chat.completions.create(**kwargs)
-                    break
-                except Exception as err:
-                    last_err = err
-                    msg = str(err).lower()
-                    if _is_rate_limit(err) and attempt < 3:
-                        # Free-tier tokens-per-minute limit: wait as long as Groq asks (capped), then retry
-                        time.sleep(min(_retry_after_seconds(err), 20.0))
-                    elif "reasoning_effort" in msg and "reasoning_effort" in kwargs:
-                        kwargs.pop("reasoning_effort", None)
-                    elif json_mode and "response_format" in kwargs:
-                        # Some models reject JSON mode; _parse_json handles raw text
-                        kwargs.pop("response_format", None)
-                    else:
-                        raise
-            if response is None:
-                raise last_err
+            }, json_mode=json_mode)
             content = (response.choices[0].message.content or "").strip()
             if content:
                 LAST_LLM_ERROR = ""
@@ -116,6 +122,63 @@ def call_llm(prompt, json_mode=False):
 
     # 3. If neither cloud nor Ollama respond, raise error to trigger local heuristic fallback engine
     raise RuntimeError("No LLM API available. Triggering local heuristic engine.")
+
+
+def call_llm_tools(messages: List[Dict], tools: List[Dict], tool_choice="auto",
+                   max_tokens: Optional[int] = None) -> Dict:
+    """
+    One tool-calling turn on Groq, with the same retry policy as call_llm.
+    gpt-oss-20b on Groq supports tool calling but not parallel tool calls, so at most one
+    call is requested per turn. There is no Ollama/heuristic fallback: an agent cannot run
+    without real tool calls, so failures raise (and set LAST_LLM_ERROR) for the caller to handle.
+
+    Returns {"content": str, "tool_calls": [{"id", "name", "arguments": dict, "raw_arguments": str}],
+             "usage": {"prompt_tokens", "completion_tokens", "total_tokens"}, "message": dict}
+    where "message" is the assistant turn to append to the conversation.
+    """
+    global LAST_LLM_ERROR
+    if not os.getenv("GROQ_API_KEY"):
+        raise RuntimeError("GROQ_API_KEY is not set; the agent needs Groq tool calling.")
+    kwargs = {"model": groq_model(), "messages": messages, "tools": tools,
+              "tool_choice": tool_choice, "parallel_tool_calls": False, "temperature": 0.0}
+    if max_tokens:
+        kwargs["max_tokens"] = max_tokens
+    try:
+        response = _groq_create(kwargs)
+    except Exception as e:
+        if "parallel_tool_calls" in str(e).lower():
+            kwargs.pop("parallel_tool_calls", None)
+            try:
+                response = _groq_create(kwargs)
+            except Exception as e2:
+                LAST_LLM_ERROR = str(e2)[:300]
+                raise
+        else:
+            LAST_LLM_ERROR = str(e)[:300]
+            raise
+    LAST_LLM_ERROR = ""
+
+    msg = response.choices[0].message
+    calls = []
+    for tc in (getattr(msg, "tool_calls", None) or [])[:1]:   # one call per turn
+        raw = tc.function.arguments or "{}"
+        try:
+            args = json.loads(raw)
+            if not isinstance(args, dict):
+                args = {}
+        except Exception:
+            args = {}
+        calls.append({"id": tc.id, "name": tc.function.name, "arguments": args, "raw_arguments": raw})
+
+    usage = getattr(response, "usage", None)
+    usage_d = {k: int(getattr(usage, k, 0) or 0) for k in ("prompt_tokens", "completion_tokens", "total_tokens")}
+    content = (msg.content or "").strip()
+    assistant = {"role": "assistant", "content": content}
+    if calls:
+        assistant["tool_calls"] = [{"id": c["id"], "type": "function",
+                                    "function": {"name": c["name"], "arguments": c["raw_arguments"]}}
+                                   for c in calls]
+    return {"content": content, "tool_calls": calls, "usage": usage_d, "message": assistant}
 
 
 # ── Safe JSON parsing ─────────────────────────────────────────────────────────
