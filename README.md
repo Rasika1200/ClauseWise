@@ -91,6 +91,7 @@ streamlit run app/main_app.py
 - **macOS:** neural models (MiniLM embeddings, cross-encoder) are off by default because of PyTorch thread deadlocks; run with `CLAUSEWISE_NEURAL=1 streamlit run app/main_app.py` to enable them. Without them the app uses TF-IDF embeddings.
 - **Chrome extension:** start the API with `uvicorn api.main:app --reload`, then load `extension/` as an unpacked extension in `chrome://extensions`.
 - **Tests:** `pytest`
+- **MCP server:** `python mcp_server/clausewise_mcp.py` exposes the Negotiation Agent's contract tools to any MCP client (Claude Desktop, Claude Code, IDEs). See [mcp_server/README.md](mcp_server/README.md).
 
 ## Project structure
 
@@ -100,6 +101,7 @@ modules/        Pipeline: doc_processor, embedder, clause_matcher, rag_pipeline,
                 llm_engine, doc_types, db_manager, voice_handler, telemetry
 api/            FastAPI backend for the Chrome extension
 extension/      Chrome sidebar extension
+mcp_server/     MCP server: the agent's contract tools, playbook resource and review prompt
 evaluation/     CUAD evaluation script, metrics and results
 tests/          pytest unit tests (run in GitHub Actions)
 notebooks/      Exploration and demo notebooks

@@ -43,6 +43,7 @@ datasets>=2.19.0
 rank_bm25>=0.2.2
 langfuse>=2.0.0
 langgraph==1.2.24  # Negotiation Agent (graph, human-in-the-loop interrupt)
+mcp==2.3.0  # MCP server exposing the agent tools (mcp_server/); not needed by the Streamlit app
 
 # API Backend
 fastapi>=0.100.0
