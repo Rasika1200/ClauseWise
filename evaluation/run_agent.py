@@ -83,6 +83,9 @@ def main():
         print(f"  redline {x['playbook_issue']}: {x['revised'][:140]}")
     if r["email"]:
         print(f"  email: {r['email']['subject']} ({len(r['email']['body'].split())} words)")
+    if args.record and not (str(r["status"]).startswith("completed") and r["findings"] and r["email"]):
+        # The app replays this file: never overwrite a good recording with a failed or empty run
+        raise SystemExit(f"Not saving: a recording needs a completed run with findings and an email (status: {r['status']}).")
     if args.record:
         import datetime
         from modules.llm_engine import groq_model
