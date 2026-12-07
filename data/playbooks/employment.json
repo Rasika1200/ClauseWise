@@ -1,0 +1,99 @@
+{
+  "doc_type": "employment",
+  "label": "Employment agreement",
+  "disclaimer": "Illustrative sample playbook written for ClauseWise. Not legal advice.",
+  "sides": {
+    "employee": "Employee",
+    "employer": "Employer"
+  },
+  "issues": [
+    {
+      "key": "non_compete",
+      "clause_type": "non-compete / non-solicitation",
+      "label": "Post-employment non-compete",
+      "sides": ["employee"],
+      "patterns": ["not (to )?compete", "non.?compet", "shall not .{0,40}(engage|be employed|work) .{0,80}(compet|similar)"],
+      "standard": "No post-employment non-compete.",
+      "acceptable": "Up to 6 months, limited to direct competitors in the employee's own role and region, with paid garden leave.",
+      "red_flag": "A non-compete over 12 months, worldwide, or covering any business of the employer, without pay.",
+      "ask": "Remove the non-compete, or limit it to 6 months, named competitors and the same role, with pay during the restriction."
+    },
+    {
+      "key": "non_solicit",
+      "clause_type": "non-compete / non-solicitation",
+      "label": "Non-solicitation",
+      "sides": ["employee"],
+      "patterns": ["solicit", "induce .{0,40}(employee|customer)", "hire .{0,40}employee"],
+      "standard": "Non-solicit of customers the employee worked with, for up to 12 months.",
+      "acceptable": "Up to 12 months covering employees the employee managed and customers they served.",
+      "red_flag": "A non-solicit of all customers and employees for more than 12 months, including general job ads.",
+      "ask": "Limit the non-solicit to people the employee worked with directly, for 12 months, and exclude general advertisements."
+    },
+    {
+      "key": "ip_assignment_broad",
+      "clause_type": "intellectual property",
+      "label": "Broad IP assignment",
+      "sides": ["employee"],
+      "patterns": ["hereby assigns?", "inventions", "work made for hire", "all right, title and interest"],
+      "standard": "The employer owns work created in the job or with its resources; personal projects on own time are excluded.",
+      "acceptable": "Broad assignment with a schedule of excluded prior inventions.",
+      "red_flag": "Assignment of everything the employee creates during employment, including unrelated personal projects, or inventions after leaving.",
+      "ask": "Exclude inventions made on the employee's own time without company resources that don't relate to the business, and attach a prior-inventions list."
+    },
+    {
+      "key": "termination_without_severance",
+      "clause_type": "termination",
+      "label": "Termination without notice or severance",
+      "sides": ["employee"],
+      "patterns": ["terminate .{0,80}(at any time|without cause|for any reason)", "at.will", "without (notice|severance)"],
+      "standard": "Termination without cause triggers notice or pay in lieu plus severance.",
+      "acceptable": "At-will employment with a defined severance for termination without cause.",
+      "red_flag": "Termination at any time with no notice, pay in lieu or severance.",
+      "ask": "Add severance (e.g. 3 months' base pay) and benefits continuation for termination without cause."
+    },
+    {
+      "key": "clawback",
+      "clause_type": "payment terms",
+      "label": "Bonus or relocation clawback",
+      "sides": ["employee"],
+      "patterns": ["repay", "claw.?back", "forfeit", "reimburse the company"],
+      "standard": "No clawback, or clawback only for misconduct.",
+      "acceptable": "Pro-rated repayment of a signing or relocation bonus if the employee resigns within 12 months.",
+      "red_flag": "Full repayment of bonuses or training costs on any departure, including being let go.",
+      "ask": "Make any repayment pro-rated and apply it only to voluntary resignation within 12 months."
+    },
+    {
+      "key": "mandatory_arbitration",
+      "clause_type": "dispute resolution",
+      "label": "Mandatory arbitration",
+      "sides": ["employee"],
+      "patterns": ["arbitrat", "class action", "jury trial"],
+      "standard": "Disputes go to court.",
+      "acceptable": "Arbitration with the employer paying all fees and the employee keeping statutory claims in court.",
+      "red_flag": "Mandatory arbitration with a class-action waiver and fee-sharing.",
+      "ask": "Make arbitration optional, with the employer paying all arbitration costs."
+    },
+    {
+      "key": "employee_can_leave_without_notice",
+      "clause_type": "termination",
+      "label": "Employee notice period",
+      "sides": ["employer"],
+      "patterns": ["resign", "employee may terminate", "notice of resignation"],
+      "standard": "The employee gives at least 2-4 weeks' notice and helps hand over.",
+      "acceptable": "Two weeks' notice.",
+      "red_flag": "The employee can leave immediately with no notice or handover duty.",
+      "ask": "Require 4 weeks' notice of resignation and a handover period."
+    },
+    {
+      "key": "confidentiality_too_narrow",
+      "clause_type": "confidentiality / NDA",
+      "label": "Weak confidentiality",
+      "sides": ["employer"],
+      "patterns": ["confidential"],
+      "standard": "Confidentiality covers all non-public business information and survives employment indefinitely for trade secrets.",
+      "acceptable": "Confidentiality surviving at least 3 years after employment ends.",
+      "red_flag": "Confidentiality ends with employment or covers only information marked confidential.",
+      "ask": "Extend confidentiality beyond employment and cover unmarked non-public information."
+    }
+  ]
+}

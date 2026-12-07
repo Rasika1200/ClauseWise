@@ -1,0 +1,87 @@
+{
+  "doc_type": "credit_card",
+  "label": "Credit card agreement",
+  "disclaimer": "Illustrative sample playbook written for ClauseWise. Not legal or financial advice.",
+  "sides": {
+    "cardholder": "Cardholder"
+  },
+  "issues": [
+    {
+      "key": "penalty_apr",
+      "clause_type": "interest",
+      "label": "Penalty APR",
+      "sides": ["cardholder"],
+      "patterns": ["penalty apr", "penalty rate", "default rate"],
+      "standard": "No penalty APR.",
+      "acceptable": "A penalty APR that ends after six consecutive on-time payments.",
+      "red_flag": "A penalty APR that can apply indefinitely after one late payment.",
+      "ask": "Remove the penalty APR, or end it automatically after six on-time payments."
+    },
+    {
+      "key": "arbitration",
+      "clause_type": "dispute resolution",
+      "label": "Mandatory arbitration / class-action waiver",
+      "sides": ["cardholder"],
+      "patterns": ["arbitrat", "class action", "jury trial"],
+      "standard": "Disputes go to court, or arbitration is optional for the cardholder.",
+      "acceptable": "Arbitration with a clear opt-out window and the issuer paying arbitration fees.",
+      "red_flag": "Mandatory binding arbitration with a class-action waiver and no opt-out.",
+      "ask": "Add an opt-out from arbitration and keep the right to join class actions."
+    },
+    {
+      "key": "cash_advance_cost",
+      "clause_type": "fees",
+      "label": "Cash advance APR and fee",
+      "sides": ["cardholder"],
+      "patterns": ["cash advance"],
+      "standard": "Cash advance APR close to the purchase APR, with a fee of 3% or less.",
+      "acceptable": "A higher APR with a capped fee.",
+      "red_flag": "An APR above 27% or a fee of 5% or more on cash advances.",
+      "ask": "Lower the cash advance fee to 3% and align the APR with the purchase APR."
+    },
+    {
+      "key": "foreign_transaction_fee",
+      "clause_type": "fees",
+      "label": "Foreign transaction fee",
+      "sides": ["cardholder"],
+      "patterns": ["foreign transaction", "outside the united states", "currency conversion"],
+      "standard": "No foreign transaction fee.",
+      "acceptable": "A fee of 1% or less.",
+      "red_flag": "A fee of around 3% on every foreign transaction.",
+      "ask": "Waive foreign transaction fees."
+    },
+    {
+      "key": "late_fee",
+      "clause_type": "fees",
+      "label": "Late payment fee",
+      "sides": ["cardholder"],
+      "patterns": ["late (payment )?fee", "late charge"],
+      "standard": "No late fee for the first late payment.",
+      "acceptable": "A late fee at or below the regulatory safe-harbor amount.",
+      "red_flag": "A late fee above the safe-harbor amount, or late fees combined with a penalty APR.",
+      "ask": "Waive the first late fee and cap later ones at the safe-harbor amount."
+    },
+    {
+      "key": "change_of_terms",
+      "clause_type": "amendment",
+      "label": "Unilateral change of terms",
+      "sides": ["cardholder"],
+      "patterns": ["change (the )?terms", "amend this agreement", "we may change", "at any time .{0,60}change"],
+      "standard": "Changes need at least 45 days' notice and the cardholder can reject them and pay off the balance at the old rate.",
+      "acceptable": "45 days' notice with a right to reject.",
+      "red_flag": "The issuer can change any term at any time with little or no notice.",
+      "ask": "Require 45 days' notice and a right to reject changes and repay at the existing terms."
+    },
+    {
+      "key": "balance_transfer_fee",
+      "clause_type": "fees",
+      "label": "Balance transfer fee",
+      "sides": ["cardholder"],
+      "patterns": ["balance transfer"],
+      "standard": "No balance transfer fee during an intro period.",
+      "acceptable": "A fee of 3% or less.",
+      "red_flag": "A fee above 5%.",
+      "ask": "Lower the balance transfer fee to 3% or less."
+    }
+  ]
+}

@@ -14,6 +14,33 @@ load_dotenv()
 
 import requests
 from types import SimpleNamespace
+from contextlib import contextmanager
+from contextvars import ContextVar
+
+# Token meter: while a usage_meter() block is active, every Groq call made in this context
+# (including ones made inside tools, e.g. extract_key_terms -> call_llm) adds its usage here.
+_USAGE_METER: ContextVar[Optional[Dict[str, int]]] = ContextVar("clausewise_usage_meter", default=None)
+
+
+@contextmanager
+def usage_meter():
+    """Count Groq tokens and calls made inside the block: with usage_meter() as m: ...; m["total_tokens"]"""
+    meter = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0, "calls": 0}
+    token = _USAGE_METER.set(meter)
+    try:
+        yield meter
+    finally:
+        _USAGE_METER.reset(token)
+
+
+def _record_usage(response) -> None:
+    meter = _USAGE_METER.get()
+    if meter is None:
+        return
+    usage = getattr(response, "usage", None)
+    for k in ("prompt_tokens", "completion_tokens", "total_tokens"):
+        meter[k] += int(getattr(usage, k, 0) or 0)
+    meter["calls"] += 1
 
 def is_cloud_available() -> bool:
     """Check if Groq API key is present."""
@@ -52,7 +79,9 @@ def _groq_create(kwargs: dict, json_mode: bool = False):
     last_err = None
     for attempt in range(4):
         try:
-            return client.chat.completions.create(**kwargs)
+            response = client.chat.completions.create(**kwargs)
+            _record_usage(response)
+            return response
         except Exception as err:
             last_err = err
             msg = str(err).lower()

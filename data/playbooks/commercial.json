@@ -1,0 +1,179 @@
+{
+  "doc_type": "commercial",
+  "label": "Commercial contract (supply, services, distribution, license)",
+  "disclaimer": "Illustrative sample playbook written for ClauseWise. Not legal advice.",
+  "sides": {
+    "buyer": "Buyer / customer",
+    "vendor": "Vendor / supplier"
+  },
+  "issues": [
+    {
+      "key": "liability_cap",
+      "clause_type": "limitation of liability",
+      "label": "Cap on liability",
+      "sides": ["buyer"],
+      "cuad_categories": ["Cap On Liability"],
+      "patterns": ["limitation of liability", "in no event shall .{0,80}liab", "aggregate liability", "shall not exceed", "liability .{0,60}limited to"],
+      "standard": "Each party's liability is capped at the fees paid or payable in the 12 months before the claim, with carve-outs for indemnities, confidentiality breaches, gross negligence and wilful misconduct.",
+      "acceptable": "A cap of at least the fees paid in the prior 12 months, even with fewer carve-outs.",
+      "red_flag": "The vendor's liability is capped at a nominal amount (e.g. fees for one month or a fixed small sum) or excludes all damages for data loss and IP infringement.",
+      "ask": "Raise the vendor's cap to 12 months of fees and exclude indemnities, confidentiality and data-protection breaches from the cap."
+    },
+    {
+      "key": "uncapped_liability",
+      "clause_type": "limitation of liability",
+      "label": "Uncapped liability",
+      "sides": ["vendor"],
+      "cuad_categories": ["Uncapped Liability"],
+      "patterns": ["unlimited liability", "without limitation", "shall not apply to .{0,80}(indemnif|confidential|breach)", "notwithstanding .{0,60}limitation"],
+      "standard": "All liability is capped; only indemnity for third-party IP claims and wilful misconduct sit outside the cap.",
+      "acceptable": "A separate, higher cap (e.g. 2-3x annual fees) for data and confidentiality breaches.",
+      "red_flag": "The vendor faces unlimited liability for ordinary breaches or for broad categories of claims.",
+      "ask": "Bring all claims under a cap and limit uncapped exposure to third-party IP indemnity and wilful misconduct."
+    },
+    {
+      "key": "minimum_commitment",
+      "clause_type": "payment terms",
+      "label": "Minimum purchase commitment",
+      "sides": ["buyer"],
+      "cuad_categories": ["Minimum Commitment"],
+      "patterns": ["minimum (purchase|order|quantity|commitment|annual)", "shall purchase (at least|not less than)", "take.or.pay"],
+      "standard": "No minimum commitment; the buyer orders as needed.",
+      "acceptable": "A modest minimum with the right to carry shortfalls forward or reduce it if the vendor misses service levels.",
+      "red_flag": "A fixed minimum with shortfall payments or termination rights for the vendor if the buyer misses it.",
+      "ask": "Remove the minimum, or make shortfalls carry forward with no penalty payment."
+    },
+    {
+      "key": "auto_renewal",
+      "clause_type": "termination",
+      "label": "Automatic renewal with long notice",
+      "sides": ["buyer"],
+      "cuad_categories": ["Renewal Term", "Notice Period To Terminate Renewal"],
+      "patterns": ["automatically renew", "auto.?renew", "successive .{0,40}(terms|periods)", "unless .{0,80}notice of (non.?renewal|termination)"],
+      "standard": "The agreement renews only by mutual written agreement.",
+      "acceptable": "Automatic renewal for one-year terms with no more than 30 days' notice to opt out.",
+      "red_flag": "Automatic renewal for long terms, or an opt-out window of 60+ days that is easy to miss.",
+      "ask": "Shorten the non-renewal notice to 30 days, or require the vendor to send a renewal reminder."
+    },
+    {
+      "key": "anti_assignment",
+      "clause_type": "assignment",
+      "label": "Restriction on assignment",
+      "sides": ["buyer", "vendor"],
+      "cuad_categories": ["Anti-Assignment"],
+      "patterns": ["may not (assign|transfer)", "shall not (assign|transfer)", "without the prior written consent .{0,80}assign", "assign(ment)? .{0,80}(void|null)"],
+      "standard": "Either party may assign to an affiliate or in a merger or sale of the business without consent; other assignments need consent not unreasonably withheld.",
+      "acceptable": "Consent required for all assignments, but not to be unreasonably withheld.",
+      "red_flag": "No assignment at all without consent in the other party's sole discretion, including in a sale of the business.",
+      "ask": "Allow assignment to affiliates and successors in a merger or sale without consent."
+    },
+    {
+      "key": "change_of_control",
+      "clause_type": "termination",
+      "label": "Change-of-control termination",
+      "sides": ["buyer", "vendor"],
+      "cuad_categories": ["Change Of Control"],
+      "patterns": ["change (of|in) control", "merger", "acquisition of .{0,40}(voting|shares|stock)", "acquires .{0,40}(majority|control)"],
+      "standard": "A change of control has no effect on the agreement.",
+      "acceptable": "Notice of a change of control, with termination only if the acquirer is a direct competitor.",
+      "red_flag": "The other party may terminate or renegotiate on any change of control.",
+      "ask": "Limit termination on change of control to an acquisition by a named competitor."
+    },
+    {
+      "key": "exclusivity",
+      "clause_type": "non-compete / non-solicitation",
+      "label": "Exclusivity",
+      "sides": ["buyer", "vendor"],
+      "cuad_categories": ["Exclusivity"],
+      "patterns": ["exclusive(ly)? ", "sole (and exclusive )?(supplier|provider|distributor|source)", "shall not .{0,60}(purchase|obtain|source) .{0,60}from any (other|third)"],
+      "standard": "No exclusivity either way.",
+      "acceptable": "Exclusivity limited to a defined product, territory and term, tied to minimum performance by the other side.",
+      "red_flag": "Broad or indefinite exclusivity that stops this side from working with alternatives.",
+      "ask": "Narrow exclusivity to a defined scope and term, and end it if the other party misses performance targets."
+    },
+    {
+      "key": "non_compete",
+      "clause_type": "non-compete / non-solicitation",
+      "label": "Non-compete / non-solicit",
+      "sides": ["buyer", "vendor"],
+      "cuad_categories": ["Non-Compete", "No-Solicit Of Employees", "No-Solicit Of Customers"],
+      "patterns": ["not (to )?compete", "non.?compet", "shall not .{0,40}(engage|participate) in .{0,60}compet", "solicit"],
+      "standard": "No non-compete; a mutual non-solicit of employees for the term only.",
+      "acceptable": "A narrow non-compete limited to the contract's subject matter, territory and term plus 12 months.",
+      "red_flag": "A broad non-compete or non-solicit that outlasts the agreement by years or covers unrelated business.",
+      "ask": "Limit restrictions to the contract's subject matter and the term plus no more than 12 months."
+    },
+    {
+      "key": "liquidated_damages",
+      "clause_type": "liability",
+      "label": "Liquidated damages / penalties",
+      "sides": ["buyer", "vendor"],
+      "cuad_categories": ["Liquidated Damages"],
+      "patterns": ["liquidated damages", "as a penalty", "shall pay .{0,60}(per day|for each day)", "termination fee"],
+      "standard": "No liquidated damages; ordinary damages for proven loss.",
+      "acceptable": "Liquidated damages capped at a small percentage of fees and stated as the sole remedy.",
+      "red_flag": "Uncapped or per-day liquidated damages on this side, in addition to other remedies.",
+      "ask": "Cap liquidated damages and make them the sole remedy for the breach they cover."
+    },
+    {
+      "key": "termination_for_convenience",
+      "clause_type": "termination",
+      "label": "Termination for convenience",
+      "sides": ["buyer", "vendor"],
+      "cuad_categories": ["Termination For Convenience"],
+      "patterns": ["terminate .{0,60}(for convenience|for any reason|without cause|at any time)", "for any or no reason"],
+      "standard": "Mutual termination for convenience on at least 90 days' notice, with payment for work done.",
+      "acceptable": "One-sided termination for convenience only with long notice and a wind-down payment.",
+      "red_flag": "The other party can terminate at any time on short notice without paying for committed costs.",
+      "ask": "Make termination for convenience mutual, with 90 days' notice and payment for work performed and committed costs."
+    },
+    {
+      "key": "most_favored_nation",
+      "clause_type": "payment terms",
+      "label": "Most-favoured-customer pricing",
+      "sides": ["vendor"],
+      "cuad_categories": ["Most Favored Nation"],
+      "patterns": ["most favou?red", "no less favou?rable", "lowest price", "best (price|terms) .{0,40}(offered|granted)"],
+      "standard": "No most-favoured-customer clause.",
+      "acceptable": "MFN limited to the same product, volume and terms, checked once a year.",
+      "red_flag": "A broad MFN that forces the vendor to match any lower price it gives anyone.",
+      "ask": "Remove the MFN or limit it to identical volumes and terms."
+    },
+    {
+      "key": "audit_rights",
+      "clause_type": "other",
+      "label": "Audit rights",
+      "sides": ["vendor"],
+      "cuad_categories": ["Audit Rights"],
+      "patterns": ["audit", "inspect .{0,40}(books|records)", "examine .{0,40}(books|records)"],
+      "standard": "Audits once a year on 30 days' notice, during business hours, at the auditing party's cost.",
+      "acceptable": "Audits by an independent auditor under confidentiality, with costs shifted only for material underpayment.",
+      "red_flag": "Unlimited audits at any time, at the vendor's cost.",
+      "ask": "Limit audits to once a year on 30 days' notice at the requesting party's cost."
+    },
+    {
+      "key": "ip_assignment",
+      "clause_type": "intellectual property",
+      "label": "IP ownership assignment",
+      "sides": ["vendor"],
+      "cuad_categories": ["Ip Ownership Assignment", "Joint Ip Ownership"],
+      "patterns": ["hereby assigns?", "shall (be the )?(sole and )?exclusive(ly)? (property|owned)", "work made for hire", "all right, title and interest"],
+      "standard": "The vendor keeps its pre-existing IP and tools; the customer owns only deliverables made specifically for it.",
+      "acceptable": "The customer owns deliverables; the vendor gets a licence back to reuse general know-how.",
+      "red_flag": "The vendor assigns all IP, including pre-existing tools and know-how.",
+      "ask": "Carve out pre-existing IP and general know-how, and grant the customer a licence to them instead."
+    },
+    {
+      "key": "insurance",
+      "clause_type": "other",
+      "label": "Insurance requirements",
+      "sides": ["vendor"],
+      "cuad_categories": ["Insurance"],
+      "patterns": ["insurance", "insured", "policy limits"],
+      "standard": "Commercially reasonable insurance for the services, with certificates on request.",
+      "acceptable": "Stated minimum limits that match the contract value.",
+      "red_flag": "Very high limits or unusual coverage the vendor does not carry, or naming the customer as additional insured on every policy.",
+      "ask": "Set limits in line with the contract value and accept existing policies."
+    }
+  ]
+}
