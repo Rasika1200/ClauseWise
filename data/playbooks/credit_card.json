@@ -66,7 +66,7 @@
       "clause_type": "amendment",
       "label": "Unilateral change of terms",
       "sides": ["cardholder"],
-      "patterns": ["change (the )?terms", "amend this agreement", "we may change", "at any time .{0,60}change"],
+      "patterns": ["change (the )?terms", "amend this agreement", "we may change", "at any time .{0,60}change", "(add|delete|change) (or \\w+ )?any term"],
       "standard": "Changes need at least 45 days' notice and the cardholder can reject them and pay off the balance at the old rate.",
       "acceptable": "45 days' notice with a right to reject.",
       "red_flag": "The issuer can change any term at any time with little or no notice.",

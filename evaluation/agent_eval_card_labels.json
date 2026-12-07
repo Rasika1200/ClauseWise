@@ -1,0 +1,40 @@
+{
+  "note": "Credit card scenarios for evaluation/agent_eval.py. Labels mark which credit_card playbook issues each agreement contains (the term or fee exists), labelled from the agreement text; every label has a verbatim evidence quote that the tests check against the PDF. Agreements are public CFPB credit card agreement filings.",
+  "side": "cardholder",
+  "scenarios": [
+    {
+      "id": "card-01",
+      "file": "data/demo_contracts/compare/COL00040_Disney_Agreement-255619.pdf",
+      "title": "Disney Visa (Chase) cardmember agreement",
+      "expected": {
+        "penalty_apr": "We may apply the Penalty APR to your account if you",
+        "arbitration": "Unless you timely reject the agreement to arbitrate, disputes with us may be resolved by binding arbitration",
+        "cash_advance_cost": "3% to 5% of the amount of each transaction (minimum fee $10). Cash Advances",
+        "foreign_transaction_fee": "3% of the amount of each transaction in U.S. dollars. Foreign Transactions",
+        "late_fee": "Up to $40. Late Payment",
+        "change_of_terms": "We may change the terms of this agreement including APRs and fees from time to time",
+        "balance_transfer_fee": "3% to 5% of the amount of each transfer (minimum fee $5). Balance Transfers"
+      }
+    },
+    {
+      "id": "card-02",
+      "file": "data/demo_contracts/compare/Credit-Card-Agreement-for-BJs-Mastercard-Cards-in-Capital-One-N.A.-360159.pdf",
+      "title": "BJ's Mastercard (Capital One) credit card agreement",
+      "expected": {
+        "cash_advance_cost": "Cash Advance Either $5 or 5% of the amount of each cash advance, whichever is greater",
+        "late_fee": "Late Payment Up to $40",
+        "change_of_terms": "At any time, we may add, delete or change any term of this Agreement"
+      }
+    },
+    {
+      "id": "card-03",
+      "file": "data/demo_contracts/compare/Credit-Card-Agreement-for-Bass-Pro-Shops-CLUB-Cards-in-Capital-One-N.A.-255664.pdf",
+      "title": "Bass Pro Shops CLUB card (Capital One) credit card agreement",
+      "expected": {
+        "cash_advance_cost": "Cash Advance Either $5 or 5% of the amount of each cash advance, whichever is greater",
+        "late_fee": "Late Payment Up to $40",
+        "change_of_terms": "At any time, we may add, delete or change any term of this Agreement"
+      }
+    }
+  ]
+}

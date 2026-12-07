@@ -271,6 +271,10 @@ def _tool_turn(state: AgentState, config, phase: str) -> Dict:
                          and result.get("accepted", True) is not False,
                          "tokens": used["total_tokens"], "ms": int(secs * 1000)})],
     }
+    if call["name"] == "record_finding" and isinstance(result, dict):
+        g = result.get("grounding")
+        update["trace"][0]["grounding"] = g if isinstance(g, str) else (g or {}).get("status", "")
+        update["trace"][0]["accepted"] = bool(result.get("accepted"))
     if phase == "review":
         update["findings"] = [dict(f) for f in ctx.findings]
     else:
