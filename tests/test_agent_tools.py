@@ -206,3 +206,10 @@ def test_search_hints_at_unrecorded_red_flags(ctx, mocker):
     assert "auto_renewal" in T.search_contract(ctx, "automatically renew successive terms")["hint"]
     T.record_finding(ctx, "auto_renewal", "shall automatically renew for successive one-year terms", "medium", "x")
     assert "auto_renewal" not in T.search_contract(ctx, "automatically renew successive terms").get("hint", "")
+
+
+def test_bm25_mode_never_touches_the_vector_index(mocker):
+    rag = mocker.patch("modules.rag_pipeline.rag_retrieve_and_assemble")
+    c = T.AgentContext("demo.pdf", [CONTRACT[:230], CONTRACT[230:]], CONTRACT, "commercial", "buyer", search_mode="bm25")
+    out = T.search_contract(c, "automatically renew")
+    assert out["method"] == "bm25" and out["passages"] and not rag.called

@@ -24,9 +24,10 @@ from __future__ import annotations
 
 import json
 import operator
+import os
 import time
 import uuid
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from typing import Annotated, Any, Dict, Iterator, List, Optional, TypedDict
 
 from langgraph.checkpoint.memory import InMemorySaver
@@ -39,9 +40,17 @@ from modules.grounding import ground_findings
 from modules.llm_engine import call_llm_tools, usage_meter
 
 
+def _env_int(name: str, default: int) -> int:
+    try:
+        return int(os.getenv(name, default))
+    except ValueError:
+        return default
+
+
 @dataclass
 class Limits:
-    max_review_steps: int = 12
+    # CLAUSEWISE_AGENT_REVIEW_STEPS lowers the review step limit (e.g. for cheap smoke tests)
+    max_review_steps: int = field(default_factory=lambda: _env_int("CLAUSEWISE_AGENT_REVIEW_STEPS", 12))
     max_draft_steps: int = 6
     review_token_budget: int = 22_000
     total_token_budget: int = 32_000

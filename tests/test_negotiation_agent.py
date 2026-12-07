@@ -229,3 +229,10 @@ def test_review_limit_does_not_cut_drafting_short(env, mocker):
     assert r["status"] == "completed (step_limit)"
     assert r["draft_steps"] == 4                                      # 3 tools + finish, all by the drafter
     assert not any(e["kind"] == "tool" and e["phase"] == "finalize" for e in r["trace"])
+
+
+def test_review_step_limit_can_be_lowered_by_env(monkeypatch):
+    monkeypatch.setenv("CLAUSEWISE_AGENT_REVIEW_STEPS", "4")
+    assert NA.Limits().max_review_steps == 4
+    monkeypatch.setenv("CLAUSEWISE_AGENT_REVIEW_STEPS", "x")
+    assert NA.Limits().max_review_steps == 12

@@ -423,6 +423,7 @@ with st.sidebar:
         ("qa",        "💬  Q&A"),
         ("dashboard", "📊  Dashboard"),
         ("compare",   "⚖️  Compare Documents"),
+        ("negotiate", "🤝  Negotiation Agent"),
     ]:
         if st.button(label, key=f"nav_{pid}",
                      type="primary" if st.session_state.page == pid else "secondary",
@@ -1792,6 +1793,14 @@ elif page == "compare":
                              "B_value": rb["value"], "B_assessment": rb["assessment"]}
                             for ra, rb in zip(res["rows_a"], res["rows_b"])]).to_csv(index=False)
         st.download_button("📥 Download comparison (CSV)", csv, file_name="clausewise_comparison.csv", mime="text/csv")
+
+# ══════════════════════════════════════════════════════════════════════════════
+# NEGOTIATION AGENT (LangGraph; runs only on button clicks, see app/agent_page.py)
+# ══════════════════════════════════════════════════════════════════════════════
+elif page == "negotiate":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from agent_page import render_negotiation_page
+    render_negotiation_page(is_cloud_available)
 
 # ── Warm up the neural models after the page has rendered (cold starts stay fast) ──
 try:

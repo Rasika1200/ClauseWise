@@ -42,6 +42,7 @@ rouge-score>=0.1.2
 datasets>=2.19.0
 rank_bm25>=0.2.2
 langfuse>=2.0.0
+langgraph==1.2.24  # Negotiation Agent (graph, human-in-the-loop interrupt)
 
 # API Backend
 fastapi>=0.100.0

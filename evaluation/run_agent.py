@@ -56,16 +56,19 @@ def main():
     ap.add_argument("contract")
     ap.add_argument("--doc-type", default="commercial")
     ap.add_argument("--side", default="buyer")
-    ap.add_argument("--no-index", action="store_true", help="skip vector indexing (search falls back to BM25)")
+    ap.add_argument("--bm25", action="store_true",
+                    help="keyword search only, no vector index (what the app's demo button does)")
     ap.add_argument("--reject-all", action="store_true")
     ap.add_argument("--save", help="write the full result (trace, findings, redlines, email) to this JSON file")
+    ap.add_argument("--record", action="store_true", help="add the metadata the app's replay button shows")
     args = ap.parse_args()
 
     from modules.agent_tools import AgentContext
     from modules.negotiation_agent import run_to_completion
 
-    name, chunk_texts, full_text = load_contract(args.contract, index=not args.no_index)
-    ctx = AgentContext(name, chunk_texts, full_text, args.doc_type, args.side)
+    name, chunk_texts, full_text = load_contract(args.contract, index=not args.bm25)
+    ctx = AgentContext(name, chunk_texts, full_text, args.doc_type, args.side,
+                       search_mode="bm25" if args.bm25 else "hybrid")
     print(f"{name}: {len(chunk_texts)} chunks, {len(full_text):,} chars, side={args.side}")
     decisions = {} if args.reject_all else "approve_all"
     r = run_to_completion(ctx, decisions=decisions, on_event=print_event)
@@ -80,6 +83,12 @@ def main():
         print(f"  redline {x['playbook_issue']}: {x['revised'][:140]}")
     if r["email"]:
         print(f"  email: {r['email']['subject']} ({len(r['email']['body'].split())} words)")
+    if args.record:
+        import datetime
+        from modules.llm_engine import groq_model
+        r["recorded"] = {"date": datetime.date.today().isoformat(), "model": groq_model(),
+                         "side_label": ctx.playbook["sides"][ctx.side], "search": ctx.search_mode,
+                         "human_review": "auto-approved every grounded finding"}
     if args.save:
         os.makedirs(os.path.dirname(os.path.abspath(args.save)), exist_ok=True)
         with open(args.save, "w") as fh:

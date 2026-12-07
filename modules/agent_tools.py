@@ -60,6 +60,7 @@ class AgentContext:
     approved: List[Dict] = field(default_factory=list)       # after human review
     redlines: List[Dict] = field(default_factory=list)
     email: Optional[Dict] = None
+    search_mode: str = "hybrid"   # "bm25": keyword search over chunk_texts only (no vector index or models)
     _text_norm: str = ""
 
     def __post_init__(self):
@@ -105,12 +106,13 @@ def search_contract(ctx: AgentContext, query: str, k: int = 3) -> Dict:
     except (TypeError, ValueError):
         k = 3
     passages, method = [], "hybrid"
-    try:
-        from modules.rag_pipeline import rag_retrieve_and_assemble
-        _, chunks = rag_retrieve_and_assemble(query=query, top_k=k, filter_source_file=ctx.contract_name)
-        passages = chunks[:k]
-    except Exception as e:
-        print(f"search_contract: hybrid retrieval failed ({e}); using BM25 over chunks.")
+    if ctx.search_mode != "bm25":
+        try:
+            from modules.rag_pipeline import rag_retrieve_and_assemble
+            _, chunks = rag_retrieve_and_assemble(query=query, top_k=k, filter_source_file=ctx.contract_name)
+            passages = chunks[:k]
+        except Exception as e:
+            print(f"search_contract: hybrid retrieval failed ({e}); using BM25 over chunks.")
     if not passages:
         passages, method = _bm25_fallback(ctx, query, k), "bm25"
     out = {
