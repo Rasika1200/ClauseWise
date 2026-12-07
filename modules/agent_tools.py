@@ -78,6 +78,37 @@ class AgentContext:
     def issue(self, key: str) -> Optional[Dict]:
         return next((i for i in side_issues(self.playbook, self.side) if i["key"] == key), None)
 
+    @property
+    def other_side(self) -> str:
+        sides = list(self.playbook["sides"]) + list(self.playbook.get("party_names", {}))
+        return next((s for s in sides if s != self.side), "")
+
+    def party_names(self, side: str) -> List[str]:
+        """Names this contract uses for a side (e.g. "Customer"), from the playbook's alias list.
+        Only aliases that occur at least twice are kept; if none do, the whole list is returned."""
+        aliases = self.playbook.get("party_names", {}).get(side, [])
+        return self._names_in_text(side) or aliases
+
+    def _names_in_text(self, side: str) -> List[str]:
+        # Exact case, plus ALL CAPS (disclaimers often shout "SUPPLIER"), so "customer" as a plain word doesn't count
+        return [a for a in self.playbook.get("party_names", {}).get(side, [])
+                if len(re.findall(rf"\b(?:{re.escape(a)}|{re.escape(a.upper())})\b", self.full_text)) >= 2]
+
+    def party_label(self, side: str) -> str:
+        """Short display name for a side: its capitalised names in this contract, e.g. "Customer"."""
+        caps = [n for n in self._names_in_text(side) if n[:1].isupper()]
+        if not caps:
+            caps = [n for n in self.playbook.get("party_names", {}).get(side, []) if n[:1].isupper()][:1]
+        return " / ".join(caps[:2]) or self.playbook["sides"].get(side, side or "other party")
+
+    @property
+    def our_parties(self) -> List[str]:
+        return self.party_names(self.side)
+
+    @property
+    def their_parties(self) -> List[str]:
+        return self.party_names(self.other_side)
+
 
 # ── Review tools ─────────────────────────────────────────────────────────────
 def _bm25_fallback(ctx: AgentContext, query: str, k: int) -> List[Dict]:
@@ -191,15 +222,26 @@ def compare_to_playbook(ctx: AgentContext, clause_type: str, text: str) -> Dict:
     }
 
 
-def record_finding(ctx: AgentContext, playbook_issue: str, quote: str, severity: str, explanation: str) -> Dict:
+RESTRICTED = ("our side", "other side", "both")
+
+
+def record_finding(ctx: AgentContext, playbook_issue: str, quote: str, severity: str, explanation: str,
+                   who_is_restricted: str = "our side") -> Dict:
     """
-    Record one finding. Guardrail: the quote must appear in the contract (verbatim or
-    near-verbatim); otherwise the finding is rejected and the agent is told to re-quote.
+    Record one finding. Guardrails: the clause must burden our side (a clause that only restricts
+    the other party helps us), and the quote must appear in the contract (verbatim or
+    near-verbatim); otherwise the finding is rejected and the agent is told why.
     """
     issue = ctx.issue(playbook_issue)
     if issue is None:
         return {"accepted": False, "reason": f"Unknown playbook_issue '{playbook_issue}'. "
                                              f"Use one of: {', '.join(ctx.issue_keys)}"}
+    who = (who_is_restricted or "our side").strip().lower()
+    if who not in RESTRICTED:
+        who = "our side"
+    if who == "other side":
+        return {"accepted": False, "reason": f"This clause restricts the other party ({ctx.party_label(ctx.other_side)}), "
+                                             f"which protects us ({ctx.party_label(ctx.side)}). Do not record it; move on."}
     severity = (severity or "").lower()
     if severity not in SEVERITIES:
         severity = "medium"
@@ -216,7 +258,8 @@ def record_finding(ctx: AgentContext, playbook_issue: str, quote: str, severity:
         return {"accepted": False, "reason": "Duplicate finding (same issue and quote)."}
     finding = {"id": f"F{len(ctx.findings) + 1}", "playbook_issue": playbook_issue, "label": issue["label"],
                "clause_type": issue["clause_type"], "quote": quote.strip(), "severity": severity,
-               "explanation": (explanation or "").strip()[:400], "grounding": grounding}
+               "explanation": (explanation or "").strip()[:400], "grounding": grounding,
+               "who_is_restricted": who}
     ctx.findings.append(finding)
     return {"accepted": True, "id": finding["id"], "grounding": grounding["status"],
             "findings_so_far": len(ctx.findings)}
@@ -232,7 +275,8 @@ def draft_redline(ctx: AgentContext, clause: str, issue: str, position: str = "s
     if check_quote(clause, ctx._text_norm)["status"] not in ("verbatim", "near_verbatim"):
         return {"error": "Redlines must start from the contract's own wording; pass the finding's quote as clause."}
     target = pb_issue.get(position) if position in ("standard", "acceptable") else position
-    prompt = f"""You are drafting a contract redline for the {ctx.playbook['sides'][ctx.side]}.
+    prompt = f"""You are drafting a contract redline for the {ctx.playbook['sides'][ctx.side]} (called
+{ctx.party_label(ctx.side)} in this contract; the other party is {ctx.party_label(ctx.other_side)}).
 Original clause (verbatim from the contract):
 \"\"\"{clause[:1500]}\"\"\"
 
@@ -273,10 +317,11 @@ def draft_email(ctx: AgentContext, tone: str = "collaborative", findings: Option
         f"- {f['label']} ({f['severity']}): {f['explanation']}\n  Contract text: \"{f['quote'][:300]}\""
         + (f"\n  Proposed wording: \"{redlines[f['playbook_issue']]['revised'][:400]}\"" if f["playbook_issue"] in redlines else "")
         for f in chosen)
-    prompt = f"""Write a short negotiation email from the {ctx.playbook['sides'][ctx.side]} to the other party
-about the contract "{ctx.contract_name}". Tone: {tone}.
+    prompt = f"""Write a short negotiation email from the {ctx.party_label(ctx.side)} to the other party,
+the {ctx.party_label(ctx.other_side)}, about their {ctx.playbook['label'].lower()}. Tone: {tone}.
 Raise each point below, explain briefly why, and propose the change. Quote contract text only
-from the points given. Do not invent deadlines, amounts or names. Sign off as "[Your name]".
+from the points given. Refer to the contract as "the Agreement"; never mention file names.
+Do not invent deadlines, amounts or names. Sign off as "[Your name]".
 
 Points:
 {points}
@@ -318,8 +363,10 @@ def review_tool_schemas(ctx: AgentContext) -> List[Dict]:
             {"playbook_issue": {"type": "string", "enum": ctx.issue_keys},
              "quote": {"type": "string", "description": "Exact contract text (one or two sentences)"},
              "severity": {"type": "string", "enum": list(SEVERITIES)},
-             "explanation": {"type": "string", "description": "Why this matters for our side, one or two sentences"}},
-            ["playbook_issue", "quote", "severity", "explanation"]),
+             "explanation": {"type": "string", "description": "Why this matters for our side, one or two sentences"},
+             "who_is_restricted": {"type": "string", "enum": list(RESTRICTED),
+                                   "description": "Whose rights or money the clause limits"}},
+            ["playbook_issue", "quote", "severity", "explanation", "who_is_restricted"]),
     ]
 
 

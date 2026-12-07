@@ -143,6 +143,7 @@ def test_draft_email_covers_approved_findings(ctx, mocker):
     assert out["ok"] and ctx.email["finding_ids"] == ["F2"] and ctx.email["tone"] == "firm"
     prompt = llm.call_args[0][0]
     assert "Minimum purchase commitment" in prompt and "Automatic renewal" not in prompt
+    assert "test.pdf" not in prompt and "the Customer" in prompt and "the Supplier" in prompt
 
 
 def test_draft_email_without_findings_is_an_error(ctx):
@@ -213,3 +214,29 @@ def test_bm25_mode_never_touches_the_vector_index(mocker):
     c = T.AgentContext("demo.pdf", [CONTRACT[:230], CONTRACT[230:]], CONTRACT, "commercial", "buyer", search_mode="bm25")
     out = T.search_contract(c, "automatically renew")
     assert out["method"] == "bm25" and out["passages"] and not rag.called
+
+
+# ── party awareness ──────────────────────────────────────────────────────────
+def test_party_names_come_from_the_contract(ctx):
+    assert ctx.our_parties == ["Customer"] and ctx.their_parties == ["Supplier"]
+    assert ctx.party_label("buyer") == "Customer" and ctx.other_side == "vendor"
+    vendor = T.AgentContext("x", [], "Licensor grants. Licensee pays. Licensee may audit. Licensor warrants.",
+                            "commercial", "vendor")
+    assert vendor.our_parties == ["Licensor"] and vendor.their_parties == ["Licensee"]
+    sparse = T.AgentContext("x", [], "No party names here.", "commercial", "buyer")
+    assert "Customer" in sparse.our_parties and len(sparse.our_parties) > 1     # falls back to every alias
+
+
+def test_single_side_playbook_still_knows_the_other_party():
+    card = T.AgentContext("x", [], "We may change the terms. We will tell you. You must pay us.", "credit_card", "cardholder")
+    assert card.other_side == "issuer" and "We" not in card.their_parties and card.party_label("issuer") == "Bank"
+
+
+def test_record_finding_refuses_clauses_that_only_restrict_the_other_party(ctx):
+    q = "IN NO EVENT SHALL SUPPLIER'S AGGREGATE LIABILITY EXCEED THE FEES PAID"
+    out = T.record_finding(ctx, "liability_cap", q, "high", "x", who_is_restricted="other side")
+    assert out["accepted"] is False and "Supplier" in out["reason"] and not ctx.findings
+    ok = T.record_finding(ctx, "liability_cap", q, "high", "x", who_is_restricted="both")
+    assert ok["accepted"] and ctx.findings[0]["who_is_restricted"] == "both"
+    schema = next(s for s in T.review_tool_schemas(ctx) if s["function"]["name"] == "record_finding")
+    assert "who_is_restricted" in schema["function"]["parameters"]["required"]

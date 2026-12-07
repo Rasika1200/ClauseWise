@@ -161,7 +161,10 @@ def _issue_lines(ctx: T.AgentContext) -> str:
 
 def review_prompt(ctx: T.AgentContext, limits: Limits) -> List[Dict]:
     side = ctx.playbook["sides"][ctx.side]
+    ours, theirs = ", ".join(ctx.our_parties), ", ".join(ctx.their_parties)
     system = f"""You review a {ctx.playbook['label']} for the {side}. Find terms that are bad for the {side} according to this playbook, with exact evidence.
+You represent the {ctx.party_label(ctx.side)} (named in this contract as: {ours}). The other party is the {ctx.party_label(ctx.other_side)} (named as: {theirs}).
+Before recording a finding, check whose rights the clause restricts: only record it if it burdens your side. A clause that limits the other party (e.g. exclusivity or a non-compete binding them) protects you, so skip it.
 
 Playbook issues (key: label. Red flag):
 {_issue_lines(ctx)}
@@ -174,7 +177,7 @@ Rules:
 - Never assume what the contract says. Quote only text you saw in a search result, copied word for word (one sentence or clause, at least 8 words). If a quote is rejected, copy from the sentences it returns or move on.
 - Severity: high = matches the red flag, medium = worse than our standard, low = minor.
 - You have at most {limits.max_review_steps} tool calls. Call finish_review when you have covered the main issues."""
-    user = f"Contract: {ctx.contract_name}. Review it for the {side} and record the findings."
+    user = f"Review the contract for the {side} ({ctx.party_label(ctx.side)}) and record the findings."
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 

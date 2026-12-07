@@ -6,6 +6,10 @@
     "buyer": "Buyer / customer",
     "vendor": "Vendor / supplier"
   },
+  "party_names": {
+    "buyer": ["Customer", "Buyer", "Purchaser", "Client", "Licensee", "Distributor", "Reseller"],
+    "vendor": ["Supplier", "Vendor", "Seller", "Manufacturer", "Provider", "Service Provider", "Licensor", "Consultant", "Contractor"]
+  },
   "issues": [
     {
       "key": "liability_cap",

@@ -33,6 +33,10 @@ generated from the cached runs in [`agent_eval_runs/`](agent_eval_runs/) by
 CUAD marks whether a clause type is *present*, not whether it is bad for one side. The playbook treats each
 of these clause types as a negotiation point for the side it lists, so presence is a reasonable proxy, but
 not a perfect one: a present clause can already be acceptable, and then the agent is right to skip it.
+The agent also skips, by design, a clause that only restricts the *other* party (for example exclusivity
+granted to the buyer protects the buyer): it is told which party names stand for its side, and
+`record_finding` refuses a finding marked as restricting only the other side. CUAD presence still counts
+such a clause as expected, so recall against it is a lower bound.
 
 ## Metrics
 

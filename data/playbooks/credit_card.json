@@ -5,6 +5,10 @@
   "sides": {
     "cardholder": "Cardholder"
   },
+  "party_names": {
+    "cardholder": ["you", "your", "Cardholder", "Cardmember"],
+    "issuer": ["we", "us", "our", "Bank", "Issuer"]
+  },
   "issues": [
     {
       "key": "penalty_apr",

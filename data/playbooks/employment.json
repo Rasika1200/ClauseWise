@@ -6,6 +6,10 @@
     "employee": "Employee",
     "employer": "Employer"
   },
+  "party_names": {
+    "employee": ["Employee", "Executive", "you"],
+    "employer": ["Company", "Employer", "Corporation"]
+  },
   "issues": [
     {
       "key": "non_compete",
