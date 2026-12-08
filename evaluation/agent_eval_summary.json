@@ -1,4 +1,254 @@
 {
- "n_runs": 0,
- "n_scenarios": 20
+ "n_runs": 4,
+ "n_scenarios": 20,
+ "dates": [
+  "2026-12-08"
+ ],
+ "model": "openai/gpt-oss-20b",
+ "issues": {
+  "all": {
+   "runs": 4,
+   "expected": 15,
+   "found": 5,
+   "tp": 5,
+   "precision": 1.0,
+   "recall": 0.3333333333333333
+  },
+  "cuad_buyer": {
+   "runs": 2,
+   "expected": 8,
+   "found": 2,
+   "tp": 2,
+   "precision": 1.0,
+   "recall": 0.25
+  },
+  "cuad_vendor": {
+   "runs": 2,
+   "expected": 7,
+   "found": 3,
+   "tp": 3,
+   "precision": 1.0,
+   "recall": 0.42857142857142855
+  },
+  "cards": {
+   "runs": 0,
+   "expected": 0,
+   "found": 0,
+   "tp": 0,
+   "precision": null,
+   "recall": null
+  }
+ },
+ "per_issue": {
+  "anti_assignment": {
+   "expected": 4,
+   "found_correctly": 2,
+   "false_positive": 0
+  },
+  "auto_renewal": {
+   "expected": 1,
+   "found_correctly": 0,
+   "false_positive": 0
+  },
+  "exclusivity": {
+   "expected": 1,
+   "found_correctly": 1,
+   "false_positive": 0
+  },
+  "liability_cap": {
+   "expected": 1,
+   "found_correctly": 0,
+   "false_positive": 0
+  },
+  "non_compete": {
+   "expected": 3,
+   "found_correctly": 0,
+   "false_positive": 0
+  },
+  "termination_for_convenience": {
+   "expected": 3,
+   "found_correctly": 1,
+   "false_positive": 0
+  },
+  "ip_assignment": {
+   "expected": 1,
+   "found_correctly": 1,
+   "false_positive": 0
+  },
+  "insurance": {
+   "expected": 1,
+   "found_correctly": 0,
+   "false_positive": 0
+  }
+ },
+ "evidence_match": {
+  "matched": 4,
+  "of_tp": 5
+ },
+ "quote_grounding": {
+  "ok": 5,
+  "checked": 5,
+  "record_attempts": 5
+ },
+ "ungrounded_reaching_review": 0,
+ "tool_calls": {
+  "total": 51,
+  "invalid": 0
+ },
+ "repaired": {
+  "turns": 2,
+  "of": 56
+ },
+ "checks": {
+  "searched_before_recording": 4,
+  "recorded_when_issues_exist": 4,
+  "drafter_redlined_every_approved": 4,
+  "drafter_wrote_email": 4
+ },
+ "all_checks": 4,
+ "finalize_fallback": 0,
+ "statuses": {
+  "completed (token_budget)": 3,
+  "completed": 1
+ },
+ "review_limits": {
+  "step_limit": 0,
+  "token_budget": 3,
+  "time_limit": 0
+ },
+ "steps": {
+  "mean": 14,
+  "median": 14.0
+ },
+ "tokens": {
+  "mean": 25948.25,
+  "median": 25806.0,
+  "total": 103793
+ },
+ "seconds_in_nodes": {
+  "mean": 166.5225,
+  "median": 164.65
+ },
+ "wall_seconds": {
+  "mean": 166.8,
+  "median": 164.9,
+  "max": 209.4
+ },
+ "runs": [
+  {
+   "id": "cuad-buyer-01",
+   "title": "GentechHoldingsInc_20190808_1-A_EX1A-6 MAT CTRCT_11776814_EX1A-6 MAT CTRCT_Distributor Agreement",
+   "side": "buyer",
+   "expected": [
+    "anti_assignment",
+    "auto_renewal",
+    "exclusivity",
+    "liability_cap",
+    "non_compete"
+   ],
+   "found": [
+    "exclusivity"
+   ],
+   "tp": [
+    "exclusivity"
+   ],
+   "fp": [],
+   "fn": [
+    "anti_assignment",
+    "auto_renewal",
+    "liability_cap",
+    "non_compete"
+   ],
+   "status": "completed (token_budget)",
+   "steps": 14,
+   "tokens": 26203,
+   "wall_seconds": 128.0,
+   "quote_ok": 1,
+   "quote_checked": 1
+  },
+  {
+   "id": "cuad-buyer-02",
+   "title": "PrecheckHealthServicesInc_20200320_8-K_EX-99.2_12070169_EX-99.2_Distributor Agreement",
+   "side": "buyer",
+   "expected": [
+    "anti_assignment",
+    "non_compete",
+    "termination_for_convenience"
+   ],
+   "found": [
+    "anti_assignment"
+   ],
+   "tp": [
+    "anti_assignment"
+   ],
+   "fp": [],
+   "fn": [
+    "non_compete",
+    "termination_for_convenience"
+   ],
+   "status": "completed",
+   "steps": 14,
+   "tokens": 24196,
+   "wall_seconds": 146.8,
+   "quote_ok": 1,
+   "quote_checked": 1
+  },
+  {
+   "id": "cuad-vendor-01",
+   "title": "DRIVENDELIVERIES,INC_05_22_2020-EX-10.4-CONSULTING AGREEMENT",
+   "side": "vendor",
+   "expected": [
+    "anti_assignment",
+    "ip_assignment",
+    "non_compete",
+    "termination_for_convenience"
+   ],
+   "found": [
+    "ip_assignment",
+    "termination_for_convenience"
+   ],
+   "tp": [
+    "ip_assignment",
+    "termination_for_convenience"
+   ],
+   "fp": [],
+   "fn": [
+    "anti_assignment",
+    "non_compete"
+   ],
+   "status": "completed (token_budget)",
+   "steps": 15,
+   "tokens": 27985,
+   "wall_seconds": 209.4,
+   "quote_ok": 2,
+   "quote_checked": 2
+  },
+  {
+   "id": "cuad-vendor-02",
+   "title": "Principal Life Insurance Company - Broker Dealer Marketing and Servicing Agreement",
+   "side": "vendor",
+   "expected": [
+    "anti_assignment",
+    "insurance",
+    "termination_for_convenience"
+   ],
+   "found": [
+    "anti_assignment"
+   ],
+   "tp": [
+    "anti_assignment"
+   ],
+   "fp": [],
+   "fn": [
+    "insurance",
+    "termination_for_convenience"
+   ],
+   "status": "completed (token_budget)",
+   "steps": 13,
+   "tokens": 25409,
+   "wall_seconds": 183.0,
+   "quote_ok": 1,
+   "quote_checked": 1
+  }
+ ]
 }

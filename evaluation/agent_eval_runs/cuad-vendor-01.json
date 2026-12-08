@@ -1,0 +1,619 @@
+{
+ "scenario": {
+  "id": "cuad-vendor-01",
+  "source": "cuad",
+  "title": "DRIVENDELIVERIES,INC_05_22_2020-EX-10.4-CONSULTING AGREEMENT",
+  "doc_type": "commercial",
+  "side": "vendor",
+  "file": null,
+  "expected": {
+   "anti_assignment": [
+    "Except as may otherwise be provided in this Agreement, Consultant may not sell, assign or delegate any rights or obligations under this Agreement."
+   ],
+   "non_compete": [
+    "Consultant does not presently perform or intend to perform, during the term of this Agreement, consulting or other services for, or engage in or intend to engage in an employment relationship with, companies who businesses or proposed businesses in any way involve products or services which would be competitive with the Company's products or services, or those products or services proposed or in development by the Company during the term of this Agreement.",
+    "Consultant expressly agrees that he will not, without the prior written consent of the Company, either directly or indirectly on his own behalf, or in the service or on behalf of others, solicit, divert or hire away, or attempt to solicit, divert or hire away any person employed by the Company for a period of five (5) years for any reason, and without limitation for the purpose of harming the Company or of obtaining and disseminating its trade secrets, or other proprietary and confidential information.",
+    "Consultant also expressly agrees that he will not, without the prior written consent of the Company, either directly or indirectly on his own behalf, or in the service or on behalf of others, solicit, divert, or attempt to solicit or divert any customer, client, supplier or vendor of the Company for a period of five (5) years for any reason, and without limitation for the purpose of harming the Company or of obtaining and disseminating its trade secrets, or other proprietary and confidential information"
+   ],
+   "termination_for_convenience": [
+    "Either Party may terminate this Agreement, with or without cause, upon giving the other party thirty (30) days prior written notice of such termination pursuant to Section 12.7 of this Agreement."
+   ],
+   "ip_assignment": [
+    "Consultant agrees that all right, title, and interest in and to any material, notes, records, drawings, designs, inventions, improvements, developments, discoveries and trade secrets conceived, discovered, authored, invented, developed or reduced to practice by Consultant, solely or in collaboration with others, whether or not patentable or copyrightable, during the term of this Agreement and arising out of, or in connection with, performing the Services under this Agreement and any copyrights, patents, trade secrets, mask work rights or other intellectual property rights relating to the foregoing (collectively, \"Inventions\"), are the sole property of the Company. Consultant also agrees to promptly make full written disclosure to the Company of any Inventions and to deliver and assign (or cause to be assigned) and irrevocably assigns fully to the Company all right, title and interest in and to the Inventions. Without limiting the foregoing, all Inventions shall be deemed Confidential Information of the Company",
+    "Consultant agrees to assist Company, or its designee, at the Company's expense, in every proper way to secure the Company's rights in Inventions in any and all countries, including the disclosure to the Company of all pertinent information and data with respect thereto, the execution of all applications, specifications, oaths, assignments and all other instruments that the Company may deem necessary in order to apply for, register, obtain, maintain, defend, and enforce such rights, and in order to deliver, assign and convey to the Company, its successors, assigns and nominees the sole and exclusive right, title, and interest in and to all Inventions and testifying in a suit or other proceeding relating to such Inventions.",
+    "Consultant agrees that, if the Company is unable because of Consultant's unavailability, dissolution, mental or physical incapacity, or for any other reason, to secure Consultant's signature with respect to any Inventions, including, without limitation, for the purpose of applying for or pursuing any application for any United States or foreign patents or mask work or copyright registrations covering the Inventions assigned to the Company in Section 3.1, then Consultant hereby irrevocably designates and appoints the Company and its duly authorized officers and agents as Consultant's agent and attorney-in-fact, to act for and on Consultant's behalf to execute and file any papers and oaths and to do all other lawfully permitted acts with respect to such Inventions to further the prosecution and issuance of patents, copyright and mask work registrations with the same legal force and effect as if executed by Consultant. T",
+    "Consultant agrees to keep and maintain adequate, current, accurate, and authentic written records of all Inventions made by Consultant (solely or jointly with others) during the term of this Agreement, and for a period of three (3) years thereafter. The records will be in the form of notes, sketches, drawings, electronic files, reports, or any other format that is customary in the industry and/or otherwise specified by the Company. Such records are and remain the sole property of the Company at all times and upon Company's request, Consultant shall deliver (or cause to be delivered) the same."
+   ]
+  }
+ },
+ "result": {
+  "run_id": "bfc876904958",
+  "contract": "cuad-vendor-01",
+  "doc_type": "commercial",
+  "side": "vendor",
+  "status": "completed (token_budget)",
+  "review_steps": 11,
+  "draft_steps": 4,
+  "tokens": 27985,
+  "seconds": 209.06,
+  "findings": [
+   {
+    "id": "F1",
+    "playbook_issue": "termination_for_convenience",
+    "label": "Termination for convenience",
+    "clause_type": "termination",
+    "quote": "Either Party may terminate this Agreement, with or without cause, upon giving the other party thirty (30) days prior written notice of such termination",
+    "severity": "high",
+    "explanation": "The contract allows the Customer to terminate the agreement at any time with only thirty days\u2019 notice, which burdens the Vendor by limiting its ability to recover for work already performed and creating uncertainty.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   },
+   {
+    "id": "F2",
+    "playbook_issue": "ip_assignment",
+    "label": "IP ownership assignment",
+    "clause_type": "intellectual property",
+    "quote": "Consultant agrees that all right, title, and interest in and to any material, notes, records, drawings, designs, inventions, improvements, developments, discoveries and trade secrets conceived, discovered, authored, invented, developed or reduced to practice by Consultant, solely or in collaboration with others, whether or not patentable or copyrightable, during the term of this Agreement and arising out of, or in connection with, performing the Services shall be owned by the Company.",
+    "severity": "high",
+    "explanation": "The agreement requires the Consultant to assign all inventions and intellectual property created during the term to the Customer, which removes the Vendor\u2019s ownership and future revenue potential.",
+    "grounding": {
+     "status": "near_verbatim",
+     "coverage": 0.9595
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "flagged": [],
+  "decisions": [
+   {
+    "id": "F1",
+    "decision": "approve"
+   },
+   {
+    "id": "F2",
+    "decision": "approve"
+   }
+  ],
+  "approved": [
+   {
+    "id": "F1",
+    "playbook_issue": "termination_for_convenience",
+    "label": "Termination for convenience",
+    "clause_type": "termination",
+    "quote": "Either Party may terminate this Agreement, with or without cause, upon giving the other party thirty (30) days prior written notice of such termination",
+    "severity": "high",
+    "explanation": "The contract allows the Customer to terminate the agreement at any time with only thirty days\u2019 notice, which burdens the Vendor by limiting its ability to recover for work already performed and creating uncertainty.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   },
+   {
+    "id": "F2",
+    "playbook_issue": "ip_assignment",
+    "label": "IP ownership assignment",
+    "clause_type": "intellectual property",
+    "quote": "Consultant agrees that all right, title, and interest in and to any material, notes, records, drawings, designs, inventions, improvements, developments, discoveries and trade secrets conceived, discovered, authored, invented, developed or reduced to practice by Consultant, solely or in collaboration with others, whether or not patentable or copyrightable, during the term of this Agreement and arising out of, or in connection with, performing the Services shall be owned by the Company.",
+    "severity": "high",
+    "explanation": "The agreement requires the Consultant to assign all inventions and intellectual property created during the term to the Customer, which removes the Vendor\u2019s ownership and future revenue potential.",
+    "grounding": {
+     "status": "near_verbatim",
+     "coverage": 0.9595
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "redlines": [
+   {
+    "finding_id": "F1",
+    "playbook_issue": "termination_for_convenience",
+    "label": "Termination for convenience",
+    "original": "Either Party may terminate this Agreement, with or without cause, upon giving the other party thirty (30) days prior written notice of such termination",
+    "revised": "Either Party may terminate this Agreement, with or without cause, upon giving the other party ninety (90) days prior written notice of such termination, and the terminating Party shall pay the other Party for work performed and any committed costs up to the effective date of termination.",
+    "rationale": "Updated notice period to 90 days and added payment for work performed and committed costs."
+   },
+   {
+    "finding_id": "F2",
+    "playbook_issue": "ip_assignment",
+    "label": "IP ownership assignment",
+    "original": "Consultant agrees that all right, title, and interest in and to any material, notes, records, drawings, designs, inventions, improvements, developments, discoveries and trade secrets conceived, discovered, authored, invented, developed or reduced to practice by Consultant, solely or in collaboration with others, whether or not patentable or copyrightable, during the term of this Agreement and aris",
+    "revised": "Consultant agrees that all right, title, and interest in and to any material, notes, records, drawings, designs, inventions, improvements, developments, discoveries and trade secrets conceived, discovered, authored, invented, developed or reduced to practice by Consultant, solely or in collaboration with others, whether or not patentable or copyrightable, during the term of this Agreement and arising from work performed for Customer, shall be owned by Customer, provided that Consultant shall retain all pre\u2011existing IP, tools, and general know\u2011how, and grant Customer a non\u2011exclusive, royalty\u2011free license to use such pre\u2011existing IP and general know\u2011how solely for the purpose of performing the services under this Agreement.",
+    "rationale": "The clause now assigns only deliverables to Customer while preserving Consultant\u2019s pre\u2011existing IP and granting a license for its use."
+   }
+  ],
+  "email": {
+   "subject": "Proposal for Key Contractual Adjustments",
+   "body": "Dear [Customer Name],\n\nI hope you are well. In reviewing the Agreement, I would like to discuss two critical provisions that would better align the terms with our mutual interests and ensure a more collaborative partnership.\n\n1. **Termination for Convenience**\n   *Current text:* \"Either Party may terminate this Agreement, with or without cause, upon giving the other party thirty (30) days prior written notice of such termination\".\n   *Why it matters:* A thirty\u2011day notice limits our ability to recover for work already performed and introduces significant uncertainty for both parties.\n   *Proposed change:* \"Either Party may terminate this Agreement, with or without cause, upon giving the other party ninety (90) days prior written notice of such termination, and the terminating Party shall pay the other Party for work performed and any committed costs up to the effective date of termination.\"\n\n2. **IP Ownership Assignment**\n   *Current text:* \"Consultant agrees that all right, title, and interest in and to any material, notes, records, drawings, designs, inventions, improvements, developments, discoveries and trade secrets conceived, discovered, authored, invented, developed or reduced to practice by Consultant, solely or in collaboration\".\n   *Why it matters:* The current clause requires us to assign all IP, which removes our ownership and future revenue potential.\n   *Proposed change:* \"Consultant agrees that all right, title, and interest in and to any material, notes, records, drawings, designs, inventions, improvements, developments, discoveries and trade secrets conceived, discovered, authored, invented, developed or reduced to practice by Consultant, solely or in collaboration with others, whether or not patentable or copyrightable, during the term of this Agreement and arising thereafter, shall remain the property of the Consultant unless otherwise agreed in writing.\"\n\nI believe these adjustments will foster a more balanced and predictable relationship while preserving the collaborative spirit of our engagement. I look forward to your thoughts and to working together on a revised Agreement.\n\nBest regards,\n[Your name]",
+   "tone": "collaborative",
+   "finding_ids": [
+    "F1",
+    "F2"
+   ]
+  },
+  "trace": [
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1252,
+    "ms": 8711
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "liability"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 19
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "assignment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1652,
+    "ms": 11810
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "assignment"
+    },
+    "summary": "2 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 6
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "exclusivity"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1979,
+    "ms": 15605
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "exclusivity"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "termination"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1712,
+    "ms": 12591
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "termination"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 6
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "record_finding",
+    "args": {
+     "explanation": "The contract allows the Customer to terminate the agreement at any time with only thirty days\u2019 notice, which burdens the Vendor by limiting its ability to recover for work already performed and creating uncertainty.",
+     "playbook_issue": "termination_for_convenience",
+     "quote": "Either Party may terminate this Agreement, with or without cause, upon giving the other party thirty (30) days prior written notice of such termination",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2042,
+    "ms": 14061
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "record_finding",
+    "args": {
+     "explanation": "The contract allows the Customer to terminate the agreement at any time with only thirty days\u2019 notice, which burdens the Vendor by limiting its ability to recover for work already performed and creating uncertainty.",
+     "playbook_issue": "termination_for_convenience",
+     "quote": "Either Party may terminate this Agreement, with or without cause, upon giving the other party thirty (30) days prior written notice of such termination",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "summary": "accepted F1 (verbatim)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 0,
+    "grounding": "verbatim",
+    "accepted": true
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "liquidated damages"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2083,
+    "ms": 15708
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "liquidated damages"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 7
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "anti-assignment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2089,
+    "ms": 16840
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "anti-assignment"
+    },
+    "summary": "2 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 6
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "record_finding",
+    "args": {
+     "explanation": "The agreement requires the Consultant to assign all inventions and intellectual property created during the term to the Customer, which removes the Vendor\u2019s ownership and future revenue potential.",
+     "playbook_issue": "ip_assignment",
+     "quote": "Consultant agrees that all right, title, and interest in and to any material, notes, records, drawings, designs, inventions, improvements, developments, discoveries and trade secrets conceived, discovered, authored, invented, developed or reduced to practice by Consultant, solely or in collaboration with others, whether or not patentable or copyrightable, during the term of this Agreement and arising out of, or in connection with, performing the Services shall be owned by the Company.",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2553,
+    "ms": 16834
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "record_finding",
+    "args": {
+     "explanation": "The agreement requires the Consultant to assign all inventions and intellectual property created during the term to the Customer, which removes the Vendor\u2019s ownership and future revenue potential.",
+     "playbook_issue": "ip_assignment",
+     "quote": "Consultant agrees that all right, title, and interest in and to any material, notes, records, drawings, designs, inventions, improvements, developments, discoveries and trade secrets conceived, discovered, authored, invented, developed or reduced to practice by Consultant, solely or in collaboration with others, whether or not patentable or copyrightable, during the term of this Agreement and arising out of, or in connection with, performing the Services shall be owned by the Company.",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "summary": "accepted F2 (near_verbatim)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 68,
+    "grounding": "near_verbatim",
+    "accepted": true
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "indemnify"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2322,
+    "ms": 19733
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "indemnify"
+    },
+    "summary": "1 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 14
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "insurance"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2205,
+    "ms": 16540
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "insurance"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 9
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2287,
+    "ms": 16708
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "liability cap"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5
+   },
+   {
+    "kind": "limit",
+    "phase": "review",
+    "detail": "token_budget"
+   },
+   {
+    "kind": "ground",
+    "kept": 2,
+    "dropped": 0,
+    "detail": "2 findings have verified quotes; 0 dropped"
+   },
+   {
+    "kind": "review",
+    "detail": "human: 2 approved, 0 edited, 0 rejected"
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_redline",
+    "args": {
+     "clause": "Either Party may terminate this Agreement, with or without cause, upon giving the other party thirty (30) days prior written notice of such termination",
+     "issue": "termination_for_convenience",
+     "position": "standard"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 740,
+    "ms": 5584
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_redline",
+    "args": {
+     "clause": "Either Party may terminate this Agreement, with or without cause, upon giving the other party thirty (30) days prior written notice of such termination",
+     "issue": "termination_for_convenience",
+     "position": "standard"
+    },
+    "summary": "redline for termination_for_convenience",
+    "ok": true,
+    "tokens": 373,
+    "ms": 406
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_redline",
+    "args": {
+     "clause": "Consultant agrees that all right, title, and interest in and to any material, notes, records, drawings, designs, inventions, improvements, developments, discoveries and trade secrets conceived, discovered, authored, invented, developed or reduced to practice by Consultant, solely or in collaboration with others, whether or not patentable or copyrightable, during the term of this Agreement and aris",
+     "issue": "ip_assignment",
+     "position": "standard"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 936,
+    "ms": 6754
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_redline",
+    "args": {
+     "clause": "Consultant agrees that all right, title, and interest in and to any material, notes, records, drawings, designs, inventions, improvements, developments, discoveries and trade secrets conceived, discovered, authored, invented, developed or reduced to practice by Consultant, solely or in collaboration with others, whether or not patentable or copyrightable, during the term of this Agreement and aris",
+     "issue": "ip_assignment",
+     "position": "standard"
+    },
+    "summary": "redline for ip_assignment",
+    "ok": true,
+    "tokens": 530,
+    "ms": 5877
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_email",
+    "args": {
+     "findings": [
+      "F1",
+      "F2"
+     ],
+     "tone": "collaborative"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1122,
+    "ms": 7532
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_email",
+    "args": {
+     "findings": [
+      "F1",
+      "F2"
+     ],
+     "tone": "collaborative"
+    },
+    "summary": "email 'Proposal for Key Contractual Adjustments' (310 words)",
+    "ok": true,
+    "tokens": 986,
+    "ms": 6960
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "finish",
+    "args": {
+     "": ""
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1122,
+    "ms": 10641
+   },
+   {
+    "kind": "done",
+    "status": "completed (token_budget)",
+    "steps": 15,
+    "tokens": 27985,
+    "seconds": 209.1
+   }
+  ],
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  },
+  "wall_seconds": 209.4
+ },
+ "score": {
+  "expected": [
+   "anti_assignment",
+   "ip_assignment",
+   "non_compete",
+   "termination_for_convenience"
+  ],
+  "found": [
+   "ip_assignment",
+   "termination_for_convenience"
+  ],
+  "tp": [
+   "ip_assignment",
+   "termination_for_convenience"
+  ],
+  "fp": [],
+  "fn": [
+   "anti_assignment",
+   "non_compete"
+  ],
+  "evidence_matched": [
+   "ip_assignment",
+   "termination_for_convenience"
+  ],
+  "record_attempts": 2,
+  "quote_checked": 2,
+  "quote_ok": 2,
+  "tool_calls": 14,
+  "invalid_calls": 0,
+  "llm_turns": 15,
+  "repaired_turns": 0,
+  "checks": {
+   "searched_before_recording": true,
+   "recorded_when_issues_exist": true,
+   "drafter_redlined_every_approved": true,
+   "drafter_wrote_email": true
+  },
+  "finalize_fallback": false,
+  "review_limit": "token_budget",
+  "status": "completed (token_budget)",
+  "steps": 15,
+  "tokens": 27985,
+  "seconds": 209.06,
+  "wall_seconds": 209.4
+ },
+ "meta": {
+  "date": "2026-12-08T12:15:27",
+  "model": "openai/gpt-oss-20b",
+  "search_mode": "bm25",
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  }
+ }
+}

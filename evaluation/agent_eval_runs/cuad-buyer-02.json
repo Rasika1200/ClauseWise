@@ -1,0 +1,523 @@
+{
+ "scenario": {
+  "id": "cuad-buyer-02",
+  "source": "cuad",
+  "title": "PrecheckHealthServicesInc_20200320_8-K_EX-99.2_12070169_EX-99.2_Distributor Agreement",
+  "doc_type": "commercial",
+  "side": "buyer",
+  "file": null,
+  "expected": {
+   "anti_assignment": [
+    "This Agreement shall not be assigned by the Distributor without the prior written consent of the Principal."
+   ],
+   "non_compete": [
+    "Unless accepted by the Principal, the Distributor agrees that during the term of this Agreement, the Distributor, either directly or indirectly, shall handle no products that are competitive with the Products within the Territory."
+   ],
+   "termination_for_convenience": [
+    "This Agreement shall be in effect until March 18. 2021, unless sooner terminated by either party upon (30) days written notice, without cause."
+   ]
+  }
+ },
+ "result": {
+  "run_id": "017888ade603",
+  "contract": "cuad-buyer-02",
+  "doc_type": "commercial",
+  "side": "buyer",
+  "status": "completed",
+  "review_steps": 11,
+  "draft_steps": 3,
+  "tokens": 24196,
+  "seconds": 146.43,
+  "findings": [
+   {
+    "id": "F1",
+    "playbook_issue": "anti_assignment",
+    "label": "Restriction on assignment",
+    "clause_type": "assignment",
+    "quote": "This Agreement shall not be assigned by the Distributor without the prior written consent of the Principal",
+    "severity": "high",
+    "explanation": "The clause restricts the Distributor\u2019s ability to transfer its rights or obligations, limiting flexibility and potentially exposing the Distributor to loss of business if the Supplier refuses consent.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "flagged": [],
+  "decisions": [
+   {
+    "id": "F1",
+    "decision": "approve"
+   }
+  ],
+  "approved": [
+   {
+    "id": "F1",
+    "playbook_issue": "anti_assignment",
+    "label": "Restriction on assignment",
+    "clause_type": "assignment",
+    "quote": "This Agreement shall not be assigned by the Distributor without the prior written consent of the Principal",
+    "severity": "high",
+    "explanation": "The clause restricts the Distributor\u2019s ability to transfer its rights or obligations, limiting flexibility and potentially exposing the Distributor to loss of business if the Supplier refuses consent.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "redlines": [
+   {
+    "finding_id": "F1",
+    "playbook_issue": "anti_assignment",
+    "label": "Restriction on assignment",
+    "original": "This Agreement shall not be assigned by the Distributor without the prior written consent of the Principal",
+    "revised": "This Agreement shall not be assigned by the Distributor without the prior written consent of the Principal, except that the Distributor may assign this Agreement to an affiliate or to a successor in a merger or sale of the Distributor\u2019s business without such consent.",
+    "rationale": "Allows assignment to affiliates or successors in a merger/sale while retaining consent requirement for other assignments."
+   }
+  ],
+  "email": {
+   "subject": "Request for Amendment to Assignment Clause",
+   "body": "Dear [Supplier Name],\n\nI hope you are well. We value our partnership and want to ensure the Agreement remains mutually beneficial. I would like to discuss the assignment clause:\n\n\"This Agreement shall not be assigned by the Distributor without the prior written consent of the Principal\"\n\nThis restriction limits the Distributor\u2019s flexibility and could expose us to business loss if consent is denied. To maintain operational agility while protecting both parties, I propose the following amendment:\n\n\"This Agreement shall not be assigned by the Distributor without the prior written consent of the Principal, except that the Distributor may assign this Agreement to an affiliate or to a successor in a merger or sale of the Distributor\u2019s business without such consent.\"\n\nI believe this change preserves the Supplier\u2019s interests while granting the Distributor necessary flexibility. Please let me know your thoughts.\n\nThank you for your consideration.\n\nBest regards,\n[Your name]",
+   "tone": "collaborative",
+   "finding_ids": [
+    "F1"
+   ]
+  },
+  "trace": [
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": true,
+    "tokens": 1429,
+    "ms": 8806
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "liability cap"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 1
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "minimum purchase"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1256,
+    "ms": 7571
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "minimum purchase"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 3
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination for convenience"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1318,
+    "ms": 11070
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination for convenience"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 10
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "auto renewal"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1712,
+    "ms": 13800
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "auto renewal"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 1
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "anti-assignment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1784,
+    "ms": 11924
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "anti-assignment"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 2
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "exclusivity"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1521,
+    "ms": 12709
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "exclusivity"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 7
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1570,
+    "ms": 4681
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 1
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "get_key_terms",
+    "args": {
+     "doc_type": "commercial"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1637,
+    "ms": 12746
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "get_key_terms",
+    "args": {
+     "doc_type": "commercial"
+    },
+    "summary": "8 terms; unfavourable: Assignment",
+    "ok": true,
+    "tokens": 2543,
+    "ms": 7708
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "record_finding",
+    "args": {
+     "explanation": "The clause restricts the Distributor\u2019s ability to transfer its rights or obligations, limiting flexibility and potentially exposing the Distributor to loss of business if the Supplier refuses consent.",
+     "playbook_issue": "anti_assignment",
+     "quote": "This Agreement shall not be assigned by the Distributor without the prior written consent of the Principal",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2101,
+    "ms": 17070
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "record_finding",
+    "args": {
+     "explanation": "The clause restricts the Distributor\u2019s ability to transfer its rights or obligations, limiting flexibility and potentially exposing the Distributor to loss of business if the Supplier refuses consent.",
+     "playbook_issue": "anti_assignment",
+     "quote": "This Agreement shall not be assigned by the Distributor without the prior written consent of the Principal",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "summary": "accepted F1 (verbatim)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 1,
+    "grounding": "verbatim",
+    "accepted": true
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination for convenience"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2121,
+    "ms": 6723
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination for convenience"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 6
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "finish_review",
+    "args": {
+     "summary": "Identified one clause that restricts the Distributor\u2019s rights: assignment is prohibited without the Supplier\u2019s consent."
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2440,
+    "ms": 8880
+   },
+   {
+    "kind": "ground",
+    "kept": 1,
+    "dropped": 0,
+    "detail": "1 findings have verified quotes; 0 dropped"
+   },
+   {
+    "kind": "review",
+    "detail": "human: 1 approved, 0 edited, 0 rejected"
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_redline",
+    "args": {
+     "clause": "This Agreement shall not be assigned by the Distributor without the prior written consent of the Principal",
+     "issue": "anti_assignment",
+     "position": "standard"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 543,
+    "ms": 3422
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_redline",
+    "args": {
+     "clause": "This Agreement shall not be assigned by the Distributor without the prior written consent of the Principal",
+     "issue": "anti_assignment",
+     "position": "standard"
+    },
+    "summary": "redline for anti_assignment",
+    "ok": true,
+    "tokens": 358,
+    "ms": 2530
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_email",
+    "args": {
+     "findings": [
+      "F1"
+     ],
+     "tone": "collaborative"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 640,
+    "ms": 7591
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_email",
+    "args": {
+     "findings": [
+      "F1"
+     ],
+     "tone": "collaborative"
+    },
+    "summary": "email 'Request for Amendment to Assignment Clause' (149 words)",
+    "ok": true,
+    "tokens": 534,
+    "ms": 1642
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "finish",
+    "args": {
+     "status": "completed"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 689,
+    "ms": 7512
+   },
+   {
+    "kind": "done",
+    "status": "completed",
+    "steps": 14,
+    "tokens": 24196,
+    "seconds": 146.4
+   }
+  ],
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  },
+  "wall_seconds": 146.8
+ },
+ "score": {
+  "expected": [
+   "anti_assignment",
+   "non_compete",
+   "termination_for_convenience"
+  ],
+  "found": [
+   "anti_assignment"
+  ],
+  "tp": [
+   "anti_assignment"
+  ],
+  "fp": [],
+  "fn": [
+   "non_compete",
+   "termination_for_convenience"
+  ],
+  "evidence_matched": [
+   "anti_assignment"
+  ],
+  "record_attempts": 1,
+  "quote_checked": 1,
+  "quote_ok": 1,
+  "tool_calls": 12,
+  "invalid_calls": 0,
+  "llm_turns": 14,
+  "repaired_turns": 1,
+  "checks": {
+   "searched_before_recording": true,
+   "recorded_when_issues_exist": true,
+   "drafter_redlined_every_approved": true,
+   "drafter_wrote_email": true
+  },
+  "finalize_fallback": false,
+  "review_limit": "",
+  "status": "completed",
+  "steps": 14,
+  "tokens": 24196,
+  "seconds": 146.43,
+  "wall_seconds": 146.8
+ },
+ "meta": {
+  "date": "2026-12-08T12:11:57",
+  "model": "openai/gpt-oss-20b",
+  "search_mode": "bm25",
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  }
+ }
+}

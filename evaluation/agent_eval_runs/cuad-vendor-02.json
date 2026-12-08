@@ -1,0 +1,510 @@
+{
+ "scenario": {
+  "id": "cuad-vendor-02",
+  "source": "cuad",
+  "title": "Principal Life Insurance Company - Broker Dealer Marketing and Servicing Agreement",
+  "doc_type": "commercial",
+  "side": "vendor",
+  "file": null,
+  "expected": {
+   "anti_assignment": [
+    "This Agreement may not be assigned by Broker Dealer without the prior written consent of Issuer and   Distributor, which shall not be unreasonably withheld."
+   ],
+   "termination_for_convenience": [
+    "Any Party hereto may terminate this Agreement at any time upon prior written notice."
+   ],
+   "insurance": [
+    "In those states where Broker Dealer has not obtained an insurance license, Broker Dealer represents and   warrants that: it has entered into an insurance networking agreement with the undersigned duly licensed   insurance affiliate(s) to act on its behalf in the capacity of a licensed insurance agent or agency   (\"Affiliated Agency\")."
+   ]
+  }
+ },
+ "result": {
+  "run_id": "5d91817e70a3",
+  "contract": "cuad-vendor-02",
+  "doc_type": "commercial",
+  "side": "vendor",
+  "status": "completed (token_budget)",
+  "review_steps": 10,
+  "draft_steps": 3,
+  "tokens": 25409,
+  "seconds": 182.87,
+  "findings": [
+   {
+    "id": "F1",
+    "playbook_issue": "anti_assignment",
+    "label": "Restriction on assignment",
+    "clause_type": "assignment",
+    "quote": "This Agreement may not be assigned by Broker Dealer without the prior written consent of Issuer and Distributor",
+    "severity": "high",
+    "explanation": "The contract restricts the Supplier\u2019s ability to assign the agreement without the Distributor\u2019s consent, limiting the Supplier\u2019s flexibility to transfer or sell the contract.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "flagged": [],
+  "decisions": [
+   {
+    "id": "F1",
+    "decision": "approve"
+   }
+  ],
+  "approved": [
+   {
+    "id": "F1",
+    "playbook_issue": "anti_assignment",
+    "label": "Restriction on assignment",
+    "clause_type": "assignment",
+    "quote": "This Agreement may not be assigned by Broker Dealer without the prior written consent of Issuer and Distributor",
+    "severity": "high",
+    "explanation": "The contract restricts the Supplier\u2019s ability to assign the agreement without the Distributor\u2019s consent, limiting the Supplier\u2019s flexibility to transfer or sell the contract.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "redlines": [
+   {
+    "finding_id": "F1",
+    "playbook_issue": "anti_assignment",
+    "label": "Restriction on assignment",
+    "original": "This Agreement may not be assigned by Broker Dealer without the prior written consent of Issuer and Distributor",
+    "revised": "This Agreement may not be assigned by Supplier without the prior written consent of Distributor, except that Supplier may assign to an affiliate or to a successor in a merger or sale of the business without such consent.",
+    "rationale": "Allows assignment to affiliates or successors without consent while preserving consent requirement for other assignments."
+   }
+  ],
+  "email": {
+   "subject": "Request to Amend Assignment Clause in the Agreement",
+   "body": "Dear [Distributor Name],\n\nI hope you are well. I am writing to discuss a specific provision in the Agreement that impacts our operational flexibility.\n\n**Current clause**: \"This Agreement may not be assigned by Broker Dealer without the prior written consent of Issuer and Distributor.\"\n\n**Why it matters**: The restriction on assignment limits our ability to transfer or sell the Agreement, which can be necessary for strategic partnerships, mergers, or business sales. This constraint may hinder our capacity to respond swiftly to market opportunities while still honoring our commitment to you.\n\n**Proposed amendment**: \"This Agreement may not be assigned by Supplier without the prior written consent of Distributor, except that Supplier may assign to an affiliate or to a successor in a merger or sale of the business without such consent.\"\n\nThis change preserves the Distributor\u2019s protective rights while granting the Supplier reasonable flexibility to manage its business structure. I believe this adjustment will strengthen our partnership by ensuring both parties can adapt to future developments.\n\nThank you for considering this proposal. I look forward to your thoughts.\n\nBest regards,\n[Your name]",
+   "tone": "collaborative",
+   "finding_ids": [
+    "F1"
+   ]
+  },
+  "trace": [
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1248,
+    "ms": 9904
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "liability"
+    },
+    "summary": "2 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 8
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "assignment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1509,
+    "ms": 15831
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "assignment"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 6
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1586,
+    "ms": 5821
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "liability cap"
+    },
+    "summary": "2 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 6
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "get_key_terms",
+    "args": {
+     "doc_type": "commercial"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1654,
+    "ms": 12678
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "get_key_terms",
+    "args": {
+     "doc_type": "commercial"
+    },
+    "summary": "8 terms; unfavourable: Term & termination, Liability cap, Indemnification",
+    "ok": true,
+    "tokens": 2811,
+    "ms": 20347
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "termination for convenience"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2197,
+    "ms": 17877
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "termination for convenience"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 7
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "record_finding",
+    "args": {
+     "explanation": "The contract restricts the Supplier\u2019s ability to assign the agreement without the Distributor\u2019s consent, limiting the Supplier\u2019s flexibility to transfer or sell the contract.",
+     "playbook_issue": "anti_assignment",
+     "quote": "This Agreement may not be assigned by Broker Dealer without the prior written consent of Issuer and Distributor",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2582,
+    "ms": 19244
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "record_finding",
+    "args": {
+     "explanation": "The contract restricts the Supplier\u2019s ability to assign the agreement without the Distributor\u2019s consent, limiting the Supplier\u2019s flexibility to transfer or sell the contract.",
+     "playbook_issue": "anti_assignment",
+     "quote": "This Agreement may not be assigned by Broker Dealer without the prior written consent of Issuer and Distributor",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "summary": "accepted F1 (verbatim)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 0,
+    "grounding": "verbatim",
+    "accepted": true
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2106,
+    "ms": 8690
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "summary": "2 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 7
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "uncapped liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2040,
+    "ms": 14667
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "uncapped liability"
+    },
+    "summary": "2 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2333,
+    "ms": 18247
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 6
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "audit"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2522,
+    "ms": 17947
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "audit"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5
+   },
+   {
+    "kind": "limit",
+    "phase": "review",
+    "detail": "token_budget"
+   },
+   {
+    "kind": "ground",
+    "kept": 1,
+    "dropped": 0,
+    "detail": "1 findings have verified quotes; 0 dropped"
+   },
+   {
+    "kind": "review",
+    "detail": "human: 1 approved, 0 edited, 0 rejected"
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_redline",
+    "args": {
+     "clause": "This Agreement may not be assigned by Broker Dealer without the prior written consent of Issuer and Distributor",
+     "issue": "anti_assignment",
+     "position": "standard"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 552,
+    "ms": 4681
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_redline",
+    "args": {
+     "clause": "This Agreement may not be assigned by Broker Dealer without the prior written consent of Issuer and Distributor",
+     "issue": "anti_assignment",
+     "position": "standard"
+    },
+    "summary": "redline for anti_assignment",
+    "ok": true,
+    "tokens": 359,
+    "ms": 2558
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_email",
+    "args": {
+     "findings": [
+      "F1"
+     ],
+     "tone": "collaborative"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 643,
+    "ms": 4721
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_email",
+    "args": {
+     "findings": [
+      "F1"
+     ],
+     "tone": "collaborative"
+    },
+    "summary": "email 'Request to Amend Assignment Clause in the Agreement' (181 words)",
+    "ok": true,
+    "tokens": 573,
+    "ms": 3160
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "finish",
+    "args": {
+     "status": "completed"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 694,
+    "ms": 6439
+   },
+   {
+    "kind": "done",
+    "status": "completed (token_budget)",
+    "steps": 13,
+    "tokens": 25409,
+    "seconds": 182.9
+   }
+  ],
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  },
+  "wall_seconds": 183.0
+ },
+ "score": {
+  "expected": [
+   "anti_assignment",
+   "insurance",
+   "termination_for_convenience"
+  ],
+  "found": [
+   "anti_assignment"
+  ],
+  "tp": [
+   "anti_assignment"
+  ],
+  "fp": [],
+  "fn": [
+   "insurance",
+   "termination_for_convenience"
+  ],
+  "evidence_matched": [
+   "anti_assignment"
+  ],
+  "record_attempts": 1,
+  "quote_checked": 1,
+  "quote_ok": 1,
+  "tool_calls": 12,
+  "invalid_calls": 0,
+  "llm_turns": 13,
+  "repaired_turns": 0,
+  "checks": {
+   "searched_before_recording": true,
+   "recorded_when_issues_exist": true,
+   "drafter_redlined_every_approved": true,
+   "drafter_wrote_email": true
+  },
+  "finalize_fallback": false,
+  "review_limit": "token_budget",
+  "status": "completed (token_budget)",
+  "steps": 13,
+  "tokens": 25409,
+  "seconds": 182.87,
+  "wall_seconds": 183.0
+ },
+ "meta": {
+  "date": "2026-12-08T12:18:30",
+  "model": "openai/gpt-oss-20b",
+  "search_mode": "bm25",
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  }
+ }
+}

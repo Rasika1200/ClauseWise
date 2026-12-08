@@ -1,0 +1,553 @@
+{
+ "scenario": {
+  "id": "cuad-buyer-01",
+  "source": "cuad",
+  "title": "GentechHoldingsInc_20190808_1-A_EX1A-6 MAT CTRCT_11776814_EX1A-6 MAT CTRCT_Distributor Agreement",
+  "doc_type": "commercial",
+  "side": "buyer",
+  "file": null,
+  "expected": {
+   "liability_cap": [
+    "IN NO EVENT SHALL EITHER PARTY BE LIABLE TO THE OTHER FOR ANY SPECIAL, INDIRECT, EXEMPLARY OR CONSEQUENTIAL DAMAGES ARISING OUT OF THIS AGREEMENT OR PURCHASE OR USE OF THE PRODUCTS."
+   ],
+   "auto_renewal": [
+    "Distributor shall have the option to renew this Agreement for an additional Three (3) year period by providing prior written notice to Company within Ninety (90) days of the end of the initial period of this Agreement."
+   ],
+   "anti_assignment": [
+    "Neither Party shall assign, pledge or otherwise transfer any of its rights, interest or obligations hereunder, whether by operation of law or otherwise, without the prior express written consent of the other Party."
+   ],
+   "exclusivity": [
+    "Subject to the terms and conditions of this Distributor Agreement, Company hereby appoints and grants Distributor the exclusive right to sell and distribute the Products to customers that Distributor introduce and confirmed by Company, (in all territory of United State of America (USA) and to render other services as a distributor for Company as set forth herein.",
+    "Company shall not sell or otherwise supply, directly or indirectly, the Products to any Distributor's Customer's, except by sale through the Distributor."
+   ],
+   "non_compete": [
+    "The Company shall not contact any of Distributor's Customer's for any reason, without the prior written approval of Distributor."
+   ]
+  }
+ },
+ "result": {
+  "run_id": "89d39a242b8d",
+  "contract": "cuad-buyer-01",
+  "doc_type": "commercial",
+  "side": "buyer",
+  "status": "completed (token_budget)",
+  "review_steps": 11,
+  "draft_steps": 3,
+  "tokens": 26203,
+  "seconds": 127.73,
+  "findings": [
+   {
+    "id": "F1",
+    "playbook_issue": "exclusivity",
+    "label": "Exclusivity",
+    "clause_type": "non-compete / non-solicitation",
+    "quote": "Company desires to appoint Distributor as its exclusive distributor of the Products to all Clients that Distributor introduce, and upon confirmed the first order, this client come to be exclusive of Distributor, every new customer introduced by Distributor, must be approved by the company prior to any sale.",
+    "severity": "high",
+    "explanation": "The exclusivity provision forces the distributor to work only with the supplier for all clients introduced, limiting the distributor\u2019s ability to sell to other clients and potentially restricting market reach.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "flagged": [],
+  "decisions": [
+   {
+    "id": "F1",
+    "decision": "approve"
+   }
+  ],
+  "approved": [
+   {
+    "id": "F1",
+    "playbook_issue": "exclusivity",
+    "label": "Exclusivity",
+    "clause_type": "non-compete / non-solicitation",
+    "quote": "Company desires to appoint Distributor as its exclusive distributor of the Products to all Clients that Distributor introduce, and upon confirmed the first order, this client come to be exclusive of Distributor, every new customer introduced by Distributor, must be approved by the company prior to any sale.",
+    "severity": "high",
+    "explanation": "The exclusivity provision forces the distributor to work only with the supplier for all clients introduced, limiting the distributor\u2019s ability to sell to other clients and potentially restricting market reach.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "redlines": [
+   {
+    "finding_id": "F1",
+    "playbook_issue": "exclusivity",
+    "label": "Exclusivity",
+    "original": "Company desires to appoint Distributor as its exclusive distributor of the Products to all Clients that Distributor introduce, and upon confirmed the first order, this client come to be exclusive of Distributor, every new customer introduced by Distributor, must be approved by the company prior to any sale.",
+    "revised": "Company desires to appoint Distributor as its distributor of the Products to all Clients that Distributor introduces, and upon confirmed the first order, this client shall be considered a Distributor client; any new customer introduced by Distributor must be approved by the company prior to any sale, and exclusivity shall apply only within the defined scope and term, terminating if either party fails to meet performance targets.",
+    "rationale": "The clause now limits exclusivity to a defined scope and term and allows termination upon missed performance targets."
+   }
+  ],
+  "email": {
+   "subject": "Request for Revision of Exclusivity Clause",
+   "body": "Dear Supplier,\n\nI hope this message finds you well. We value our partnership and would like to discuss a key aspect of the Agreement that could enhance our collaborative potential.\n\n**Exclusivity**\nThe current clause states: \"Company desires to appoint Distributor as its exclusive distributor of the Products to all Clients that Distributor introduce, and upon confirmed the first order, this client come to be exclusive of Distributor, every new customer introduced by Distributor, must be approved by the company prior to a\". This wording obligates us to sell exclusively through you for all introduced clients, which limits our ability to serve other potential customers and may restrict our market reach.\n\nTo maintain flexibility while preserving the benefits of our partnership, we propose the following adjustment: \"Company desires to appoint Distributor as its distributor of the Products to all Clients that Distributor introduces, and upon confirmed the first order, this client shall be considered a Distributor client; any new customer introduced by Distributor must be approved by the company prior to any sale, and exclusivity shall apply only within the defined scope and term, terminating if either party fa\".\n\nThis change would allow us to continue exploring new opportunities with other clients, ensuring broader market coverage, while still honoring the exclusivity for confirmed Distributor clients. We believe this balanced approach will strengthen our joint market presence and drive mutual growth.\n\nThank you for considering this proposal. We look forward to your feedback and to continuing our successful collaboration.\n\nBest regards,\n[Your name]",
+   "tone": "collaborative",
+   "finding_ids": [
+    "F1"
+   ]
+  },
+  "trace": [
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": true,
+    "tokens": 1437,
+    "ms": 952
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "liability cap"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 12
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "minimum purchase"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1661,
+    "ms": 368
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "minimum purchase"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 3
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "automatic renewal"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2109,
+    "ms": 412
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "automatic renewal"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "record_finding",
+    "args": {
+     "explanation": "The exclusivity provision forces the distributor to work only with the supplier for all clients introduced, limiting the distributor\u2019s ability to sell to other clients and potentially restricting market reach.",
+     "playbook_issue": "exclusivity",
+     "quote": "Company desires to appoint Distributor as its exclusive distributor of the Products to all Clients that Distributor introduce, and upon confirmed the first order, this client come to be exclusive of Distributor, every new customer introduced by Distributor, must be approved by the company prior to any sale.",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1908,
+    "ms": 680
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "record_finding",
+    "args": {
+     "explanation": "The exclusivity provision forces the distributor to work only with the supplier for all clients introduced, limiting the distributor\u2019s ability to sell to other clients and potentially restricting market reach.",
+     "playbook_issue": "exclusivity",
+     "quote": "Company desires to appoint Distributor as its exclusive distributor of the Products to all Clients that Distributor introduce, and upon confirmed the first order, this client come to be exclusive of Distributor, every new customer introduced by Distributor, must be approved by the company prior to any sale.",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "summary": "accepted F1 (verbatim)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 0,
+    "grounding": "verbatim",
+    "accepted": true
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "anti assignment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1599,
+    "ms": 7026
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "anti assignment"
+    },
+    "summary": "2 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1946,
+    "ms": 15424
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 6
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "minimum commitment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2351,
+    "ms": 17747
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "minimum commitment"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 6
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "termination for convenience"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2168,
+    "ms": 15968
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "termination for convenience"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 10
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "cap on liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2287,
+    "ms": 14677
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "cap on liability"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "change of control"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2660,
+    "ms": 11158
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "change of control"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 7
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liable for any special indirect exemplary consequential damages"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2794,
+    "ms": 20742
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liable for any special indirect exemplary consequential damages"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5
+   },
+   {
+    "kind": "limit",
+    "phase": "review",
+    "detail": "token_budget"
+   },
+   {
+    "kind": "ground",
+    "kept": 1,
+    "dropped": 0,
+    "detail": "1 findings have verified quotes; 0 dropped"
+   },
+   {
+    "kind": "review",
+    "detail": "human: 1 approved, 0 edited, 0 rejected"
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_redline",
+    "args": {
+     "clause": "Company desires to appoint Distributor as its exclusive distributor of the Products to all Clients that Distributor introduce, and upon confirmed the first order, this client come to be exclusive of Distributor, every new customer introduced by Distributor, must be approved by the company prior to any sale.",
+     "issue": "exclusivity",
+     "position": "standard"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 613,
+    "ms": 3522
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_redline",
+    "args": {
+     "clause": "Company desires to appoint Distributor as its exclusive distributor of the Products to all Clients that Distributor introduce, and upon confirmed the first order, this client come to be exclusive of Distributor, every new customer introduced by Distributor, must be approved by the company prior to any sale.",
+     "issue": "exclusivity",
+     "position": "standard"
+    },
+    "summary": "redline for exclusivity",
+    "ok": true,
+    "tokens": 414,
+    "ms": 2696
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_email",
+    "args": {
+     "findings": [
+      "F1"
+     ],
+     "tone": "collaborative"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 746,
+    "ms": 6555
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_email",
+    "args": {
+     "findings": [
+      "F1"
+     ],
+     "tone": "collaborative"
+    },
+    "summary": "email 'Request for Revision of Exclusivity Clause' (251 words)",
+    "ok": true,
+    "tokens": 717,
+    "ms": 896
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "finish",
+    "args": {
+     "status": "completed"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 793,
+    "ms": 8825
+   },
+   {
+    "kind": "done",
+    "status": "completed (token_budget)",
+    "steps": 14,
+    "tokens": 26203,
+    "seconds": 127.7
+   }
+  ],
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  },
+  "wall_seconds": 128.0
+ },
+ "score": {
+  "expected": [
+   "anti_assignment",
+   "auto_renewal",
+   "exclusivity",
+   "liability_cap",
+   "non_compete"
+  ],
+  "found": [
+   "exclusivity"
+  ],
+  "tp": [
+   "exclusivity"
+  ],
+  "fp": [],
+  "fn": [
+   "anti_assignment",
+   "auto_renewal",
+   "liability_cap",
+   "non_compete"
+  ],
+  "evidence_matched": [],
+  "record_attempts": 1,
+  "quote_checked": 1,
+  "quote_ok": 1,
+  "tool_calls": 13,
+  "invalid_calls": 0,
+  "llm_turns": 14,
+  "repaired_turns": 1,
+  "checks": {
+   "searched_before_recording": true,
+   "recorded_when_issues_exist": true,
+   "drafter_redlined_every_approved": true,
+   "drafter_wrote_email": true
+  },
+  "finalize_fallback": false,
+  "review_limit": "token_budget",
+  "status": "completed (token_budget)",
+  "steps": 14,
+  "tokens": 26203,
+  "seconds": 127.73,
+  "wall_seconds": 128.0
+ },
+ "meta": {
+  "date": "2026-12-08T12:09:30",
+  "model": "openai/gpt-oss-20b",
+  "search_mode": "bm25",
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  }
+ }
+}
