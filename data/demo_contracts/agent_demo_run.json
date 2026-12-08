@@ -1,52 +1,55 @@
 {
-  "run_id": "8e71a81f5957",
+  "run_id": "733d3e1b1d47",
   "contract": "Supply-Agreement-CUAD.pdf",
   "doc_type": "commercial",
   "side": "buyer",
-  "status": "completed (step_limit)",
-  "review_steps": 12,
+  "status": "completed (token_budget)",
+  "review_steps": 11,
   "draft_steps": 5,
-  "tokens": 32215,
-  "seconds": 98.71,
+  "tokens": 30423,
+  "seconds": 149.39,
   "findings": [
     {
       "id": "F1",
-      "playbook_issue": "anti_assignment",
-      "label": "Restriction on assignment",
-      "clause_type": "assignment",
-      "quote": "The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer.",
-      "severity": "high",
-      "explanation": "The contract restricts the buyer\u2019s ability to assign or transfer the agreement without the manufacturer\u2019s consent, limiting flexibility and potentially preventing sale or transfer of the business.",
-      "grounding": {
-        "status": "verbatim",
-        "coverage": 1.0
-      }
-    },
-    {
-      "id": "F2",
       "playbook_issue": "minimum_commitment",
       "label": "Minimum purchase commitment",
       "clause_type": "payment terms",
-      "quote": "13.2 The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B.",
+      "quote": "The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B.",
       "severity": "high",
-      "explanation": "The agreement imposes a minimum annual purchase requirement and grants the manufacturer exclusive rights, limiting the buyer\u2019s ability to source from other suppliers and creating a financial commitment that could be difficult to meet.",
+      "explanation": "The clause imposes a minimum annual purchase requirement and grants exclusivity, limiting the Customer\u2019s ability to source from others and obligating purchase volumes that may be difficult to meet.",
       "grounding": {
         "status": "verbatim",
         "coverage": 1.0
-      }
+      },
+      "who_is_restricted": "our side"
     },
     {
-      "id": "F3",
+      "id": "F2",
       "playbook_issue": "auto_renewal",
       "label": "Automatic renewal with long notice",
       "clause_type": "termination",
       "quote": "This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term.",
       "severity": "high",
-      "explanation": "The agreement automatically renews for 10\u2011year terms with no opt\u2011out, locking the buyer into a long commitment and making it difficult to exit early.",
+      "explanation": "The agreement automatically renews for another ten\u2011year term without a clear opt\u2011out, locking the Customer into a long commitment and making it hard to exit early.",
       "grounding": {
         "status": "verbatim",
         "coverage": 1.0
-      }
+      },
+      "who_is_restricted": "our side"
+    },
+    {
+      "id": "F3",
+      "playbook_issue": "anti_assignment",
+      "label": "Restriction on assignment",
+      "clause_type": "assignment",
+      "quote": "The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer.",
+      "severity": "high",
+      "explanation": "Both parties must obtain the other\u2019s consent before assigning the agreement, preventing the Customer from transferring rights or obligations without Manufacturer approval, which limits flexibility.",
+      "grounding": {
+        "status": "verbatim",
+        "coverage": 1.0
+      },
+      "who_is_restricted": "our side"
     }
   ],
   "flagged": [],
@@ -67,73 +70,76 @@
   "approved": [
     {
       "id": "F1",
-      "playbook_issue": "anti_assignment",
-      "label": "Restriction on assignment",
-      "clause_type": "assignment",
-      "quote": "The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer.",
-      "severity": "high",
-      "explanation": "The contract restricts the buyer\u2019s ability to assign or transfer the agreement without the manufacturer\u2019s consent, limiting flexibility and potentially preventing sale or transfer of the business.",
-      "grounding": {
-        "status": "verbatim",
-        "coverage": 1.0
-      }
-    },
-    {
-      "id": "F2",
       "playbook_issue": "minimum_commitment",
       "label": "Minimum purchase commitment",
       "clause_type": "payment terms",
-      "quote": "13.2 The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B.",
+      "quote": "The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B.",
       "severity": "high",
-      "explanation": "The agreement imposes a minimum annual purchase requirement and grants the manufacturer exclusive rights, limiting the buyer\u2019s ability to source from other suppliers and creating a financial commitment that could be difficult to meet.",
+      "explanation": "The clause imposes a minimum annual purchase requirement and grants exclusivity, limiting the Customer\u2019s ability to source from others and obligating purchase volumes that may be difficult to meet.",
       "grounding": {
         "status": "verbatim",
         "coverage": 1.0
-      }
+      },
+      "who_is_restricted": "our side"
     },
     {
-      "id": "F3",
+      "id": "F2",
       "playbook_issue": "auto_renewal",
       "label": "Automatic renewal with long notice",
       "clause_type": "termination",
       "quote": "This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term.",
       "severity": "high",
-      "explanation": "The agreement automatically renews for 10\u2011year terms with no opt\u2011out, locking the buyer into a long commitment and making it difficult to exit early.",
+      "explanation": "The agreement automatically renews for another ten\u2011year term without a clear opt\u2011out, locking the Customer into a long commitment and making it hard to exit early.",
       "grounding": {
         "status": "verbatim",
         "coverage": 1.0
-      }
+      },
+      "who_is_restricted": "our side"
+    },
+    {
+      "id": "F3",
+      "playbook_issue": "anti_assignment",
+      "label": "Restriction on assignment",
+      "clause_type": "assignment",
+      "quote": "The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer.",
+      "severity": "high",
+      "explanation": "Both parties must obtain the other\u2019s consent before assigning the agreement, preventing the Customer from transferring rights or obligations without Manufacturer approval, which limits flexibility.",
+      "grounding": {
+        "status": "verbatim",
+        "coverage": 1.0
+      },
+      "who_is_restricted": "our side"
     }
   ],
   "redlines": [
     {
       "finding_id": "F1",
-      "playbook_issue": "anti_assignment",
-      "label": "Restriction on assignment",
-      "original": "The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer.",
-      "revised": "The Manufacturer may assign its rights or obligations under this agreement to an affiliate or to a successor in a merger or sale of the business without the prior written consent of the Customer; any other assignment requires the prior written consent of the Customer, which shall not be unreasonably withheld. The Customer may assign its rights or obligations under this agreement to an affiliate or to a successor in a merger or sale of the business without the prior written consent of the Manufacturer; any other assignment requires the prior written consent of the Manufacturer, which shall not be unreasonably withheld.",
-      "rationale": "Allows assignment to affiliates or successors in a merger/sale without consent while requiring consent for other assignments, with no unreasonable withholding."
+      "playbook_issue": "minimum_commitment",
+      "label": "Minimum purchase commitment",
+      "original": "The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B.",
+      "revised": "The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B, provided that any shortfall in the minimum purchase requirement may be carried forward to subsequent years without penalty payment.",
+      "rationale": "The clause now allows shortfalls to carry forward without penalty, aligning with the position of no minimum commitment."
     },
     {
       "finding_id": "F2",
-      "playbook_issue": "minimum_commitment",
-      "label": "Minimum purchase commitment",
-      "original": "13.2 The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B.",
-      "revised": "13.2 The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B, provided that any shortfall in the minimum purchase requirement may be carried forward to subsequent years without penalty payment.",
-      "rationale": "Shortfalls are allowed to carry forward with no penalty, removing the minimum commitment requirement."
-    },
-    {
-      "finding_id": "F3",
       "playbook_issue": "auto_renewal",
       "label": "Automatic renewal with long notice",
       "original": "This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term.",
       "revised": "This agreement will be renewed only by mutual written agreement, and either party may terminate the agreement by providing written notice at least thirty (30) days prior to the end of the then-current term.",
       "rationale": "Replaces automatic renewal with mutual agreement and shortens notice to 30 days."
+    },
+    {
+      "finding_id": "F3",
+      "playbook_issue": "anti_assignment",
+      "label": "Restriction on assignment",
+      "original": "The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer.",
+      "revised": "The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer, except that it may assign to an affiliate or in connection with a merger or sale of the business without such consent. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer, except that it may assign to an affiliate or in connection with a merger or sale of the business without such consent.",
+      "rationale": "Allows assignment to affiliates or in mergers/sales without consent while retaining consent requirement for other assignments."
     }
   ],
   "email": {
-    "subject": "Request for Contract Amendments \u2013 Supply-Agreement-CUAD.pdf",
-    "body": "Dear [Manufacturer],\n\nI hope you are well. We have reviewed the Supply-Agreement-CUAD.pdf and would like to propose a few collaborative adjustments to better align the terms with our operational flexibility while maintaining the partnership\u2019s integrity.\n\n1. **Assignment Flexibility**\n   *Current text:* \"The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer.\"\n   *Why it matters:* This clause limits our ability to sell or merge, potentially hindering strategic growth.\n   *Proposed change:* \"The Manufacturer may assign its rights or obligations under this agreement to an affiliate or to a successor in a merger or sale of the business without the prior written consent of the Customer; any other assignment requires the prior written consent of the Customer, which shall not be unreasonably withheld. The Customer may assign its rights or obligations under this agreement to an affiliate or...\"\n\n2. **Minimum Purchase Commitment**\n   *Current text:* \"13.2 The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B.\"\n   *Why it matters:* The fixed minimum creates a financial burden and restricts sourcing flexibility.\n   *Proposed change:* \"13.2 The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B, provided that any shortfall in the minimum purchase requirement may be carried forward to subsequent years without penalty payment.\"\n\n3. **Automatic Renewal**\n   *Current text:* \"This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term.\"\n   *Why it matters:* Automatic renewal locks us into long terms without exit flexibility.\n   *Proposed change:* \"This agreement will be renewed only by mutual written agreement, and either party may terminate the agreement by providing written notice at least thirty (30) days prior to the end of the then-current term.\"\n\nWe believe these adjustments will foster a more balanced and adaptable partnership. Please let us know your thoughts at your earliest convenience.\n\nThank you for your consideration.\n\nBest regards,\n[Your name]",
+    "subject": "Request for Amendments to the Agreement",
+    "body": "Dear [Manufacturer],\n\nWe appreciate the collaborative spirit of our partnership and would like to discuss a few key provisions in the Agreement that could better align with our operational flexibility.\n\n1. Minimum purchase commitment (high): The clause \"The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B.\" imposes a high minimum annual purchase requirement and grants exclusivity, limiting our ability to source from others and obligating purchase volumes that may be difficult to meet. We propose the wording: \"The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B, provided that any shortfall in the minimum purchase requirement may be carried forward to subsequent years without penalty payment.\"\n\n2. Automatic renewal with long notice (high): The agreement automatically renews for another ten\u2011year term without a clear opt\u2011out, locking us into a long commitment and making it hard to exit early. The current text is \"This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term.\" We suggest: \"This agreement will be renewed only by mutual written agreement, and either party may terminate the agreement by providing written notice at least thirty (30) days prior to the end of the then-current term.\"\n\n3. Restriction on assignment (high): Both parties must obtain the other\u2019s consent before assigning the agreement, preventing us from transferring rights or obligations without Manufacturer approval, which limits flexibility. The current clause reads \"The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer.\" We propose: \"The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer, except that it may assign to an affiliate or in connection with a merger or sale of the business without such consent. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer.\"\n\nWe believe these adjustments will foster a more balanced and flexible partnership. Thank you for considering our suggestions.\n\nBest regards,\n[Your name]",
     "tone": "collaborative",
     "finding_ids": [
       "F1",
@@ -147,230 +153,101 @@
       "phase": "review",
       "decision": "search_contract",
       "args": {
-        "doc_type": "commercial",
         "query": "liability cap"
       },
       "thought": "",
-      "tokens": 1097,
-      "ms": 389
+      "salvaged": true,
+      "tokens": 1406,
+      "ms": 630
     },
     {
       "kind": "tool",
       "phase": "review",
       "name": "search_contract",
       "args": {
-        "doc_type": "commercial",
         "query": "liability cap"
       },
       "summary": "2 passages (bm25)",
       "ok": true,
       "tokens": 0,
-      "ms": 7
+      "ms": 10
     },
     {
       "kind": "plan",
       "phase": "review",
       "decision": "search_contract",
       "args": {
-        "method": "bm25",
-        "passages": [],
-        "query": "minimum purchase commitment"
-      },
-      "thought": "",
-      "tokens": 1363,
-      "ms": 340
-    },
-    {
-      "kind": "tool",
-      "phase": "review",
-      "name": "search_contract",
-      "args": {
-        "method": "bm25",
-        "passages": [],
-        "query": "minimum purchase commitment"
-      },
-      "summary": "3 passages (bm25)",
-      "ok": true,
-      "tokens": 0,
-      "ms": 2
-    },
-    {
-      "kind": "plan",
-      "phase": "review",
-      "decision": "search_contract",
-      "args": {
-        "method": "bm25",
-        "query": "auto renewal"
-      },
-      "thought": "",
-      "tokens": 1903,
-      "ms": 373
-    },
-    {
-      "kind": "tool",
-      "phase": "review",
-      "name": "search_contract",
-      "args": {
-        "method": "bm25",
-        "query": "auto renewal"
-      },
-      "summary": "1 passages (bm25)",
-      "ok": true,
-      "tokens": 0,
-      "ms": 3
-    },
-    {
-      "kind": "plan",
-      "phase": "review",
-      "decision": "search_contract",
-      "args": {
-        "method": "bm25",
-        "query": "anti assignment"
-      },
-      "thought": "",
-      "tokens": 1953,
-      "ms": 1162
-    },
-    {
-      "kind": "tool",
-      "phase": "review",
-      "name": "search_contract",
-      "args": {
-        "method": "bm25",
-        "query": "anti assignment"
-      },
-      "summary": "1 passages (bm25)",
-      "ok": true,
-      "tokens": 0,
-      "ms": 3
-    },
-    {
-      "kind": "plan",
-      "phase": "review",
-      "decision": "search_contract",
-      "args": {
-        "method": "bm25",
         "query": "minimum purchase"
       },
       "thought": "",
-      "tokens": 1763,
-      "ms": 386
+      "salvaged": false,
+      "tokens": 1444,
+      "ms": 455
     },
     {
       "kind": "tool",
       "phase": "review",
       "name": "search_contract",
       "args": {
-        "method": "bm25",
         "query": "minimum purchase"
       },
       "summary": "3 passages (bm25)",
       "ok": true,
       "tokens": 0,
-      "ms": 6
+      "ms": 3
     },
     {
       "kind": "plan",
       "phase": "review",
       "decision": "record_finding",
       "args": {
-        "explanation": "The contract restricts the buyer\u2019s ability to assign or transfer the agreement without the manufacturer\u2019s consent, limiting flexibility and potentially preventing sale or transfer of the business.",
-        "playbook_issue": "anti_assignment",
-        "quote": "The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer.",
-        "severity": "high"
+        "explanation": "The clause imposes a minimum annual purchase requirement and grants exclusivity, limiting the Customer\u2019s ability to source from others and obligating purchase volumes that may be difficult to meet.",
+        "playbook_issue": "minimum_commitment",
+        "quote": "The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B.",
+        "severity": "high",
+        "who_is_restricted": "our side"
       },
       "thought": "",
-      "tokens": 2189,
-      "ms": 605
+      "salvaged": false,
+      "tokens": 2049,
+      "ms": 765
     },
     {
       "kind": "tool",
       "phase": "review",
       "name": "record_finding",
       "args": {
-        "explanation": "The contract restricts the buyer\u2019s ability to assign or transfer the agreement without the manufacturer\u2019s consent, limiting flexibility and potentially preventing sale or transfer of the business.",
-        "playbook_issue": "anti_assignment",
-        "quote": "The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer.",
-        "severity": "high"
+        "explanation": "The clause imposes a minimum annual purchase requirement and grants exclusivity, limiting the Customer\u2019s ability to source from others and obligating purchase volumes that may be difficult to meet.",
+        "playbook_issue": "minimum_commitment",
+        "quote": "The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B.",
+        "severity": "high",
+        "who_is_restricted": "our side"
       },
       "summary": "accepted F1 (verbatim)",
       "ok": true,
       "tokens": 0,
-      "ms": 0
+      "ms": 0,
+      "grounding": "verbatim",
+      "accepted": true
     },
     {
       "kind": "plan",
       "phase": "review",
       "decision": "search_contract",
       "args": {
-        "method": "bm25",
-        "query": "minimum annual purchase requirement"
+        "query": "automatic renewal"
       },
       "thought": "",
-      "tokens": 2098,
-      "ms": 466
+      "salvaged": false,
+      "tokens": 1920,
+      "ms": 683
     },
     {
       "kind": "tool",
       "phase": "review",
       "name": "search_contract",
       "args": {
-        "method": "bm25",
-        "query": "minimum annual purchase requirement"
-      },
-      "summary": "3 passages (bm25)",
-      "ok": true,
-      "tokens": 0,
-      "ms": 4
-    },
-    {
-      "kind": "plan",
-      "phase": "review",
-      "decision": "record_finding",
-      "args": {
-        "explanation": "The agreement imposes a minimum annual purchase requirement and grants the manufacturer exclusive rights, limiting the buyer\u2019s ability to source from other suppliers and creating a financial commitment that could be difficult to meet.",
-        "playbook_issue": "minimum_commitment",
-        "quote": "13.2 The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B.",
-        "severity": "high"
-      },
-      "thought": "",
-      "tokens": 2312,
-      "ms": 458
-    },
-    {
-      "kind": "tool",
-      "phase": "review",
-      "name": "record_finding",
-      "args": {
-        "explanation": "The agreement imposes a minimum annual purchase requirement and grants the manufacturer exclusive rights, limiting the buyer\u2019s ability to source from other suppliers and creating a financial commitment that could be difficult to meet.",
-        "playbook_issue": "minimum_commitment",
-        "quote": "13.2 The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B.",
-        "severity": "high"
-      },
-      "summary": "accepted F2 (verbatim)",
-      "ok": true,
-      "tokens": 0,
-      "ms": 0
-    },
-    {
-      "kind": "plan",
-      "phase": "review",
-      "decision": "search_contract",
-      "args": {
-        "method": "bm25",
-        "query": "auto renewal"
-      },
-      "thought": "",
-      "tokens": 2423,
-      "ms": 13194
-    },
-    {
-      "kind": "tool",
-      "phase": "review",
-      "name": "search_contract",
-      "args": {
-        "method": "bm25",
-        "query": "auto renewal"
+        "query": "automatic renewal"
       },
       "summary": "1 passages (bm25)",
       "ok": true,
@@ -382,29 +259,116 @@
       "phase": "review",
       "decision": "record_finding",
       "args": {
-        "explanation": "The agreement automatically renews for 10\u2011year terms with no opt\u2011out, locking the buyer into a long commitment and making it difficult to exit early.",
+        "explanation": "The agreement automatically renews for another ten\u2011year term without a clear opt\u2011out, locking the Customer into a long commitment and making it hard to exit early.",
         "playbook_issue": "auto_renewal",
         "quote": "This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term.",
-        "severity": "high"
+        "severity": "high",
+        "who_is_restricted": "our side"
       },
       "thought": "",
-      "tokens": 2239,
-      "ms": 8552
+      "salvaged": false,
+      "tokens": 1814,
+      "ms": 740
     },
     {
       "kind": "tool",
       "phase": "review",
       "name": "record_finding",
       "args": {
-        "explanation": "The agreement automatically renews for 10\u2011year terms with no opt\u2011out, locking the buyer into a long commitment and making it difficult to exit early.",
+        "explanation": "The agreement automatically renews for another ten\u2011year term without a clear opt\u2011out, locking the Customer into a long commitment and making it hard to exit early.",
         "playbook_issue": "auto_renewal",
         "quote": "This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term.",
-        "severity": "high"
+        "severity": "high",
+        "who_is_restricted": "our side"
+      },
+      "summary": "accepted F2 (verbatim)",
+      "ok": true,
+      "tokens": 0,
+      "ms": 0,
+      "grounding": "verbatim",
+      "accepted": true
+    },
+    {
+      "kind": "plan",
+      "phase": "review",
+      "decision": "search_contract",
+      "args": {
+        "query": "anti-assignment"
+      },
+      "thought": "",
+      "salvaged": false,
+      "tokens": 1904,
+      "ms": 10692
+    },
+    {
+      "kind": "tool",
+      "phase": "review",
+      "name": "search_contract",
+      "args": {
+        "query": "anti-assignment"
+      },
+      "summary": "1 passages (bm25)",
+      "ok": true,
+      "tokens": 0,
+      "ms": 4
+    },
+    {
+      "kind": "plan",
+      "phase": "review",
+      "decision": "record_finding",
+      "args": {
+        "explanation": "Both parties must obtain the other\u2019s consent before assigning the agreement, preventing the Customer from transferring rights or obligations without Manufacturer approval, which limits flexibility.",
+        "playbook_issue": "anti_assignment",
+        "quote": "The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer.",
+        "severity": "high",
+        "who_is_restricted": "our side"
+      },
+      "thought": "",
+      "salvaged": false,
+      "tokens": 2044,
+      "ms": 14710
+    },
+    {
+      "kind": "tool",
+      "phase": "review",
+      "name": "record_finding",
+      "args": {
+        "explanation": "Both parties must obtain the other\u2019s consent before assigning the agreement, preventing the Customer from transferring rights or obligations without Manufacturer approval, which limits flexibility.",
+        "playbook_issue": "anti_assignment",
+        "quote": "The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer.",
+        "severity": "high",
+        "who_is_restricted": "our side"
       },
       "summary": "accepted F3 (verbatim)",
       "ok": true,
       "tokens": 0,
-      "ms": 0
+      "ms": 0,
+      "grounding": "verbatim",
+      "accepted": true
+    },
+    {
+      "kind": "plan",
+      "phase": "review",
+      "decision": "search_contract",
+      "args": {
+        "query": "change of control"
+      },
+      "thought": "",
+      "salvaged": false,
+      "tokens": 2109,
+      "ms": 15645
+    },
+    {
+      "kind": "tool",
+      "phase": "review",
+      "name": "search_contract",
+      "args": {
+        "query": "change of control"
+      },
+      "summary": "3 passages (bm25)",
+      "ok": true,
+      "tokens": 0,
+      "ms": 8
     },
     {
       "kind": "plan",
@@ -412,11 +376,12 @@
       "decision": "search_contract",
       "args": {
         "method": "bm25",
-        "query": "change of control"
+        "query": "indemnity liability cap"
       },
       "thought": "",
-      "tokens": 2345,
-      "ms": 17717
+      "salvaged": false,
+      "tokens": 2431,
+      "ms": 17605
     },
     {
       "kind": "tool",
@@ -424,9 +389,9 @@
       "name": "search_contract",
       "args": {
         "method": "bm25",
-        "query": "change of control"
+        "query": "indemnity liability cap"
       },
-      "summary": "3 passages (bm25)",
+      "summary": "2 passages (bm25)",
       "ok": true,
       "tokens": 0,
       "ms": 5
@@ -436,22 +401,45 @@
       "phase": "review",
       "decision": "search_contract",
       "args": {
-        "method": "bm25",
-        "query": "non\u2011compete"
+        "query": "cap on liability"
       },
       "thought": "",
-      "tokens": 2576,
-      "ms": 12140
+      "salvaged": false,
+      "tokens": 2680,
+      "ms": 9812
     },
     {
       "kind": "tool",
       "phase": "review",
       "name": "search_contract",
       "args": {
-        "method": "bm25",
-        "query": "non\u2011compete"
+        "query": "cap on liability"
       },
-      "summary": "2 passages (bm25)",
+      "summary": "3 passages (bm25)",
+      "ok": true,
+      "tokens": 0,
+      "ms": 4
+    },
+    {
+      "kind": "plan",
+      "phase": "review",
+      "decision": "search_contract",
+      "args": {
+        "query": "termination for convenience"
+      },
+      "thought": "",
+      "salvaged": false,
+      "tokens": 2740,
+      "ms": 20238
+    },
+    {
+      "kind": "tool",
+      "phase": "review",
+      "name": "search_contract",
+      "args": {
+        "query": "termination for convenience"
+      },
+      "summary": "3 passages (bm25)",
       "ok": true,
       "tokens": 0,
       "ms": 4
@@ -459,7 +447,7 @@
     {
       "kind": "limit",
       "phase": "review",
-      "detail": "step_limit"
+      "detail": "token_budget"
     },
     {
       "kind": "ground",
@@ -476,54 +464,28 @@
       "phase": "draft",
       "decision": "draft_redline",
       "args": {
-        "clause": "The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer.",
-        "issue": "anti_assignment",
-        "position": "standard"
-      },
-      "thought": "",
-      "tokens": 833,
-      "ms": 715
-    },
-    {
-      "kind": "tool",
-      "phase": "draft",
-      "name": "draft_redline",
-      "args": {
-        "clause": "The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer.",
-        "issue": "anti_assignment",
-        "position": "standard"
-      },
-      "summary": "redline for anti_assignment",
-      "ok": true,
-      "tokens": 456,
-      "ms": 580
-    },
-    {
-      "kind": "plan",
-      "phase": "draft",
-      "decision": "draft_redline",
-      "args": {
-        "clause": "13.2 The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B.",
+        "clause": "The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B.",
         "issue": "minimum_commitment",
         "position": "standard"
       },
       "thought": "",
-      "tokens": 1055,
-      "ms": 4647
+      "salvaged": false,
+      "tokens": 829,
+      "ms": 5563
     },
     {
       "kind": "tool",
       "phase": "draft",
       "name": "draft_redline",
       "args": {
-        "clause": "13.2 The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B.",
+        "clause": "The Manufacturer grants exclusive rights to the Customer for the term of ten (10) years from the date of the signing of this agreement and for an indefinite period upon the customer fulfilling the minimum annual purchase requirement as listed in Schedule B.",
         "issue": "minimum_commitment",
         "position": "standard"
       },
       "summary": "redline for minimum_commitment",
       "ok": true,
-      "tokens": 378,
-      "ms": 375
+      "tokens": 389,
+      "ms": 2609
     },
     {
       "kind": "plan",
@@ -535,8 +497,9 @@
         "position": "standard"
       },
       "thought": "",
-      "tokens": 1224,
-      "ms": 9640
+      "salvaged": false,
+      "tokens": 997,
+      "ms": 8808
     },
     {
       "kind": "tool",
@@ -549,8 +512,36 @@
       },
       "summary": "redline for auto_renewal",
       "ok": true,
-      "tokens": 341,
-      "ms": 3411
+      "tokens": 354,
+      "ms": 2653
+    },
+    {
+      "kind": "plan",
+      "phase": "draft",
+      "decision": "draft_redline",
+      "args": {
+        "clause": "The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer.",
+        "issue": "anti_assignment",
+        "position": "standard"
+      },
+      "thought": "",
+      "salvaged": false,
+      "tokens": 1148,
+      "ms": 8815
+    },
+    {
+      "kind": "tool",
+      "phase": "draft",
+      "name": "draft_redline",
+      "args": {
+        "clause": "The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer.",
+        "issue": "anti_assignment",
+        "position": "standard"
+      },
+      "summary": "redline for anti_assignment",
+      "ok": true,
+      "tokens": 437,
+      "ms": 1478
     },
     {
       "kind": "plan",
@@ -560,8 +551,9 @@
         "tone": "collaborative"
       },
       "thought": "",
-      "tokens": 1216,
-      "ms": 6869
+      "salvaged": false,
+      "tokens": 1238,
+      "ms": 10686
     },
     {
       "kind": "tool",
@@ -570,28 +562,29 @@
       "args": {
         "tone": "collaborative"
       },
-      "summary": "email 'Request for Contract Amendments \u2013 Supply-Agreement-CUAD.pdf' (413 words)",
+      "summary": "email 'Request for Amendments to the Agreement' (446 words)",
       "ok": true,
-      "tokens": 1234,
-      "ms": 6044
+      "tokens": 1235,
+      "ms": 6085
     },
     {
       "kind": "plan",
       "phase": "draft",
       "decision": "finish",
       "args": {
-        "status": "completed"
+        "": ""
       },
       "thought": "",
-      "tokens": 1217,
-      "ms": 10593
+      "salvaged": false,
+      "tokens": 1255,
+      "ms": 10659
     },
     {
       "kind": "done",
-      "status": "completed (step_limit)",
-      "steps": 17,
-      "tokens": 32215,
-      "seconds": 98.7
+      "status": "completed (token_budget)",
+      "steps": 16,
+      "tokens": 30423,
+      "seconds": 149.4
     }
   ],
   "limits": {
@@ -602,7 +595,7 @@
     "time_budget_s": 240.0
   },
   "recorded": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "model": "openai/gpt-oss-20b",
     "side_label": "Buyer / customer",
     "search": "bm25",
