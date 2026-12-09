@@ -1,0 +1,642 @@
+{
+ "scenario": {
+  "id": "cuad-vendor-03",
+  "source": "cuad",
+  "title": "SYKESHEALTHPLANSERVICESINC_04_24_1998-EX-10.14-OUTSOURCING AGREEMENT",
+  "doc_type": "commercial",
+  "side": "vendor",
+  "file": null,
+  "expected": {
+   "anti_assignment": [
+    "This Agreement shall be binding on the parties and their respective successors and assigns, but neither party may, or shall have the power to, assign this Agreement without the prior written consent of the other, which consent shall not be unreasonably withheld."
+   ],
+   "exclusivity": [
+    "HPS agrees to outsource to SHPS, and hereby appoints SHPS as the exclusive provider of, Care Management Services to the Clients, subject to the terms and conditions set forth in this Agreement."
+   ],
+   "audit_rights": [
+    "SHPS shall have the right, upon reasonable prior written notice, to examine, copy and audit such records. Such audit shall be conducted at the location where such records are maintained and shall be at the expense of SHPS."
+   ]
+  }
+ },
+ "result": {
+  "run_id": "708577f6cf8c",
+  "contract": "cuad-vendor-03",
+  "doc_type": "commercial",
+  "side": "vendor",
+  "status": "completed (step_limit)",
+  "review_steps": 12,
+  "draft_steps": 4,
+  "tokens": 28476,
+  "seconds": 145.7,
+  "findings": [
+   {
+    "id": "F1",
+    "playbook_issue": "anti_assignment",
+    "label": "Restriction on assignment",
+    "clause_type": "assignment",
+    "quote": "4.2 BINDING NATURE AND ASSIGNMENT. This Agreement shall be binding on the parties and their respective successors and assigns, but neither party may, or shall have the power to, assign this Agreement without the prior written consent of the other, which consent shall not be unreasonably withheld.",
+    "severity": "medium",
+    "explanation": "The clause restricts both parties from assigning the agreement without prior written consent, which burdens the Vendor by limiting its ability to transfer or sell the contract.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   },
+   {
+    "id": "F2",
+    "playbook_issue": "audit_rights",
+    "label": "Audit rights",
+    "clause_type": "other",
+    "quote": "Notwithstanding the foregoing, should any audit reveal that additional payments to SHPS are due which exceed five percent (5%) of the amount paid to SHPS for the period under audit, HPS shall pay SHPS on demand for the cost of such audit.",
+    "severity": "medium",
+    "explanation": "The audit provision requires the Vendor to pay the audit cost if the audit finds additional payments exceeding 5% of the amount paid, placing an unexpected financial burden on the Vendor.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "flagged": [],
+  "decisions": [
+   {
+    "id": "F1",
+    "decision": "approve"
+   },
+   {
+    "id": "F2",
+    "decision": "approve"
+   }
+  ],
+  "approved": [
+   {
+    "id": "F1",
+    "playbook_issue": "anti_assignment",
+    "label": "Restriction on assignment",
+    "clause_type": "assignment",
+    "quote": "4.2 BINDING NATURE AND ASSIGNMENT. This Agreement shall be binding on the parties and their respective successors and assigns, but neither party may, or shall have the power to, assign this Agreement without the prior written consent of the other, which consent shall not be unreasonably withheld.",
+    "severity": "medium",
+    "explanation": "The clause restricts both parties from assigning the agreement without prior written consent, which burdens the Vendor by limiting its ability to transfer or sell the contract.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   },
+   {
+    "id": "F2",
+    "playbook_issue": "audit_rights",
+    "label": "Audit rights",
+    "clause_type": "other",
+    "quote": "Notwithstanding the foregoing, should any audit reveal that additional payments to SHPS are due which exceed five percent (5%) of the amount paid to SHPS for the period under audit, HPS shall pay SHPS on demand for the cost of such audit.",
+    "severity": "medium",
+    "explanation": "The audit provision requires the Vendor to pay the audit cost if the audit finds additional payments exceeding 5% of the amount paid, placing an unexpected financial burden on the Vendor.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "redlines": [
+   {
+    "finding_id": "F1",
+    "playbook_issue": "anti_assignment",
+    "label": "Restriction on assignment",
+    "original": "4.2 BINDING NATURE AND ASSIGNMENT. This Agreement shall be binding on the parties and their respective successors and assigns, but neither party may, or shall have the power to, assign this Agreement without the prior written consent of the other, which consent shall not be unreasonably withheld.",
+    "revised": "4.2 BINDING NATURE AND ASSIGNMENT. This Agreement shall be binding on the parties and their respective successors and assigns, but neither party may, or shall have the power to, assign this Agreement without the prior written consent of the other, except that a party may assign this Agreement to an affiliate or in connection with a merger or sale of the business without such consent; any required consent shall not be unreasonably withheld.",
+    "rationale": "Allows assignment to affiliates or in a merger/sale without consent while retaining consent requirement for other assignments."
+   },
+   {
+    "finding_id": "F2",
+    "playbook_issue": "audit_rights",
+    "label": "Audit rights",
+    "original": "Notwithstanding the foregoing, should any audit reveal that additional payments to SHPS are due which exceed five percent (5%) of the amount paid to SHPS for the period under audit, HPS shall pay SHPS on demand for the cost of such audit.",
+    "revised": "Notwithstanding the foregoing, the Client may audit the Supplier once a year on thirty (30) days' notice, during business hours, at the Client's cost; should any audit reveal that additional payments to the Supplier are due which exceed five percent (5%) of the amount paid to the Supplier for the period under audit, the Client shall pay the Supplier on demand for the cost of such audit.",
+    "rationale": "The clause limits audits to once a year with 30\u2011day notice and the auditing party\u2019s cost, while preserving the original payment trigger."
+   }
+  ],
+  "email": {
+   "subject": "Request for Contract Amendments",
+   "body": "Dear Client,\n\nI hope this message finds you well. In reviewing the Agreement, we would like to propose a few collaborative adjustments that will streamline our partnership and ensure mutual benefit.\n\n1. **Assignment Clause**\n   *Current text:* \"4.2 BINDING NATURE AND ASSIGNMENT. This Agreement shall be binding on the parties and their respective successors and assigns, but neither party may, or shall have the power to, assign this Agreement without the prior written consent of the other, which consent shall not be unreasonably withheld.\"\n   *Why it matters:* The current restriction limits our ability to transfer or sell the contract, which could impede strategic flexibility for both parties.\n   *Proposed change:* \"4.2 BINDING NATURE AND ASSIGNMENT. This Agreement shall be binding on the parties and their respective successors and assigns, but neither party may, or shall have the power to, assign this Agreement without the prior written consent of the other, except that a party may assign this Agreement to an affiliate or in connection with a merger or sale of the business without such consent; any required ...\"\n\n2. **Audit Rights**\n   *Current text:* \"Notwithstanding the foregoing, should any audit reveal that additional payments to SHPS are due which exceed five percent (5%) of the amount paid to SHPS for the period under audit, HPS shall pay SHPS on demand for the cost of such audit.\"\n   *Why it matters:* This provision places an unexpected financial burden on the Vendor if the audit uncovers additional payments.\n   *Proposed change:* \"Notwithstanding the foregoing, the Client may audit the Supplier once a year on thirty (30) days' notice, during business hours, at the Client's cost; should any audit reveal that additional payments to the Supplier are due which exceed five percent (5%) of the amount paid to the Supplier for the period under audit, the Client shall pay the Supplier on demand for the cost of such audit.\"\n\nWe believe these adjustments will foster a more balanced and efficient working relationship. Please let us know your thoughts at your earliest convenience.\n\nThank you for your consideration.\n\nBest regards,\n[Your name]",
+   "tone": "collaborative",
+   "finding_ids": [
+    "F1",
+    "F2"
+   ]
+  },
+  "trace": [
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1248,
+    "ms": 412
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "liability"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 2
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "unlimited liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1292,
+    "ms": 2536
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "unlimited liability"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 2
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "assignment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1361,
+    "ms": 11636
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "assignment"
+    },
+    "summary": "1 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "record_finding",
+    "args": {
+     "explanation": "The clause restricts both parties from assigning the agreement without prior written consent, which burdens the Vendor by limiting its ability to transfer or sell the contract.",
+     "playbook_issue": "anti_assignment",
+     "quote": "4.2 BINDING NATURE AND ASSIGNMENT. This Agreement shall be binding on the parties and their respective successors and assigns, but neither party may, or shall have the power to, assign this Agreement without the prior written consent of the other, which consent shall not be unreasonably withheld.",
+     "severity": "medium",
+     "who_is_restricted": "our side"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1638,
+    "ms": 10900
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "record_finding",
+    "args": {
+     "explanation": "The clause restricts both parties from assigning the agreement without prior written consent, which burdens the Vendor by limiting its ability to transfer or sell the contract.",
+     "playbook_issue": "anti_assignment",
+     "quote": "4.2 BINDING NATURE AND ASSIGNMENT. This Agreement shall be binding on the parties and their respective successors and assigns, but neither party may, or shall have the power to, assign this Agreement without the prior written consent of the other, which consent shall not be unreasonably withheld.",
+     "severity": "medium",
+     "who_is_restricted": "our side"
+    },
+    "summary": "accepted F1 (verbatim)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5,
+    "grounding": "verbatim",
+    "accepted": true
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "termination for convenience"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1701,
+    "ms": 11677
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "termination for convenience"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 8
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "change of control"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2054,
+    "ms": 16716
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "change of control"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 8
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "liquidated damages"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2435,
+    "ms": 9650
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "liquidated damages"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 3
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "exclusivity"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2175,
+    "ms": 3449
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "exclusivity"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 2
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "insurance requirements"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1897,
+    "ms": 5337
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "insurance requirements"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 2
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "audit"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1982,
+    "ms": 3669
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "audit"
+    },
+    "summary": "2 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 3
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "record_finding",
+    "args": {
+     "explanation": "The audit provision requires the Vendor to pay the audit cost if the audit finds additional payments exceeding 5% of the amount paid, placing an unexpected financial burden on the Vendor.",
+     "playbook_issue": "audit_rights",
+     "quote": "Notwithstanding the foregoing, should any audit reveal that additional payments to SHPS are due which exceed five percent (5%) of the amount paid to SHPS for the period under audit, HPS shall pay SHPS on demand for the cost of such audit.",
+     "severity": "medium",
+     "who_is_restricted": "our side"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2388,
+    "ms": 15765
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "record_finding",
+    "args": {
+     "explanation": "The audit provision requires the Vendor to pay the audit cost if the audit finds additional payments exceeding 5% of the amount paid, placing an unexpected financial burden on the Vendor.",
+     "playbook_issue": "audit_rights",
+     "quote": "Notwithstanding the foregoing, should any audit reveal that additional payments to SHPS are due which exceed five percent (5%) of the amount paid to SHPS for the period under audit, HPS shall pay SHPS on demand for the cost of such audit.",
+     "severity": "medium",
+     "who_is_restricted": "our side"
+    },
+    "summary": "accepted F2 (verbatim)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 1,
+    "grounding": "verbatim",
+    "accepted": true
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2452,
+    "ms": 11856
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 3
+   },
+   {
+    "kind": "limit",
+    "phase": "review",
+    "detail": "step_limit"
+   },
+   {
+    "kind": "ground",
+    "kept": 2,
+    "dropped": 0,
+    "detail": "2 findings have verified quotes; 0 dropped"
+   },
+   {
+    "kind": "review",
+    "detail": "human: 2 approved, 0 edited, 0 rejected"
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_redline",
+    "args": {
+     "clause": "4.2 BINDING NATURE AND ASSIGNMENT. This Agreement shall be binding on the parties and their respective successors and assigns, but neither party may, or shall have the power to, assign this Agreement without the prior written consent of the other, which consent shall not be unreasonably withheld.",
+     "issue": "anti_assignment",
+     "position": "standard"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 769,
+    "ms": 3492
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_redline",
+    "args": {
+     "clause": "4.2 BINDING NATURE AND ASSIGNMENT. This Agreement shall be binding on the parties and their respective successors and assigns, but neither party may, or shall have the power to, assign this Agreement without the prior written consent of the other, which consent shall not be unreasonably withheld.",
+     "issue": "anti_assignment",
+     "position": "standard"
+    },
+    "summary": "redline for anti_assignment",
+    "ok": true,
+    "tokens": 445,
+    "ms": 3742
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_redline",
+    "args": {
+     "clause": "Notwithstanding the foregoing, should any audit reveal that additional payments to SHPS are due which exceed five percent (5%) of the amount paid to SHPS for the period under audit, HPS shall pay SHPS on demand for the cost of such audit.",
+     "issue": "audit_rights",
+     "position": "standard"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 968,
+    "ms": 7895
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_redline",
+    "args": {
+     "clause": "Notwithstanding the foregoing, should any audit reveal that additional payments to SHPS are due which exceed five percent (5%) of the amount paid to SHPS for the period under audit, HPS shall pay SHPS on demand for the cost of such audit.",
+     "issue": "audit_rights",
+     "position": "standard"
+    },
+    "summary": "redline for audit_rights",
+    "ok": true,
+    "tokens": 434,
+    "ms": 4630
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_email",
+    "args": {
+     "tone": "collaborative"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1100,
+    "ms": 7579
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_email",
+    "args": {
+     "tone": "collaborative"
+    },
+    "summary": "email 'Request for Contract Amendments' (343 words)",
+    "ok": true,
+    "tokens": 1066,
+    "ms": 5036
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "finish",
+    "args": {
+     "": ""
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1071,
+    "ms": 9662
+   },
+   {
+    "kind": "done",
+    "status": "completed (step_limit)",
+    "steps": 16,
+    "tokens": 28476,
+    "seconds": 145.7
+   }
+  ],
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  },
+  "wall_seconds": 145.9
+ },
+ "score": {
+  "expected": [
+   "anti_assignment",
+   "audit_rights",
+   "exclusivity"
+  ],
+  "found": [
+   "anti_assignment",
+   "audit_rights"
+  ],
+  "tp": [
+   "anti_assignment",
+   "audit_rights"
+  ],
+  "fp": [],
+  "fn": [
+   "exclusivity"
+  ],
+  "evidence_matched": [
+   "anti_assignment"
+  ],
+  "record_attempts": 2,
+  "quote_checked": 2,
+  "quote_ok": 2,
+  "tool_calls": 15,
+  "invalid_calls": 0,
+  "llm_turns": 16,
+  "repaired_turns": 0,
+  "checks": {
+   "searched_before_recording": true,
+   "recorded_when_issues_exist": true,
+   "drafter_redlined_every_approved": true,
+   "drafter_wrote_email": true
+  },
+  "finalize_fallback": false,
+  "review_limit": "step_limit",
+  "status": "completed (step_limit)",
+  "steps": 16,
+  "tokens": 28476,
+  "seconds": 145.7,
+  "wall_seconds": 145.9
+ },
+ "meta": {
+  "date": "2026-12-09T12:14:50",
+  "model": "openai/gpt-oss-20b",
+  "search_mode": "bm25",
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  }
+ }
+}

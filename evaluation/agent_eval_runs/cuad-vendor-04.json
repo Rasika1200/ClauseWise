@@ -1,0 +1,558 @@
+{
+ "scenario": {
+  "id": "cuad-vendor-04",
+  "source": "cuad",
+  "title": "NYLIACVARIABLEANNUITYSEPARATEACCOUNTIII_04_10_2020-EX-99.8.KK-SERVICE AGREEMENT",
+  "doc_type": "commercial",
+  "side": "vendor",
+  "file": null,
+  "expected": {
+   "anti_assignment": [
+    "This Agreement may not be assigned without the written consent of the other party, which consent shall not be unreasonably withheld, except that it shall be assigned automatically to any successor to FIIOC as the Funds' transfer agent, and any such successor shall be bound by the terms of this Agreement."
+   ],
+   "termination_for_convenience": [
+    "FIIOC may terminate this Agreement at any time upon ninety (90) days' written notice to Company.",
+    "This Agreement may be terminated by Company at any time upon written notice to FIIOC."
+   ]
+  }
+ },
+ "result": {
+  "run_id": "f86ab7755aaf",
+  "contract": "cuad-vendor-04",
+  "doc_type": "commercial",
+  "side": "vendor",
+  "status": "completed (step_limit)",
+  "review_steps": 12,
+  "draft_steps": 3,
+  "tokens": 26579,
+  "seconds": 183.23,
+  "findings": [
+   {
+    "id": "F1",
+    "playbook_issue": "anti_assignment",
+    "label": "Restriction on assignment",
+    "clause_type": "assignment",
+    "quote": "This Agreement may not be assigned without the written consent of the other party, which consent shall not be unreasonably withheld, except that it shall be assigned automatically to any successor to FIIOC as the Funds' transfer agent, and any such successor shall be bound by the terms of this Agreement.",
+    "severity": "high",
+    "explanation": "The clause restricts the Vendor\u2019s ability to assign the agreement without the Customer\u2019s consent, limiting the Vendor\u2019s flexibility to transfer or sell the contract.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "flagged": [],
+  "decisions": [
+   {
+    "id": "F1",
+    "decision": "approve"
+   }
+  ],
+  "approved": [
+   {
+    "id": "F1",
+    "playbook_issue": "anti_assignment",
+    "label": "Restriction on assignment",
+    "clause_type": "assignment",
+    "quote": "This Agreement may not be assigned without the written consent of the other party, which consent shall not be unreasonably withheld, except that it shall be assigned automatically to any successor to FIIOC as the Funds' transfer agent, and any such successor shall be bound by the terms of this Agreement.",
+    "severity": "high",
+    "explanation": "The clause restricts the Vendor\u2019s ability to assign the agreement without the Customer\u2019s consent, limiting the Vendor\u2019s flexibility to transfer or sell the contract.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "redlines": [
+   {
+    "finding_id": "F1",
+    "playbook_issue": "anti_assignment",
+    "label": "Restriction on assignment",
+    "original": "This Agreement may not be assigned without the written consent of the other party, which consent shall not be unreasonably withheld, except that it shall be assigned automatically to any successor to FIIOC as the Funds' transfer agent, and any such successor shall be bound by the terms of this Agreement.",
+    "revised": "This Agreement may not be assigned without the written consent of the other party, which consent shall not be unreasonably withheld, except that it may be assigned to an affiliate of either party or to a successor in a merger or sale of the business, and any such successor shall be bound by the terms of this Agreement.",
+    "rationale": "Allows assignment to affiliates or successors in a merger/sale without consent while retaining consent requirement for other assignments."
+   }
+  ],
+  "email": {
+   "subject": "Request for Revision of Assignment Clause",
+   "body": "Dear [Customer Name],\n\nI hope you are well. We value our partnership and would like to discuss a small adjustment to the Assignment clause in the Agreement to better support both parties\u2019 operational flexibility.\n\n**Current clause**: \"This Agreement may not be assigned without the written consent of the other party, which consent shall not be unreasonably withheld, except that it shall be assigned automatically to any successor to FIIOC as the Funds' transfer agent, and any such successor shall be bound by the terms of this Agree.\"\n\n**Why we propose a change**: The current wording limits the Vendor\u2019s ability to assign the Agreement to affiliates or in the event of a merger or sale, which could hinder our capacity to adapt to market changes or strategic partnerships. A more flexible assignment provision would allow us to transfer responsibilities to a qualified affiliate or successor while still protecting the Customer\u2019s interests.\n\n**Proposed wording**: \"This Agreement may not be assigned without the written consent of the other party, which consent shall not be unreasonably withheld, except that it may be assigned to an affiliate of either party or to a successor in a merger or sale of the business, and any such successor shall be bound by the terms of this Agreement.\"\n\nWe believe this adjustment maintains the spirit of mutual consent while providing the necessary operational flexibility. Please let us know your thoughts or if you would like to discuss this further.\n\nThank you for your consideration.\n\nBest regards,\n[Your name]",
+   "tone": "collaborative",
+   "finding_ids": [
+    "F1"
+   ]
+  },
+  "trace": [
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1263,
+    "ms": 10523
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "liability"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 2
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "unlimited liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1306,
+    "ms": 9613
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "unlimited liability"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 1
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "assignment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1370,
+    "ms": 10564
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "assignment"
+    },
+    "summary": "1 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "record_finding",
+    "args": {
+     "explanation": "The clause restricts the Vendor\u2019s ability to assign the agreement without the Customer\u2019s consent, limiting the Vendor\u2019s flexibility to transfer or sell the contract.",
+     "playbook_issue": "anti_assignment",
+     "quote": "This Agreement may not be assigned without the written consent of the other party, which consent shall not be unreasonably withheld, except that it shall be assigned automatically to any successor to FIIOC as the Funds' transfer agent, and any such successor shall be bound by the terms of this Agreement.",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1745,
+    "ms": 11119
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "record_finding",
+    "args": {
+     "explanation": "The clause restricts the Vendor\u2019s ability to assign the agreement without the Customer\u2019s consent, limiting the Vendor\u2019s flexibility to transfer or sell the contract.",
+     "playbook_issue": "anti_assignment",
+     "quote": "This Agreement may not be assigned without the written consent of the other party, which consent shall not be unreasonably withheld, except that it shall be assigned automatically to any successor to FIIOC as the Funds' transfer agent, and any such successor shall be bound by the terms of this Agreement.",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "summary": "accepted F1 (verbatim)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 0,
+    "grounding": "verbatim",
+    "accepted": true
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "insurance"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1748,
+    "ms": 13574
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "insurance"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 10
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liquidated damages"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2176,
+    "ms": 15724
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liquidated damages"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "change of control"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2182,
+    "ms": 17578
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "change of control"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 3
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination for convenience"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2265,
+    "ms": 16137
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination for convenience"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 3
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "exclusivity"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2654,
+    "ms": 19670
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "exclusivity"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 1
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "non-compete"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2344,
+    "ms": 13798
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "non-compete"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 1
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2054,
+    "ms": 11554
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 1
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "cap"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2185,
+    "ms": 9155
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "cap"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 1
+   },
+   {
+    "kind": "limit",
+    "phase": "review",
+    "detail": "step_limit"
+   },
+   {
+    "kind": "ground",
+    "kept": 1,
+    "dropped": 0,
+    "detail": "1 findings have verified quotes; 0 dropped"
+   },
+   {
+    "kind": "review",
+    "detail": "human: 1 approved, 0 edited, 0 rejected"
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_redline",
+    "args": {
+     "clause": "This Agreement may not be assigned without the written consent of the other party, which consent shall not be unreasonably withheld, except that it shall be assigned automatically to any successor to FIIOC as the Funds' transfer agent, and any such successor shall be bound by the terms of this Agreement.",
+     "issue": "anti_assignment",
+     "position": "standard"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 630,
+    "ms": 4585
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_redline",
+    "args": {
+     "clause": "This Agreement may not be assigned without the written consent of the other party, which consent shall not be unreasonably withheld, except that it shall be assigned automatically to any successor to FIIOC as the Funds' transfer agent, and any such successor shall be bound by the terms of this Agreement.",
+     "issue": "anti_assignment",
+     "position": "standard"
+    },
+    "summary": "redline for anti_assignment",
+    "ok": true,
+    "tokens": 418,
+    "ms": 5577
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_email",
+    "args": {
+     "tone": "collaborative"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 740,
+    "ms": 2533
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_email",
+    "args": {
+     "tone": "collaborative"
+    },
+    "summary": "email 'Request for Revision of Assignment Clause' (250 words)",
+    "ok": true,
+    "tokens": 712,
+    "ms": 3855
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "finish",
+    "args": {
+     "status": "completed"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 787,
+    "ms": 7626
+   },
+   {
+    "kind": "done",
+    "status": "completed (step_limit)",
+    "steps": 15,
+    "tokens": 26579,
+    "seconds": 183.2
+   }
+  ],
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  },
+  "wall_seconds": 183.4
+ },
+ "score": {
+  "expected": [
+   "anti_assignment",
+   "termination_for_convenience"
+  ],
+  "found": [
+   "anti_assignment"
+  ],
+  "tp": [
+   "anti_assignment"
+  ],
+  "fp": [],
+  "fn": [
+   "termination_for_convenience"
+  ],
+  "evidence_matched": [
+   "anti_assignment"
+  ],
+  "record_attempts": 1,
+  "quote_checked": 1,
+  "quote_ok": 1,
+  "tool_calls": 14,
+  "invalid_calls": 0,
+  "llm_turns": 15,
+  "repaired_turns": 0,
+  "checks": {
+   "searched_before_recording": true,
+   "recorded_when_issues_exist": true,
+   "drafter_redlined_every_approved": true,
+   "drafter_wrote_email": true
+  },
+  "finalize_fallback": false,
+  "review_limit": "step_limit",
+  "status": "completed (step_limit)",
+  "steps": 15,
+  "tokens": 26579,
+  "seconds": 183.23,
+  "wall_seconds": 183.4
+ },
+ "meta": {
+  "date": "2026-12-09T12:17:53",
+  "model": "openai/gpt-oss-20b",
+  "search_mode": "bm25",
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  }
+ }
+}

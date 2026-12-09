@@ -1,34 +1,35 @@
 {
- "n_runs": 4,
+ "n_runs": 8,
  "n_scenarios": 20,
  "dates": [
-  "2026-12-08"
+  "2026-12-08",
+  "2026-12-09"
  ],
  "model": "openai/gpt-oss-20b",
  "issues": {
   "all": {
-   "runs": 4,
-   "expected": 15,
-   "found": 5,
-   "tp": 5,
+   "runs": 8,
+   "expected": 24,
+   "found": 9,
+   "tp": 9,
    "precision": 1.0,
-   "recall": 0.3333333333333333
+   "recall": 0.375
   },
   "cuad_buyer": {
-   "runs": 2,
-   "expected": 8,
-   "found": 2,
-   "tp": 2,
+   "runs": 4,
+   "expected": 12,
+   "found": 3,
+   "tp": 3,
    "precision": 1.0,
    "recall": 0.25
   },
   "cuad_vendor": {
-   "runs": 2,
-   "expected": 7,
-   "found": 3,
-   "tp": 3,
+   "runs": 4,
+   "expected": 12,
+   "found": 6,
+   "tp": 6,
    "precision": 1.0,
-   "recall": 0.42857142857142855
+   "recall": 0.5
   },
   "cards": {
    "runs": 0,
@@ -41,17 +42,17 @@
  },
  "per_issue": {
   "anti_assignment": {
-   "expected": 4,
-   "found_correctly": 2,
+   "expected": 7,
+   "found_correctly": 4,
    "false_positive": 0
   },
   "auto_renewal": {
-   "expected": 1,
+   "expected": 2,
    "found_correctly": 0,
    "false_positive": 0
   },
   "exclusivity": {
-   "expected": 1,
+   "expected": 2,
    "found_correctly": 1,
    "false_positive": 0
   },
@@ -66,7 +67,7 @@
    "false_positive": 0
   },
   "termination_for_convenience": {
-   "expected": 3,
+   "expected": 4,
    "found_correctly": 1,
    "false_positive": 0
   },
@@ -79,59 +80,71 @@
    "expected": 1,
    "found_correctly": 0,
    "false_positive": 0
+  },
+  "minimum_commitment": {
+   "expected": 2,
+   "found_correctly": 1,
+   "false_positive": 0
+  },
+  "audit_rights": {
+   "expected": 1,
+   "found_correctly": 1,
+   "false_positive": 0
   }
  },
  "evidence_match": {
-  "matched": 4,
-  "of_tp": 5
+  "matched": 7,
+  "of_tp": 9
  },
  "quote_grounding": {
-  "ok": 5,
-  "checked": 5,
-  "record_attempts": 5
+  "ok": 9,
+  "checked": 9,
+  "record_attempts": 9
  },
  "ungrounded_reaching_review": 0,
  "tool_calls": {
-  "total": 51,
+  "total": 96,
   "invalid": 0
  },
  "repaired": {
-  "turns": 2,
-  "of": 56
+  "turns": 4,
+  "of": 105
  },
  "checks": {
-  "searched_before_recording": 4,
-  "recorded_when_issues_exist": 4,
-  "drafter_redlined_every_approved": 4,
-  "drafter_wrote_email": 4
+  "searched_before_recording": 8,
+  "recorded_when_issues_exist": 7,
+  "drafter_redlined_every_approved": 8,
+  "drafter_wrote_email": 8
  },
- "all_checks": 4,
+ "all_checks": 7,
  "finalize_fallback": 0,
  "statuses": {
-  "completed (token_budget)": 3,
-  "completed": 1
+  "completed (token_budget)": 4,
+  "completed": 1,
+  "no_findings": 1,
+  "completed (step_limit)": 2
  },
  "review_limits": {
-  "step_limit": 0,
-  "token_budget": 3,
+  "step_limit": 2,
+  "token_budget": 4,
   "time_limit": 0
  },
  "steps": {
-  "mean": 14,
+  "mean": 13.125,
   "median": 14.0
  },
  "tokens": {
-  "mean": 25948.25,
+  "mean": 23706.25,
   "median": 25806.0,
-  "total": 103793
+  "total": 189650
  },
  "seconds_in_nodes": {
-  "mean": 166.5225,
-  "median": 164.65
+  "mean": 144.1675,
+  "median": 151.20499999999998
  },
  "wall_seconds": {
-  "mean": 166.8,
-  "median": 164.9,
+  "mean": 144.3875,
+  "median": 151.5,
   "max": 209.4
  },
  "runs": [
@@ -247,6 +260,106 @@
    "steps": 13,
    "tokens": 25409,
    "wall_seconds": 183.0,
+   "quote_ok": 1,
+   "quote_checked": 1
+  },
+  {
+   "id": "cuad-buyer-03",
+   "title": "ATMOSENERGYCORP_11_22_2002-EX-10.17-TRANSPORTATION SERVICE AGREEMENT",
+   "side": "buyer",
+   "expected": [
+    "auto_renewal",
+    "minimum_commitment"
+   ],
+   "found": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "auto_renewal",
+    "minimum_commitment"
+   ],
+   "status": "no_findings",
+   "steps": 4,
+   "tokens": 5782,
+   "wall_seconds": 2.4,
+   "quote_ok": 0,
+   "quote_checked": 0
+  },
+  {
+   "id": "cuad-vendor-03",
+   "title": "SYKESHEALTHPLANSERVICESINC_04_24_1998-EX-10.14-OUTSOURCING AGREEMENT",
+   "side": "vendor",
+   "expected": [
+    "anti_assignment",
+    "audit_rights",
+    "exclusivity"
+   ],
+   "found": [
+    "anti_assignment",
+    "audit_rights"
+   ],
+   "tp": [
+    "anti_assignment",
+    "audit_rights"
+   ],
+   "fp": [],
+   "fn": [
+    "exclusivity"
+   ],
+   "status": "completed (step_limit)",
+   "steps": 16,
+   "tokens": 28476,
+   "wall_seconds": 145.9,
+   "quote_ok": 2,
+   "quote_checked": 2
+  },
+  {
+   "id": "cuad-vendor-04",
+   "title": "NYLIACVARIABLEANNUITYSEPARATEACCOUNTIII_04_10_2020-EX-99.8.KK-SERVICE AGREEMENT",
+   "side": "vendor",
+   "expected": [
+    "anti_assignment",
+    "termination_for_convenience"
+   ],
+   "found": [
+    "anti_assignment"
+   ],
+   "tp": [
+    "anti_assignment"
+   ],
+   "fp": [],
+   "fn": [
+    "termination_for_convenience"
+   ],
+   "status": "completed (step_limit)",
+   "steps": 15,
+   "tokens": 26579,
+   "wall_seconds": 183.4,
+   "quote_ok": 1,
+   "quote_checked": 1
+  },
+  {
+   "id": "cuad-buyer-04",
+   "title": "FLOTEKINDUSTRIESINCCN_05_09_2019-EX-10.1-SUPPLY AGREEMENT",
+   "side": "buyer",
+   "expected": [
+    "anti_assignment",
+    "minimum_commitment"
+   ],
+   "found": [
+    "minimum_commitment"
+   ],
+   "tp": [
+    "minimum_commitment"
+   ],
+   "fp": [],
+   "fn": [
+    "anti_assignment"
+   ],
+   "status": "completed (token_budget)",
+   "steps": 14,
+   "tokens": 25020,
+   "wall_seconds": 156.2,
    "quote_ok": 1,
    "quote_checked": 1
   }

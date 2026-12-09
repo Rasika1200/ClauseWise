@@ -1,0 +1,534 @@
+{
+ "scenario": {
+  "id": "cuad-buyer-04",
+  "source": "cuad",
+  "title": "FLOTEKINDUSTRIESINCCN_05_09_2019-EX-10.1-SUPPLY AGREEMENT",
+  "doc_type": "commercial",
+  "side": "buyer",
+  "file": null,
+  "expected": {
+   "minimum_commitment": [
+    "\"Minimum Quantity\" means [***] pounds of Terpene Product per Year, prorated for any partial Year included in the Term.",
+    "In the event that Flotek does not order the Minimum Quantity in a given Year, FCC may ship to Flotek the remaining quantity of Terpene Product prior to the end of such Year, and invoice Flotek as described in Section 6(c)."
+   ],
+   "anti_assignment": [
+    "FCC may not assign or delegate its rights or obligations pursuant to this Agreement."
+   ]
+  }
+ },
+ "result": {
+  "run_id": "35609ef5cfdc",
+  "contract": "cuad-buyer-04",
+  "doc_type": "commercial",
+  "side": "buyer",
+  "status": "completed (token_budget)",
+  "review_steps": 11,
+  "draft_steps": 3,
+  "tokens": 25020,
+  "seconds": 155.98,
+  "findings": [
+   {
+    "id": "F1",
+    "playbook_issue": "minimum_commitment",
+    "label": "Minimum purchase commitment",
+    "clause_type": "payment terms",
+    "quote": "\"Minimum Quantity\" means [***] pounds of Terpene Product per Year, prorated for any partial Year included in the Term.",
+    "severity": "high",
+    "explanation": "The contract requires the Buyer to purchase a minimum quantity each year, creating a financial obligation even if demand falls.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "flagged": [],
+  "decisions": [
+   {
+    "id": "F1",
+    "decision": "approve"
+   }
+  ],
+  "approved": [
+   {
+    "id": "F1",
+    "playbook_issue": "minimum_commitment",
+    "label": "Minimum purchase commitment",
+    "clause_type": "payment terms",
+    "quote": "\"Minimum Quantity\" means [***] pounds of Terpene Product per Year, prorated for any partial Year included in the Term.",
+    "severity": "high",
+    "explanation": "The contract requires the Buyer to purchase a minimum quantity each year, creating a financial obligation even if demand falls.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "redlines": [
+   {
+    "finding_id": "F1",
+    "playbook_issue": "minimum_commitment",
+    "label": "Minimum purchase commitment",
+    "original": "\"Minimum Quantity\" means [***] pounds of Terpene Product per Year, prorated for any partial Year included in the Term.",
+    "revised": "\"Minimum Quantity\" means no minimum quantity of Terpene Product per Year; any shortfall may carry forward to the next Year with no penalty payment.",
+    "rationale": "Removed the minimum commitment and allowed shortfalls to carry forward without penalty."
+   }
+  ],
+  "email": {
+   "subject": "Request for Revision of Minimum Purchase Commitment Clause",
+   "body": "Dear Supplier,\n\nI hope this message finds you well. In reviewing the Agreement, we would like to discuss the current Minimum Purchase Commitment clause. The existing wording states: \"Minimum Quantity\" means [***] pounds of Terpene Product per Year, prorated for any partial Year included in the Term. This high minimum requirement imposes a financial obligation on us that may not align with market demand fluctuations.\n\nTo foster a more flexible and collaborative partnership, we propose revising the clause to: \"Minimum Quantity\" means no minimum quantity of Terpene Product per Year; any shortfall may carry forward to the next Year with no penalty payment. This change would allow us to adjust orders based on actual demand while maintaining a clear and fair framework for both parties.\n\nWe believe this adjustment will strengthen our long\u2011term relationship and support mutual growth.\n\nThank you for considering our request. We look forward to your feedback.\n\nBest regards,\n[Your name]",
+   "tone": "collaborative",
+   "finding_ids": [
+    "F1"
+   ]
+  },
+  "trace": [
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": true,
+    "tokens": 1441,
+    "ms": 8561
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "liability cap"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "minimum purchase commitment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1615,
+    "ms": 15776
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "minimum purchase commitment"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "record_finding",
+    "args": {
+     "explanation": "The contract requires the Buyer to purchase a minimum quantity each year, creating a financial obligation even if demand falls.",
+     "playbook_issue": "minimum_commitment",
+     "quote": "\"Minimum Quantity\" means [***] pounds of Terpene Product per Year, prorated for any partial Year included in the Term.",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2169,
+    "ms": 5746
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "record_finding",
+    "args": {
+     "explanation": "The contract requires the Buyer to purchase a minimum quantity each year, creating a financial obligation even if demand falls.",
+     "playbook_issue": "minimum_commitment",
+     "quote": "\"Minimum Quantity\" means [***] pounds of Terpene Product per Year, prorated for any partial Year included in the Term.",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "summary": "accepted F1 (verbatim)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 0,
+    "grounding": "verbatim",
+    "accepted": true
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "auto renewal"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1930,
+    "ms": 17630
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "auto renewal"
+    },
+    "summary": "1 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "change of control termination"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1670,
+    "ms": 1488
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "change of control termination"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "exclusivity"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2054,
+    "ms": 15708
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "exclusivity"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 3
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "anti assignment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2051,
+    "ms": 16556
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "anti assignment"
+    },
+    "summary": "1 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liquidated damages"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1933,
+    "ms": 7621
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liquidated damages"
+    },
+    "summary": "2 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2211,
+    "ms": 17705
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "termination for convenience"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2512,
+    "ms": 18945
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "termination for convenience"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 12
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2717,
+    "ms": 16718
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 9
+   },
+   {
+    "kind": "limit",
+    "phase": "review",
+    "detail": "token_budget"
+   },
+   {
+    "kind": "ground",
+    "kept": 1,
+    "dropped": 0,
+    "detail": "1 findings have verified quotes; 0 dropped"
+   },
+   {
+    "kind": "review",
+    "detail": "human: 1 approved, 0 edited, 0 rejected"
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_redline",
+    "args": {
+     "clause": "\"Minimum Quantity\" means [***] pounds of Terpene Product per Year, prorated for any partial Year included in the Term.",
+     "issue": "minimum_commitment",
+     "position": "standard"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 550,
+    "ms": 368
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_redline",
+    "args": {
+     "clause": "\"Minimum Quantity\" means [***] pounds of Terpene Product per Year, prorated for any partial Year included in the Term.",
+     "issue": "minimum_commitment",
+     "position": "standard"
+    },
+    "summary": "redline for minimum_commitment",
+    "ok": true,
+    "tokens": 336,
+    "ms": 487
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_email",
+    "args": {
+     "tone": "collaborative"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 629,
+    "ms": 3652
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_email",
+    "args": {
+     "tone": "collaborative"
+    },
+    "summary": "email 'Request for Revision of Minimum Purchase Commitment Clause' (154 words)",
+    "ok": true,
+    "tokens": 529,
+    "ms": 495
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "finish",
+    "args": {
+     "": " "
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 673,
+    "ms": 8456
+   },
+   {
+    "kind": "done",
+    "status": "completed (token_budget)",
+    "steps": 14,
+    "tokens": 25020,
+    "seconds": 156.0
+   }
+  ],
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  },
+  "wall_seconds": 156.2
+ },
+ "score": {
+  "expected": [
+   "anti_assignment",
+   "minimum_commitment"
+  ],
+  "found": [
+   "minimum_commitment"
+  ],
+  "tp": [
+   "minimum_commitment"
+  ],
+  "fp": [],
+  "fn": [
+   "anti_assignment"
+  ],
+  "evidence_matched": [
+   "minimum_commitment"
+  ],
+  "record_attempts": 1,
+  "quote_checked": 1,
+  "quote_ok": 1,
+  "tool_calls": 13,
+  "invalid_calls": 0,
+  "llm_turns": 14,
+  "repaired_turns": 1,
+  "checks": {
+   "searched_before_recording": true,
+   "recorded_when_issues_exist": true,
+   "drafter_redlined_every_approved": true,
+   "drafter_wrote_email": true
+  },
+  "finalize_fallback": false,
+  "review_limit": "token_budget",
+  "status": "completed (token_budget)",
+  "steps": 14,
+  "tokens": 25020,
+  "seconds": 155.98,
+  "wall_seconds": 156.2
+ },
+ "meta": {
+  "date": "2026-12-09T12:20:29",
+  "model": "openai/gpt-oss-20b",
+  "search_mode": "bm25",
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  }
+ }
+}
