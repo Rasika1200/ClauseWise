@@ -1,0 +1,398 @@
+{
+ "scenario": {
+  "id": "cuad-vendor-05",
+  "source": "cuad",
+  "title": "LUCIDINC_04_15_2011-EX-10.9-DISTRIBUTOR AGREEMENT",
+  "doc_type": "commercial",
+  "side": "vendor",
+  "file": null,
+  "expected": {
+   "change_of_control": [
+    "In addition, Lucid may terminate this agreement by giving the Distributor Written Notice if there is any change of control, ownership or  management of the Distributor."
+   ],
+   "exclusivity": [
+    "Lucid appoints the Distributor and the Distributor accepts appointment as an exclusive authorized Lucid Distributor.",
+    "The Distributor is appointed as an exclusive Distributor within the following territories: [*]."
+   ],
+   "non_compete": [
+    "The Distributors will not develop, manufacture or sell any equipment or service, which in any way can be considered to be competitive to the  equipment or service offered by Lucid to the Distributor as Product."
+   ],
+   "termination_for_convenience": [
+    "Either party may terminate this agreement by providing Ninety days Written Notice."
+   ]
+  }
+ },
+ "result": {
+  "run_id": "164a1071a1bf",
+  "contract": "cuad-vendor-05",
+  "doc_type": "commercial",
+  "side": "vendor",
+  "status": "no_findings",
+  "review_steps": 11,
+  "draft_steps": 0,
+  "tokens": 22298,
+  "seconds": 156.0,
+  "findings": [],
+  "flagged": [],
+  "decisions": [],
+  "approved": [],
+  "redlines": [],
+  "email": null,
+  "trace": [
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1248,
+    "ms": 7863
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "liability"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 6
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "assignment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1613,
+    "ms": 13813
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "assignment"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 3
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination for convenience"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1671,
+    "ms": 12778
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination for convenience"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "liquidated damages"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1779,
+    "ms": 10709
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "liquidated damages"
+    },
+    "summary": "2 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "uncapped liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2038,
+    "ms": 15601
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "uncapped liability"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "assignment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2144,
+    "ms": 18737
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "assignment"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 3
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2070,
+    "ms": 11777
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination"
+    },
+    "summary": "2 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "terminate at any time"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2000,
+    "ms": 17700
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "terminate at any time"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2412,
+    "ms": 17906
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liquidated damages"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2703,
+    "ms": 18164
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liquidated damages"
+    },
+    "summary": "2 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination for convenience"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2620,
+    "ms": 10889
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination for convenience"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 7
+   },
+   {
+    "kind": "limit",
+    "phase": "review",
+    "detail": "token_budget"
+   },
+   {
+    "kind": "ground",
+    "kept": 0,
+    "dropped": 0,
+    "detail": "0 findings have verified quotes; 0 dropped"
+   },
+   {
+    "kind": "done",
+    "status": "no_findings",
+    "steps": 11,
+    "tokens": 22298,
+    "seconds": 156.0
+   }
+  ],
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  },
+  "wall_seconds": 156.1
+ },
+ "score": {
+  "expected": [
+   "change_of_control",
+   "exclusivity",
+   "non_compete",
+   "termination_for_convenience"
+  ],
+  "found": [],
+  "tp": [],
+  "fp": [],
+  "fn": [
+   "change_of_control",
+   "exclusivity",
+   "non_compete",
+   "termination_for_convenience"
+  ],
+  "evidence_matched": [],
+  "record_attempts": 0,
+  "quote_checked": 0,
+  "quote_ok": 0,
+  "tool_calls": 11,
+  "invalid_calls": 0,
+  "llm_turns": 11,
+  "repaired_turns": 0,
+  "checks": {
+   "searched_before_recording": true,
+   "recorded_when_issues_exist": false,
+   "drafter_redlined_every_approved": true,
+   "drafter_wrote_email": true
+  },
+  "finalize_fallback": false,
+  "review_limit": "token_budget",
+  "status": "no_findings",
+  "steps": 11,
+  "tokens": 22298,
+  "seconds": 156.0,
+  "wall_seconds": 156.1
+ },
+ "meta": {
+  "date": "2026-12-10T12:16:08",
+  "model": "openai/gpt-oss-20b",
+  "search_mode": "bm25",
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  }
+ }
+}

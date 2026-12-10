@@ -1,0 +1,364 @@
+{
+ "scenario": {
+  "id": "cuad-buyer-05",
+  "source": "cuad",
+  "title": "BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller Agreement",
+  "doc_type": "commercial",
+  "side": "buyer",
+  "file": null,
+  "expected": {
+   "liability_cap": [
+    "EXCEPT FOR IN THE EVENT OF WILLFUL MISCONDUCT OR GROSS NEGLIGENCE, THE RESELLER AND ITS AFFILIATES SHALL NOT BE LIABLE TO THE COMPANY, AND SHALL HAVE NO OBLIGATION TO INDEMNIFY OR HOLD HARMLESS THE COMPANY, WITH RESPECT TO OR IN CONNECTION WITH ANY LOSS RESULTING FROM OR CAUSED BY THE COMPANY PRODUCTS."
+   ],
+   "auto_renewal": [
+    "Contract is renewable for 1 year extension by amendment to this agreement."
+   ],
+   "exclusivity": [
+    "During the Term hereof and for a period of six (6) months following the termination of this Agreement or the discontinuation of any of the Company Products, (i) the Reseller shall have the exclusive right to commission for any Registered Referrals, (ii) the Company shall not market, promote, sell, or distribute Company Products or solicit or procure orders for the Company Products, or for any product(s) or service(s) similar to the Company Products, in the Territory other than through the Reseller and pursuant to this Agreement, except with the prior written consent of the Reseller, and (iii) without limitation to the foregoing, the Company shall not, directly or through other parties (whether agents, representatives, intermediaries, resellers or other parties), market, promote, sell, distribute, solicit or procure orders to any existing or prospective customer of the Reseller."
+   ],
+   "termination_for_convenience": [
+    "Either Party may terminate this agreement for non-cause with a sixty (60) written notice."
+   ]
+  }
+ },
+ "result": {
+  "run_id": "3585e62fdc2f",
+  "contract": "cuad-buyer-05",
+  "doc_type": "commercial",
+  "side": "buyer",
+  "status": "error",
+  "review_steps": 11,
+  "draft_steps": 0,
+  "tokens": 20459,
+  "seconds": 107.67,
+  "findings": [],
+  "flagged": [],
+  "decisions": [],
+  "approved": [],
+  "redlines": [],
+  "email": null,
+  "trace": [
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": true,
+    "tokens": 1435,
+    "ms": 677
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "liability cap"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 8
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "minimum purchase commitment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1661,
+    "ms": 597
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "minimum purchase commitment"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "automatic renewal"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2099,
+    "ms": 374
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "automatic renewal"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 3
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "change of control"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1771,
+    "ms": 612
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "change of control"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "termination for convenience"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1881,
+    "ms": 7570
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "termination for convenience"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "anti-assignment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2300,
+    "ms": 10159
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "anti-assignment"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 3
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "cap on liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1974,
+    "ms": 11544
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "cap on liability"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2113,
+    "ms": 18722
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 6
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "minimum purchase"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2565,
+    "ms": 18652
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "minimum purchase"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 6
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "minimum commitment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2660,
+    "ms": 17674
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "minimum commitment"
+    },
+    "summary": "1 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "error",
+    "phase": "review",
+    "detail": "Error code: 400 - {'error': {'message': \"Parsing failed. The model generated output that could not be parsed. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_re",
+    "ms": 21031
+   },
+   {
+    "kind": "ground",
+    "kept": 0,
+    "dropped": 0,
+    "detail": "0 findings have verified quotes; 0 dropped"
+   },
+   {
+    "kind": "done",
+    "status": "error",
+    "steps": 11,
+    "tokens": 20459,
+    "seconds": 107.7
+   }
+  ],
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  },
+  "wall_seconds": 107.8
+ },
+ "score": {
+  "expected": [
+   "auto_renewal",
+   "exclusivity",
+   "liability_cap",
+   "termination_for_convenience"
+  ],
+  "found": [],
+  "tp": [],
+  "fp": [],
+  "fn": [
+   "auto_renewal",
+   "exclusivity",
+   "liability_cap",
+   "termination_for_convenience"
+  ],
+  "evidence_matched": [],
+  "record_attempts": 0,
+  "quote_checked": 0,
+  "quote_ok": 0,
+  "tool_calls": 10,
+  "invalid_calls": 0,
+  "llm_turns": 10,
+  "repaired_turns": 1,
+  "checks": {
+   "searched_before_recording": true,
+   "recorded_when_issues_exist": false,
+   "drafter_redlined_every_approved": true,
+   "drafter_wrote_email": true
+  },
+  "finalize_fallback": false,
+  "review_limit": "",
+  "status": "error",
+  "steps": 11,
+  "tokens": 20459,
+  "seconds": 107.67,
+  "wall_seconds": 107.8
+ },
+ "meta": {
+  "date": "2026-12-10T12:13:32",
+  "model": "openai/gpt-oss-20b",
+  "search_mode": "bm25",
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  }
+ }
+}

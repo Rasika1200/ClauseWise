@@ -1,0 +1,567 @@
+{
+ "scenario": {
+  "id": "cuad-buyer-06",
+  "source": "cuad",
+  "title": "NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_Amendment",
+  "doc_type": "commercial",
+  "side": "buyer",
+  "file": null,
+  "expected": {
+   "auto_renewal": [
+    "Upon the expiration           of such term, this Agreement will renew automatically for           successive terms of one (1) year each unless either party to           this Agreement delivers written notice of termination to the           other party to this Agreement at least sixty (60) days prior           to the end of the original or any renewal term.",
+    "Upon the expiration           of such term, this Agreement will renew automatically for           successive terms of one (1) year each unless either party to           this Agreement delivers written notice of termination to the           other party to this Agreement at least sixty (60) days prior           to the end of the original or any renewal term."
+   ],
+   "anti_assignment": [
+    "Any sale,           transfer or other conveyance of all or any part of the stock in, or           assets of, Licensor in violation of this Section shall be null and           void."
+   ],
+   "change_of_control": [
+    "So long as the Option shall be in existence           (whether or not exercisable), Skunkware and Licensor agree that           Licensor will conduct its business in the ordinary course and will           not, without the prior written consent of Licensee, merge or           consolidated with any other entity, sell all or substantially all of           its assets, grant or permit to exist any lien or encumbrance on any           material portion of its assets, issue any securities to any person           other than Skunkware or engage in any other transaction or enter into           any other agreement other than in the ordinary course of business.",
+    "Skunkware further agrees that, so long as the Option shall be in           existence (whether or not exercisable), it shall be and remain the           sole Stockholder Licensor, and Licensor shall not issue to any other           person or entity any stock, warrants or similar rights to acquire           equity interests in Licensor."
+   ],
+   "exclusivity": [
+    "Licensor and Licensee do hereby agree that this Amendment shall effect a change in the nature of the distributorship granted to Licensee pursuant to the Distributor Agreement from a non-exclusive to an exclusive distributorship (provided, however, that with respect to Licensor's Partitioned Database Facility product, Licensor also may license such product to International Business Machines Corporation for sublicensing and distribution).",
+    "Any and all references in the Distributor Agreement to the rights granted to Licensee as non-exclusive rights are hereby amended to provide that such rights are",
+    "exclusive rights (including without limitation such references in Sections 2.1"
+   ]
+  }
+ },
+ "result": {
+  "run_id": "3d916efaf173",
+  "contract": "cuad-buyer-06",
+  "doc_type": "commercial",
+  "side": "buyer",
+  "status": "completed (step_limit)",
+  "review_steps": 12,
+  "draft_steps": 3,
+  "tokens": 27267,
+  "seconds": 191.26,
+  "findings": [
+   {
+    "id": "F1",
+    "playbook_issue": "auto_renewal",
+    "label": "Automatic renewal with long notice",
+    "clause_type": "termination",
+    "quote": "Upon the expiration of such term, this Agreement will renew automatically for successive terms of one (1) year each unless either party to this Agreement delivers written notice of termination to the other party to this Agreement at least sixty (60) days prior to the end of the original",
+    "severity": "high",
+    "explanation": "The contract automatically renews for one-year terms unless the buyer gives 60 days notice, which is a long opt-out window and burdens the buyer.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "flagged": [],
+  "decisions": [
+   {
+    "id": "F1",
+    "decision": "approve"
+   }
+  ],
+  "approved": [
+   {
+    "id": "F1",
+    "playbook_issue": "auto_renewal",
+    "label": "Automatic renewal with long notice",
+    "clause_type": "termination",
+    "quote": "Upon the expiration of such term, this Agreement will renew automatically for successive terms of one (1) year each unless either party to this Agreement delivers written notice of termination to the other party to this Agreement at least sixty (60) days prior to the end of the original",
+    "severity": "high",
+    "explanation": "The contract automatically renews for one-year terms unless the buyer gives 60 days notice, which is a long opt-out window and burdens the buyer.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "redlines": [
+   {
+    "finding_id": "F1",
+    "playbook_issue": "auto_renewal",
+    "label": "Automatic renewal with long notice",
+    "original": "Upon the expiration of such term, this Agreement will renew automatically for successive terms of one (1) year each unless either party to this Agreement delivers written notice of termination to the other party to this Agreement at least sixty (60) days prior to the end of the original",
+    "revised": "Upon the expiration of such term, this Agreement will renew automatically for successive terms of one (1) year each unless either party to this Agreement delivers written notice of termination to the other party to this Agreement at least thirty (30) days prior to the end of the original term.",
+    "rationale": "Shortened the non-renewal notice period to 30 days as requested."
+   }
+  ],
+  "email": {
+   "subject": "Request for Revision of Renewal Notice Period",
+   "body": "Dear Licensor,\n\nI hope this message finds you well. We value our partnership and would like to discuss a small adjustment to the renewal clause in the Agreement.\n\n**Current clause**: \"Upon the expiration of such term, this Agreement will renew automatically for successive terms of one (1) year each unless either party to this Agreement delivers written notice of termination to the other party to this Agreement at least sixty (60) days prior to the end of the original\".\n\n**Reason for change**: A 60\u2011day notice period is a long opt\u2011out window that places a significant burden on the buyer, especially when planning for future business needs. A shorter notice period would provide greater flexibility while still protecting both parties.\n\n**Proposed wording**: \"Upon the expiration of such term, this Agreement will renew automatically for successive terms of one (1) year each unless either party to this Agreement delivers written notice of termination to the other party to this Agreement at least thirty (30) days prior to the end of the original term.\"\n\nWe believe this adjustment will strengthen our collaboration and streamline our operational planning.\n\nThank you for considering this request. I look forward to your thoughts.\n\nBest regards,\n[Your name]",
+   "tone": "collaborative",
+   "finding_ids": [
+    "F1"
+   ]
+  },
+  "trace": [
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": true,
+    "tokens": 1415,
+    "ms": 9696
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "liability cap"
+    },
+    "summary": "1 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1442,
+    "ms": 11664
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "liability cap"
+    },
+    "summary": "1 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "minimum purchase commitment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1675,
+    "ms": 13689
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "minimum purchase commitment"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "auto renewal"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1997,
+    "ms": 13724
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "auto renewal"
+    },
+    "summary": "1 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "anti assignment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2089,
+    "ms": 15800
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "anti assignment"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "record_finding",
+    "args": {
+     "explanation": "The contract automatically renews for one-year terms unless the buyer gives 60 days notice, which is a long opt-out window and burdens the buyer.",
+     "playbook_issue": "auto_renewal",
+     "quote": "Upon the expiration of such term, this Agreement will renew automatically for successive terms of one (1) year each unless either party to this Agreement delivers written notice of termination to the other party to this Agreement at least sixty (60) days prior to the end of the original",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1866,
+    "ms": 12947
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "record_finding",
+    "args": {
+     "explanation": "The contract automatically renews for one-year terms unless the buyer gives 60 days notice, which is a long opt-out window and burdens the buyer.",
+     "playbook_issue": "auto_renewal",
+     "quote": "Upon the expiration of such term, this Agreement will renew automatically for successive terms of one (1) year each unless either party to this Agreement delivers written notice of termination to the other party to this Agreement at least sixty (60) days prior to the end of the original",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "summary": "accepted F1 (verbatim)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 0,
+    "grounding": "verbatim",
+    "accepted": true
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "minimum commitment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1766,
+    "ms": 14610
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "minimum commitment"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1848,
+    "ms": 13762
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "summary": "1 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 3
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "change of control"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2073,
+    "ms": 14712
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "change of control"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2576,
+    "ms": 20878
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability"
+    },
+    "summary": "1 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 1
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination for convenience"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2683,
+    "ms": 21094
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination for convenience"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "non-compete"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2664,
+    "ms": 18120
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "non-compete"
+    },
+    "summary": "2 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "limit",
+    "phase": "review",
+    "detail": "step_limit"
+   },
+   {
+    "kind": "ground",
+    "kept": 1,
+    "dropped": 0,
+    "detail": "1 findings have verified quotes; 0 dropped"
+   },
+   {
+    "kind": "review",
+    "detail": "human: 1 approved, 0 edited, 0 rejected"
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_redline",
+    "args": {
+     "clause": "Upon the expiration of such term, this Agreement will renew automatically for successive terms of one (1) year each unless either party to this Agreement delivers written notice of termination to the other party to this Agreement at least sixty (60) days prior to the end of the original",
+     "issue": "auto_renewal",
+     "position": "standard"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 620,
+    "ms": 585
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_redline",
+    "args": {
+     "clause": "Upon the expiration of such term, this Agreement will renew automatically for successive terms of one (1) year each unless either party to this Agreement delivers written notice of termination to the other party to this Agreement at least sixty (60) days prior to the end of the original",
+     "issue": "auto_renewal",
+     "position": "standard"
+    },
+    "summary": "redline for auto_renewal",
+    "ok": true,
+    "tokens": 396,
+    "ms": 509
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_email",
+    "args": {
+     "tone": "collaborative"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 726,
+    "ms": 406
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_email",
+    "args": {
+     "tone": "collaborative"
+    },
+    "summary": "email 'Request for Revision of Renewal Notice Period' (200 words)",
+    "ok": true,
+    "tokens": 655,
+    "ms": 828
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "finish",
+    "args": {
+     "status": "completed"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 776,
+    "ms": 8184
+   },
+   {
+    "kind": "done",
+    "status": "completed (step_limit)",
+    "steps": 15,
+    "tokens": 27267,
+    "seconds": 191.3
+   }
+  ],
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  },
+  "wall_seconds": 191.4
+ },
+ "score": {
+  "expected": [
+   "anti_assignment",
+   "auto_renewal",
+   "change_of_control",
+   "exclusivity"
+  ],
+  "found": [
+   "auto_renewal"
+  ],
+  "tp": [
+   "auto_renewal"
+  ],
+  "fp": [],
+  "fn": [
+   "anti_assignment",
+   "change_of_control",
+   "exclusivity"
+  ],
+  "evidence_matched": [
+   "auto_renewal"
+  ],
+  "record_attempts": 1,
+  "quote_checked": 1,
+  "quote_ok": 1,
+  "tool_calls": 14,
+  "invalid_calls": 0,
+  "llm_turns": 15,
+  "repaired_turns": 1,
+  "checks": {
+   "searched_before_recording": true,
+   "recorded_when_issues_exist": true,
+   "drafter_redlined_every_approved": true,
+   "drafter_wrote_email": true
+  },
+  "finalize_fallback": false,
+  "review_limit": "step_limit",
+  "status": "completed (step_limit)",
+  "steps": 15,
+  "tokens": 27267,
+  "seconds": 191.26,
+  "wall_seconds": 191.4
+ },
+ "meta": {
+  "date": "2026-12-10T12:21:51",
+  "model": "openai/gpt-oss-20b",
+  "search_mode": "bm25",
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  }
+ }
+}

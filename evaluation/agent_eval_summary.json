@@ -1,35 +1,36 @@
 {
- "n_runs": 8,
+ "n_runs": 12,
  "n_scenarios": 20,
  "dates": [
   "2026-12-08",
-  "2026-12-09"
+  "2026-12-09",
+  "2026-12-10"
  ],
  "model": "openai/gpt-oss-20b",
  "issues": {
   "all": {
-   "runs": 8,
-   "expected": 24,
-   "found": 9,
-   "tp": 9,
-   "precision": 1.0,
-   "recall": 0.375
+   "runs": 12,
+   "expected": 41,
+   "found": 11,
+   "tp": 10,
+   "precision": 0.9090909090909091,
+   "recall": 0.24390243902439024
   },
   "cuad_buyer": {
-   "runs": 4,
-   "expected": 12,
-   "found": 3,
-   "tp": 3,
+   "runs": 6,
+   "expected": 20,
+   "found": 4,
+   "tp": 4,
    "precision": 1.0,
-   "recall": 0.25
+   "recall": 0.2
   },
   "cuad_vendor": {
-   "runs": 4,
-   "expected": 12,
-   "found": 6,
+   "runs": 6,
+   "expected": 21,
+   "found": 7,
    "tp": 6,
-   "precision": 1.0,
-   "recall": 0.5
+   "precision": 0.8571428571428571,
+   "recall": 0.2857142857142857
   },
   "cards": {
    "runs": 0,
@@ -42,37 +43,37 @@
  },
  "per_issue": {
   "anti_assignment": {
-   "expected": 7,
+   "expected": 9,
    "found_correctly": 4,
    "false_positive": 0
   },
   "auto_renewal": {
-   "expected": 2,
-   "found_correctly": 0,
-   "false_positive": 0
-  },
-  "exclusivity": {
-   "expected": 2,
-   "found_correctly": 1,
-   "false_positive": 0
-  },
-  "liability_cap": {
-   "expected": 1,
-   "found_correctly": 0,
-   "false_positive": 0
-  },
-  "non_compete": {
-   "expected": 3,
-   "found_correctly": 0,
-   "false_positive": 0
-  },
-  "termination_for_convenience": {
    "expected": 4,
    "found_correctly": 1,
    "false_positive": 0
   },
+  "exclusivity": {
+   "expected": 6,
+   "found_correctly": 1,
+   "false_positive": 0
+  },
+  "liability_cap": {
+   "expected": 2,
+   "found_correctly": 0,
+   "false_positive": 0
+  },
+  "non_compete": {
+   "expected": 5,
+   "found_correctly": 0,
+   "false_positive": 0
+  },
+  "termination_for_convenience": {
+   "expected": 6,
+   "found_correctly": 1,
+   "false_positive": 0
+  },
   "ip_assignment": {
-   "expected": 1,
+   "expected": 2,
    "found_correctly": 1,
    "false_positive": 0
   },
@@ -87,64 +88,75 @@
    "false_positive": 0
   },
   "audit_rights": {
-   "expected": 1,
+   "expected": 2,
    "found_correctly": 1,
    "false_positive": 0
+  },
+  "change_of_control": {
+   "expected": 2,
+   "found_correctly": 0,
+   "false_positive": 0
+  },
+  "uncapped_liability": {
+   "expected": 0,
+   "found_correctly": 0,
+   "false_positive": 1
   }
  },
  "evidence_match": {
-  "matched": 7,
-  "of_tp": 9
+  "matched": 8,
+  "of_tp": 10
  },
  "quote_grounding": {
-  "ok": 9,
-  "checked": 9,
-  "record_attempts": 9
+  "ok": 11,
+  "checked": 12,
+  "record_attempts": 12
  },
  "ungrounded_reaching_review": 0,
  "tool_calls": {
-  "total": 96,
+  "total": 144,
   "invalid": 0
  },
  "repaired": {
-  "turns": 4,
-  "of": 105
+  "turns": 6,
+  "of": 155
  },
  "checks": {
-  "searched_before_recording": 8,
-  "recorded_when_issues_exist": 7,
-  "drafter_redlined_every_approved": 8,
-  "drafter_wrote_email": 8
+  "searched_before_recording": 12,
+  "recorded_when_issues_exist": 9,
+  "drafter_redlined_every_approved": 12,
+  "drafter_wrote_email": 12
  },
- "all_checks": 7,
+ "all_checks": 9,
  "finalize_fallback": 0,
  "statuses": {
-  "completed (token_budget)": 4,
+  "completed (token_budget)": 5,
   "completed": 1,
-  "no_findings": 1,
-  "completed (step_limit)": 2
+  "no_findings": 2,
+  "completed (step_limit)": 3,
+  "error": 1
  },
  "review_limits": {
-  "step_limit": 2,
-  "token_budget": 4,
+  "step_limit": 3,
+  "token_budget": 6,
   "time_limit": 0
  },
  "steps": {
-  "mean": 13.125,
+  "mean": 13,
   "median": 14.0
  },
  "tokens": {
-  "mean": 23706.25,
+  "mean": 23883.5,
   "median": 25806.0,
-  "total": 189650
+  "total": 286602
  },
  "seconds_in_nodes": {
-  "mean": 144.1675,
-  "median": 151.20499999999998
+  "mean": 146.61166666666665,
+  "median": 153.52499999999998
  },
  "wall_seconds": {
-  "mean": 144.3875,
-  "median": 151.5,
+  "mean": 146.8,
+  "median": 153.64999999999998,
   "max": 209.4
  },
  "runs": [
@@ -360,6 +372,119 @@
    "steps": 14,
    "tokens": 25020,
    "wall_seconds": 156.2,
+   "quote_ok": 1,
+   "quote_checked": 1
+  },
+  {
+   "id": "cuad-buyer-05",
+   "title": "BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller Agreement",
+   "side": "buyer",
+   "expected": [
+    "auto_renewal",
+    "exclusivity",
+    "liability_cap",
+    "termination_for_convenience"
+   ],
+   "found": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "auto_renewal",
+    "exclusivity",
+    "liability_cap",
+    "termination_for_convenience"
+   ],
+   "status": "error",
+   "steps": 11,
+   "tokens": 20459,
+   "wall_seconds": 107.8,
+   "quote_ok": 0,
+   "quote_checked": 0
+  },
+  {
+   "id": "cuad-vendor-05",
+   "title": "LUCIDINC_04_15_2011-EX-10.9-DISTRIBUTOR AGREEMENT",
+   "side": "vendor",
+   "expected": [
+    "change_of_control",
+    "exclusivity",
+    "non_compete",
+    "termination_for_convenience"
+   ],
+   "found": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "change_of_control",
+    "exclusivity",
+    "non_compete",
+    "termination_for_convenience"
+   ],
+   "status": "no_findings",
+   "steps": 11,
+   "tokens": 22298,
+   "wall_seconds": 156.1,
+   "quote_ok": 0,
+   "quote_checked": 0
+  },
+  {
+   "id": "cuad-vendor-06",
+   "title": "InnerscopeHearingTechnologiesInc_20181109_8-K_EX-10.6_11419704_EX-10.6_Distributor Agreement",
+   "side": "vendor",
+   "expected": [
+    "anti_assignment",
+    "audit_rights",
+    "exclusivity",
+    "ip_assignment",
+    "non_compete"
+   ],
+   "found": [
+    "uncapped_liability"
+   ],
+   "tp": [],
+   "fp": [
+    "uncapped_liability"
+   ],
+   "fn": [
+    "anti_assignment",
+    "audit_rights",
+    "exclusivity",
+    "ip_assignment",
+    "non_compete"
+   ],
+   "status": "completed (token_budget)",
+   "steps": 14,
+   "tokens": 26928,
+   "wall_seconds": 151.2,
+   "quote_ok": 1,
+   "quote_checked": 2
+  },
+  {
+   "id": "cuad-buyer-06",
+   "title": "NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_Amendment",
+   "side": "buyer",
+   "expected": [
+    "anti_assignment",
+    "auto_renewal",
+    "change_of_control",
+    "exclusivity"
+   ],
+   "found": [
+    "auto_renewal"
+   ],
+   "tp": [
+    "auto_renewal"
+   ],
+   "fp": [],
+   "fn": [
+    "anti_assignment",
+    "change_of_control",
+    "exclusivity"
+   ],
+   "status": "completed (step_limit)",
+   "steps": 15,
+   "tokens": 27267,
+   "wall_seconds": 191.4,
    "quote_ok": 1,
    "quote_checked": 1
   }
