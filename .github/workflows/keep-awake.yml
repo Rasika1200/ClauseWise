@@ -1,19 +1,21 @@
 name: Keep live demo awake
 
 # Streamlit Community Cloud puts apps to sleep after ~12 hours without visitors.
-# This opens the app in a real (headless) browser every 3 hours, clicks the
+# This opens the app in a real (headless) browser every hour, clicks the
 # "wake up" button if the app is asleep, and fails loudly if it doesn't come up,
 # so GitHub emails you before a recruiter finds it broken.
+# Hourly on purpose: GitHub often delays or skips scheduled runs, so a 3-hour
+# schedule could leave gaps longer than Streamlit's 12-hour sleep window.
 
 on:
   schedule:
-    - cron: "17 */3 * * *"   # every 3 hours, at :17
+    - cron: "23 * * * *"   # every hour, at :23
   workflow_dispatch:          # "Run workflow" button for a manual check
 
 jobs:
   wake:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/setup-python@v5
         with:
@@ -55,18 +57,29 @@ jobs:
                   print("App was asleep, waking it up...")
                   wake.click()
 
-              deadline = time.time() + 8 * 60
+              # A wake-up or a redeploy after a push can take 10+ minutes on the free tier.
+              start = time.time()
+              deadline = start + 18 * 60
+              last_reload = start
               while time.time() < deadline:
                   if app_ready(page):
-                      print("App is up.")
+                      print(f"App is up after {int(time.time() - start)}s.")
                       page.wait_for_timeout(20_000)   # stay connected briefly so the visit counts
                       browser.close()
                       sys.exit(0)
+                  if time.time() - last_reload > 5 * 60:
+                      # Streamlit's loading screen sometimes stalls; a reload picks up the started app
+                      print("Still loading, reloading the page...")
+                      page.reload(wait_until="domcontentloaded", timeout=120_000)
+                      last_reload = time.time()
+                      wake = page.get_by_role("button", name="Yes, get this app back up!")
+                      if wake.count() > 0:
+                          wake.click()
                   page.wait_for_timeout(10_000)
 
               page.screenshot(path="not-ready.png", full_page=True)
               browser.close()
-              print("App did not come up within 8 minutes.")
+              print("App did not come up within 18 minutes.")
               sys.exit(1)
           EOF
 
