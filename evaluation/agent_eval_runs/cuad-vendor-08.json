@@ -1,0 +1,565 @@
+{
+ "scenario": {
+  "id": "cuad-vendor-08",
+  "source": "cuad",
+  "title": "OPERALTD_04_30_2020-EX-4.14-SERVICE AGREEMENT",
+  "doc_type": "commercial",
+  "side": "vendor",
+  "file": null,
+  "expected": {
+   "uncapped_liability": [
+    "Subject to the foregoing as wen as Mobimagic's obligations under this Agreement, Mobimagic shall not in any manner be held or be responsible or liable for any unforeseen contingency, claims, liabilities, demands. losses, damages or expenses arising due to absence of storage or retention of any PC Financial data which shall be the sole responsibility of PC Financial .",
+    "Neither Party shall be liable to the other Party in contract, tort or otherwise, whatever the cause, for any loss of profit, business or goodwill or any indirect, incidental or consequential costs, damages or expenses of any kind, except for such loss attributable to breach of confidentiality."
+   ],
+   "anti_assignment": [
+    "This Agreement may not be assigned, delegated, or otherwise transferred, in whole or in part, by operation of law or otherwise, by a Party without the other Party's express prior written consent."
+   ],
+   "audit_rights": [
+    "Both Parties acknowledge and confirm that the Reserve Bank of India (hereafter \"RBI\") or persons authorized by it has right to access and inspect the PC Financial's documents, records of Service transactions and other necessary information related to the Services or Activity given to, stored or processed by Mobimagic within a reasonable time."
+   ]
+  }
+ },
+ "result": {
+  "run_id": "ff43ede0898a",
+  "contract": "cuad-vendor-08",
+  "doc_type": "commercial",
+  "side": "vendor",
+  "status": "completed (token_budget)",
+  "review_steps": 11,
+  "draft_steps": 3,
+  "tokens": 27940,
+  "seconds": 189.65,
+  "findings": [
+   {
+    "id": "F1",
+    "playbook_issue": "anti_assignment",
+    "label": "Restriction on assignment",
+    "clause_type": "assignment",
+    "quote": "10.5 This Agreement may not be assigned, delegated, or otherwise transferred, in whole or in part, by operation of law or otherwise, by a Party without the other Party's express prior written consent. Any attempted assignment, delegation, or transfer in violation of the foregoing will be null and void.",
+    "severity": "high",
+    "explanation": "The clause restricts the Supplier\u2019s ability to assign or transfer its rights or obligations without the Customer\u2019s consent, limiting the Supplier\u2019s flexibility to restructure or sell the business.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "flagged": [],
+  "decisions": [
+   {
+    "id": "F1",
+    "decision": "approve"
+   }
+  ],
+  "approved": [
+   {
+    "id": "F1",
+    "playbook_issue": "anti_assignment",
+    "label": "Restriction on assignment",
+    "clause_type": "assignment",
+    "quote": "10.5 This Agreement may not be assigned, delegated, or otherwise transferred, in whole or in part, by operation of law or otherwise, by a Party without the other Party's express prior written consent. Any attempted assignment, delegation, or transfer in violation of the foregoing will be null and void.",
+    "severity": "high",
+    "explanation": "The clause restricts the Supplier\u2019s ability to assign or transfer its rights or obligations without the Customer\u2019s consent, limiting the Supplier\u2019s flexibility to restructure or sell the business.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "redlines": [
+   {
+    "finding_id": "F1",
+    "playbook_issue": "anti_assignment",
+    "label": "Restriction on assignment",
+    "original": "10.5 This Agreement may not be assigned, delegated, or otherwise transferred, in whole or in part, by operation of law or otherwise, by a Party without the other Party's express prior written consent. Any attempted assignment, delegation, or transfer in violation of the foregoing will be null and void.",
+    "revised": "10.5 This Agreement may not be assigned, delegated, or otherwise transferred, in whole or in part, by operation of law or otherwise, by a Party without the other Party's express prior written consent, except that a Party may assign to an affiliate or to a successor in a merger or sale of the business without such consent. Any attempted assignment, delegation, or transfer in violation of the foregoing will be null and void.",
+    "rationale": "Allows assignment to affiliates and successors in a merger or sale without consent while preserving the need for consent for other assignments."
+   }
+  ],
+  "email": {
+   "subject": "Proposal to Amend Assignment Clause",
+   "body": "Dear [Customer Name],\n\nI hope you are well. We value our partnership and would like to discuss a small amendment to the Agreement that would enhance our mutual flexibility while preserving the integrity of our collaboration.\n\n**Clause 10.5 \u2013 Assignment**\n\n*Current wording:* \"10.5 This Agreement may not be assigned, delegated, or otherwise transferred, in whole or in part, by operation of law or otherwise, by a Party without the other Party's express prior written consent. Any attempted assignment, delegation, or transfer in violation of the foregoing will be null and vo\"\n\n*Proposed change:* \"10.5 This Agreement may not be assigned, delegated, or otherwise transferred, in whole or in part, by operation of law or otherwise, by a Party without the other Party's express prior written consent, except that a Party may assign to an affiliate or to a successor in a merger or sale of the business without such consent. Any attempted assignment, delegation, or transfer in violation of the forego\"\n\n**Why this matters**\n\nThe current restriction limits our ability to restructure or sell parts of the business, which could impede our capacity to invest in new technologies and services that benefit both parties. By allowing assignments to affiliates or successors in a merger or sale, we can maintain continuity of service and preserve the value of the Agreement for you, while still protecting your interests.\n\n**Next steps**\n\nWe propose to incorporate the revised wording into the Agreement at your earliest convenience. Please let us know if you have any concerns or would like to discuss this further.\n\nThank you for your consideration.\n\nBest regards,\n[Your name]",
+   "tone": "collaborative",
+   "finding_ids": [
+    "F1"
+   ]
+  },
+  "trace": [
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1263,
+    "ms": 7578
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "liability"
+    },
+    "summary": "1 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [
+      {
+       "clause_type": "",
+       "n": 1,
+       "red_flags": [],
+       "text": "The Supplier shall not assign or transfer any of its rights or obligations under this Agreement without the prior written consent of the Customer, which consent shall not be unreasonably withheld."
+      }
+     ],
+     "query": "assignment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1494,
+    "ms": 12780
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [
+      {
+       "clause_type": "",
+       "n": 1,
+       "red_flags": [],
+       "text": "The Supplier shall not assign or transfer any of its rights or obligations under this Agreement without the prior written consent of the Customer, which consent shall not be unreasonably withheld."
+      }
+     ],
+     "query": "assignment"
+    },
+    "summary": "2 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "change of control"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1822,
+    "ms": 11629
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "change of control"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "record_finding",
+    "args": {
+     "explanation": "The clause restricts the Supplier\u2019s ability to assign or transfer its rights or obligations without the Customer\u2019s consent, limiting the Supplier\u2019s flexibility to restructure or sell the business.",
+     "playbook_issue": "anti_assignment",
+     "quote": "10.5 This Agreement may not be assigned, delegated, or otherwise transferred, in whole or in part, by operation of law or otherwise, by a Party without the other Party's express prior written consent. Any attempted assignment, delegation, or transfer in violation of the foregoing will be null and void.",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2285,
+    "ms": 16073
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "record_finding",
+    "args": {
+     "explanation": "The clause restricts the Supplier\u2019s ability to assign or transfer its rights or obligations without the Customer\u2019s consent, limiting the Supplier\u2019s flexibility to restructure or sell the business.",
+     "playbook_issue": "anti_assignment",
+     "quote": "10.5 This Agreement may not be assigned, delegated, or otherwise transferred, in whole or in part, by operation of law or otherwise, by a Party without the other Party's express prior written consent. Any attempted assignment, delegation, or transfer in violation of the foregoing will be null and void.",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "summary": "accepted F1 (verbatim)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 0,
+    "grounding": "verbatim",
+    "accepted": true
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2097,
+    "ms": 18843
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "summary": "1 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination for convenience"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1934,
+    "ms": 14884
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination for convenience"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 2
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "change of control"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2366,
+    "ms": 10112
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "change of control"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "unlimited liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2675,
+    "ms": 19752
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "unlimited liability"
+    },
+    "summary": "2 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liquidated damages"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2686,
+    "ms": 19999
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liquidated damages"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 6
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "change of control"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2841,
+    "ms": 18722
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "change of control"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [
+      {
+       "clause_type": "",
+       "n": 1,
+       "red_flags": [],
+       "text": "NEITHER PARTIES' TOTAL CUMULATIVE LIABILITY IN C \u2026"
+      }
+     ],
+     "query": "total cumulative liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 3027,
+    "ms": 12949
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [
+      {
+       "clause_type": "",
+       "n": 1,
+       "red_flags": [],
+       "text": "NEITHER PARTIES' TOTAL CUMULATIVE LIABILITY IN C \u2026"
+      }
+     ],
+     "query": "total cumulative liability"
+    },
+    "summary": "1 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "limit",
+    "phase": "review",
+    "detail": "token_budget"
+   },
+   {
+    "kind": "ground",
+    "kept": 1,
+    "dropped": 0,
+    "detail": "1 findings have verified quotes; 0 dropped"
+   },
+   {
+    "kind": "review",
+    "detail": "human: 1 approved, 0 edited, 0 rejected"
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_redline",
+    "args": {
+     "clause": "10.5 This Agreement may not be assigned, delegated, or otherwise transferred, in whole or in part, by operation of law or otherwise, by a Party without the other Party's express prior written consent. Any attempted assignment, delegation, or transfer in violation of the foregoing will be null and void.",
+     "issue": "anti_assignment",
+     "position": "standard"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 645,
+    "ms": 4787
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_redline",
+    "args": {
+     "clause": "10.5 This Agreement may not be assigned, delegated, or otherwise transferred, in whole or in part, by operation of law or otherwise, by a Party without the other Party's express prior written consent. Any attempted assignment, delegation, or transfer in violation of the foregoing will be null and void.",
+     "issue": "anti_assignment",
+     "position": "standard"
+    },
+    "summary": "redline for anti_assignment",
+    "ok": true,
+    "tokens": 447,
+    "ms": 3586
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_email",
+    "args": {
+     "tone": "collaborative"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 770,
+    "ms": 4489
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_email",
+    "args": {
+     "tone": "collaborative"
+    },
+    "summary": "email 'Proposal to Amend Assignment Clause' (267 words)",
+    "ok": true,
+    "tokens": 774,
+    "ms": 3727
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "finish",
+    "args": {
+     "": ""
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 814,
+    "ms": 9683
+   },
+   {
+    "kind": "done",
+    "status": "completed (token_budget)",
+    "steps": 14,
+    "tokens": 27940,
+    "seconds": 189.6
+   }
+  ],
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  },
+  "wall_seconds": 189.8
+ },
+ "score": {
+  "expected": [
+   "anti_assignment",
+   "audit_rights",
+   "uncapped_liability"
+  ],
+  "found": [
+   "anti_assignment"
+  ],
+  "tp": [
+   "anti_assignment"
+  ],
+  "fp": [],
+  "fn": [
+   "audit_rights",
+   "uncapped_liability"
+  ],
+  "evidence_matched": [
+   "anti_assignment"
+  ],
+  "record_attempts": 1,
+  "quote_checked": 1,
+  "quote_ok": 1,
+  "tool_calls": 13,
+  "invalid_calls": 0,
+  "llm_turns": 14,
+  "repaired_turns": 0,
+  "checks": {
+   "searched_before_recording": true,
+   "recorded_when_issues_exist": true,
+   "drafter_redlined_every_approved": true,
+   "drafter_wrote_email": true
+  },
+  "finalize_fallback": false,
+  "review_limit": "token_budget",
+  "status": "completed (token_budget)",
+  "steps": 14,
+  "tokens": 27940,
+  "seconds": 189.65,
+  "wall_seconds": 189.8
+ },
+ "meta": {
+  "date": "2026-12-11T12:17:35",
+  "model": "openai/gpt-oss-20b",
+  "search_mode": "bm25",
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  }
+ }
+}

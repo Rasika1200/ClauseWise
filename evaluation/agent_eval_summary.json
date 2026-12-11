@@ -1,35 +1,36 @@
 {
- "n_runs": 12,
+ "n_runs": 16,
  "n_scenarios": 20,
  "dates": [
   "2026-12-08",
   "2026-12-09",
-  "2026-12-10"
+  "2026-12-10",
+  "2026-12-11"
  ],
  "model": "openai/gpt-oss-20b",
  "issues": {
   "all": {
-   "runs": 12,
-   "expected": 41,
-   "found": 11,
-   "tp": 10,
-   "precision": 0.9090909090909091,
-   "recall": 0.24390243902439024
+   "runs": 16,
+   "expected": 55,
+   "found": 16,
+   "tp": 15,
+   "precision": 0.9375,
+   "recall": 0.2727272727272727
   },
   "cuad_buyer": {
-   "runs": 6,
-   "expected": 20,
-   "found": 4,
-   "tp": 4,
+   "runs": 8,
+   "expected": 27,
+   "found": 7,
+   "tp": 7,
    "precision": 1.0,
-   "recall": 0.2
+   "recall": 0.25925925925925924
   },
   "cuad_vendor": {
-   "runs": 6,
-   "expected": 21,
-   "found": 7,
-   "tp": 6,
-   "precision": 0.8571428571428571,
+   "runs": 8,
+   "expected": 28,
+   "found": 9,
+   "tp": 8,
+   "precision": 0.8888888888888888,
    "recall": 0.2857142857142857
   },
   "cards": {
@@ -43,13 +44,13 @@
  },
  "per_issue": {
   "anti_assignment": {
-   "expected": 9,
-   "found_correctly": 4,
+   "expected": 13,
+   "found_correctly": 7,
    "false_positive": 0
   },
   "auto_renewal": {
-   "expected": 4,
-   "found_correctly": 1,
+   "expected": 5,
+   "found_correctly": 2,
    "false_positive": 0
   },
   "exclusivity": {
@@ -58,22 +59,22 @@
    "false_positive": 0
   },
   "liability_cap": {
-   "expected": 2,
-   "found_correctly": 0,
+   "expected": 4,
+   "found_correctly": 1,
    "false_positive": 0
   },
   "non_compete": {
-   "expected": 5,
+   "expected": 6,
    "found_correctly": 0,
    "false_positive": 0
   },
   "termination_for_convenience": {
-   "expected": 6,
+   "expected": 9,
    "found_correctly": 1,
    "false_positive": 0
   },
   "ip_assignment": {
-   "expected": 2,
+   "expected": 3,
    "found_correctly": 1,
    "false_positive": 0
   },
@@ -88,7 +89,7 @@
    "false_positive": 0
   },
   "audit_rights": {
-   "expected": 2,
+   "expected": 3,
    "found_correctly": 1,
    "false_positive": 0
   },
@@ -98,65 +99,65 @@
    "false_positive": 0
   },
   "uncapped_liability": {
-   "expected": 0,
+   "expected": 1,
    "found_correctly": 0,
    "false_positive": 1
   }
  },
  "evidence_match": {
-  "matched": 8,
-  "of_tp": 10
+  "matched": 13,
+  "of_tp": 15
  },
  "quote_grounding": {
-  "ok": 11,
-  "checked": 12,
-  "record_attempts": 12
+  "ok": 16,
+  "checked": 18,
+  "record_attempts": 18
  },
  "ungrounded_reaching_review": 0,
  "tool_calls": {
-  "total": 144,
+  "total": 199,
   "invalid": 0
  },
  "repaired": {
-  "turns": 6,
-  "of": 155
+  "turns": 8,
+  "of": 214
  },
  "checks": {
-  "searched_before_recording": 12,
-  "recorded_when_issues_exist": 9,
-  "drafter_redlined_every_approved": 12,
-  "drafter_wrote_email": 12
+  "searched_before_recording": 16,
+  "recorded_when_issues_exist": 13,
+  "drafter_redlined_every_approved": 16,
+  "drafter_wrote_email": 16
  },
- "all_checks": 9,
+ "all_checks": 13,
  "finalize_fallback": 0,
  "statuses": {
-  "completed (token_budget)": 5,
+  "completed (token_budget)": 7,
   "completed": 1,
   "no_findings": 2,
-  "completed (step_limit)": 3,
+  "completed (step_limit)": 5,
   "error": 1
  },
  "review_limits": {
-  "step_limit": 3,
-  "token_budget": 6,
+  "step_limit": 5,
+  "token_budget": 8,
   "time_limit": 0
  },
  "steps": {
-  "mean": 13,
+  "mean": 13.4375,
   "median": 14.0
  },
  "tokens": {
-  "mean": 23883.5,
-  "median": 25806.0,
-  "total": 286602
+  "mean": 24774.75,
+  "median": 26576.0,
+  "total": 396396
  },
  "seconds_in_nodes": {
-  "mean": 146.61166666666665,
-  "median": 153.52499999999998
+  "mean": 153.64124999999999,
+  "median": 155.99
  },
  "wall_seconds": {
-  "mean": 146.8,
-  "median": 153.64999999999998,
+  "mean": 153.8375,
+  "median": 156.14999999999998,
   "max": 209.4
  },
  "runs": [
@@ -487,6 +488,119 @@
    "wall_seconds": 191.4,
    "quote_ok": 1,
    "quote_checked": 1
+  },
+  {
+   "id": "cuad-vendor-07",
+   "title": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT",
+   "side": "vendor",
+   "expected": [
+    "anti_assignment",
+    "ip_assignment",
+    "non_compete",
+    "termination_for_convenience"
+   ],
+   "found": [
+    "anti_assignment"
+   ],
+   "tp": [
+    "anti_assignment"
+   ],
+   "fp": [],
+   "fn": [
+    "ip_assignment",
+    "non_compete",
+    "termination_for_convenience"
+   ],
+   "status": "completed (step_limit)",
+   "steps": 15,
+   "tokens": 26573,
+   "wall_seconds": 123.8,
+   "quote_ok": 1,
+   "quote_checked": 1
+  },
+  {
+   "id": "cuad-vendor-08",
+   "title": "OPERALTD_04_30_2020-EX-4.14-SERVICE AGREEMENT",
+   "side": "vendor",
+   "expected": [
+    "anti_assignment",
+    "audit_rights",
+    "uncapped_liability"
+   ],
+   "found": [
+    "anti_assignment"
+   ],
+   "tp": [
+    "anti_assignment"
+   ],
+   "fp": [],
+   "fn": [
+    "audit_rights",
+    "uncapped_liability"
+   ],
+   "status": "completed (token_budget)",
+   "steps": 14,
+   "tokens": 27940,
+   "wall_seconds": 189.8,
+   "quote_ok": 1,
+   "quote_checked": 1
+  },
+  {
+   "id": "cuad-buyer-07",
+   "title": "PAXMEDICA,INC_07_02_2020-EX-10.12-Master Service Agreement",
+   "side": "buyer",
+   "expected": [
+    "anti_assignment",
+    "liability_cap",
+    "termination_for_convenience"
+   ],
+   "found": [
+    "anti_assignment"
+   ],
+   "tp": [
+    "anti_assignment"
+   ],
+   "fp": [],
+   "fn": [
+    "liability_cap",
+    "termination_for_convenience"
+   ],
+   "status": "completed (step_limit)",
+   "steps": 15,
+   "tokens": 27270,
+   "wall_seconds": 194.1,
+   "quote_ok": 1,
+   "quote_checked": 2
+  },
+  {
+   "id": "cuad-buyer-08",
+   "title": "KUBIENT,INC_07_02_2020-EX-10.14-MASTER SERVICES AGREEMENT_Part1",
+   "side": "buyer",
+   "expected": [
+    "anti_assignment",
+    "auto_renewal",
+    "liability_cap",
+    "termination_for_convenience"
+   ],
+   "found": [
+    "auto_renewal",
+    "liability_cap"
+   ],
+   "tp": [
+    "auto_renewal",
+    "liability_cap"
+   ],
+   "fp": [],
+   "fn": [
+    "anti_assignment",
+    "termination_for_convenience"
+   ],
+   "status": "completed (token_budget)",
+   "steps": 15,
+   "tokens": 28011,
+   "wall_seconds": 192.1,
+   "quote_ok": 2,
+   "quote_checked": 2
   }
  ]
 }
