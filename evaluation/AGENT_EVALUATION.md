@@ -141,7 +141,50 @@ Runs: **20 of 20** scenarios · model `openai/gpt-oss-20b` · run dates 2026-12-
 
 ## Failure analysis
 
-Written once all 20 runs are in (the eval runs in batches across days because of Groq's free-tier quota).
+**Headline:** the agent is precise but not thorough. 24 of its 25 findings were correct (precision 0.96),
+no ungrounded quote reached human review, and 99.2% of tool calls were valid, but it found only 24 of the 72
+expected issues (recall 0.33). The misses come mostly from running out of budget before reaching every issue,
+not from wrong judgments. Numbers below come from the cached traces in `agent_eval_runs/`.
+
+**1. The review runs out of budget before it covers the playbook (main cause of low recall).**
+- 16 of 20 reviews were stopped by a limit: 11 by the 22K-token review budget, 5 by the 12-step limit.
+- Each turn resends the whole history, so prompt size grows from about 1.2K to 2.7K tokens per turn
+  (cuad-vendor-05). The budget buys roughly 11 turns, while the buyer and vendor playbooks have 9 and 11 issues.
+- The agent works through issues roughly in playbook order, so the issues listed last get the least coverage.
+  Search queries mentioning non-competes appear 3 times across all 183 searches, and non_compete was found in
+  0 of 6 contracts that have one; exclusivity was found in 1 of 6. Issues listed early do better:
+  anti_assignment 8 of 14, cash_advance_cost 3 of 3.
+- Budget is also wasted: 26 of 183 searches (14%) repeated an earlier query in the same run, and 118 (64%)
+  carried copies of earlier tool output in their arguments (the model pastes `passages` / `method` back into
+  the call). The tool ignores the extra arguments, but they stay in the history and cost tokens on every later
+  turn. The agent allows one repeat on purpose (older results are shortened in the prompt), and the repeat check
+  compares whole argument sets, so a repeated query with different echoed arguments is not caught.
+
+**2. Runs that ended with nothing (3 of 20).**
+- `cuad-buyer-03` stopped after 3 searches when the model answered without a tool call; one search came back
+  empty and it gave up (5.8K tokens, the cheapest run).
+- `cuad-vendor-05` (distributor agreement) spent all 11 turns on liability, assignment and termination searches,
+  several of them repeats, and never searched exclusivity or non-compete, the issues it actually has.
+- `cuad-buyer-05` failed (status `error`): after 10 searches, Groq rejected a turn with a 400 "Parsing failed"
+  error. The repair path handles `tool_use_failed` (9 repaired turns across the eval) but not this error type.
+
+**3. One wrong finding.** In `cuad-vendor-06` the agent flagged `uncapped_liability` for the vendor on a clause
+that *excludes* the vendor's liability for indirect damages, which protects the vendor. It marked the clause as
+restricting its own side, so the party-awareness check could not catch it: that check relies on the model's
+own reading of who the clause binds.
+
+**4. Grounding held.** 2 of 27 `record_finding` attempts were rejected because the quote was not in the
+contract (`cuad-buyer-07`, `cuad-vendor-06`), so neither reached review. 6 of the 24 correct findings quoted a
+different clause than the annotated span (for example card-01 quoted the agreement's prose rather than the
+pricing table the label points to); the quote was real, just not the labelled one.
+
+**What would most likely raise recall** (not yet tested):
+- Make sure every issue is searched: one search per issue in a fixed loop, or a coverage tracker in the prompt
+  telling the agent which issues it hasn't checked yet.
+- Keep the history short: drop raw search results after the agent has acted on them, and strip echoed arguments
+  from stored tool calls.
+- Detect repeats by query text only, and repair or resample on Groq's "Parsing failed" error as well as
+  `tool_use_failed`.
 
 ## Reproduce
 
