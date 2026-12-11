@@ -205,12 +205,15 @@ def _render_results(res: dict):
         text += " Groq's free-tier rate limit was hit; try again in a minute, or use the recorded replay."
     getattr(st, kind)(text)
 
-    m = st.columns(5)
-    m[0].metric("Review steps", res["review_steps"])
-    m[1].metric("Drafting steps", res["draft_steps"])
-    m[2].metric("Tokens", f"{res['tokens']:,}")
-    m[3].metric("Time in agent", f"{res['seconds']:.0f}s")
-    m[4].metric("Approved / found", f"{len(res['approved'])} / {len(res['findings'])}")
+    # Two rows of short labels so no label or value is cut off in a narrow main column
+    top = st.columns(3)
+    top[0].metric("Approved", f"{len(res['approved'])} / {len(res['findings'])}",
+                  help="Findings the reviewer approved, out of all grounded findings")
+    top[1].metric("Tokens", f"{res['tokens']:,}")
+    top[2].metric("Time", f"{res['seconds']:.0f}s", help="Time spent in agent steps (LLM and tool calls)")
+    bottom = st.columns(3)
+    bottom[0].metric("Review steps", res["review_steps"])
+    bottom[1].metric("Draft steps", res["draft_steps"])
 
     decided = {d["id"]: d["decision"] for d in res.get("decisions", [])}
     if res["findings"]:
