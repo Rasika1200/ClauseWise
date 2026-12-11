@@ -1,0 +1,617 @@
+{
+ "scenario": {
+  "id": "cuad-buyer-09",
+  "source": "cuad",
+  "title": "HertzGroupRealtyTrustInc_20190920_S-11A_EX-10.8_11816941_EX-10.8_Trademark License Agreement",
+  "doc_type": "commercial",
+  "side": "buyer",
+  "file": null,
+  "expected": {
+   "liability_cap": [
+    "IN NO EVENT SHALL LICENSOR OR ANY OF ITS DIRECTORS, OFFICERS, EMPLOYEES, LICENSORS, SUPPLIERS OR OTHER REPRESENTATIVES BE LIABLE FOR ANY INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES, OR DAMAGES FOR LOSS OF PROFITS, BUSINESS INTERRUPTION, LOSS OF GOODWILL, COMPUTER FAILURE OR MALFUNCTION OR OTHERWISE, ARISING FROM OR RELATING TO THIS AGREEMENT OR THE LICENSED MARK, EVEN IF LICENSOR IS EXPRESSLY ADVISED OF THE POSSIBILITY OF SUCH DAMAGES."
+   ],
+   "anti_assignment": [
+    "Licensed Users may not assign this Agreement and/or any rights and/or obligations hereunder without the prior written consent of Licensor and any such attempted assignment shall be void."
+   ],
+   "change_of_control": [
+    "This Agreement and all rights and licenses granted under this Agreement shall terminate as soon as practicable, but no longer than thirty (30) days, after: 3.2.1 Licensee is acquired by a third party; or 3.2.2 Licensor or any affiliate of Licensor ceases to manage Licensee."
+   ],
+   "termination_for_convenience": [
+    "Either Party may terminate this Agreement by giving the other Party thirty (30) days' prior written notice."
+   ]
+  }
+ },
+ "result": {
+  "run_id": "ebe3dee124f0",
+  "contract": "cuad-buyer-09",
+  "doc_type": "commercial",
+  "side": "buyer",
+  "status": "completed (token_budget)",
+  "review_steps": 11,
+  "draft_steps": 4,
+  "tokens": 27824,
+  "seconds": 130.47,
+  "findings": [
+   {
+    "id": "F1",
+    "playbook_issue": "anti_assignment",
+    "label": "Restriction on assignment",
+    "clause_type": "assignment",
+    "quote": "4.3 Non-Transferable Agreement. Licensed Users may not assign this Agreement and/or any rights and/or obligations hereunder without the prior written consent",
+    "severity": "high",
+    "explanation": "The clause prohibits the Licensee from assigning the agreement without Licensor\u2019s consent, limiting the Licensee\u2019s flexibility to transfer rights or obligations, which is unfavorable.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   },
+   {
+    "id": "F2",
+    "playbook_issue": "termination_for_convenience",
+    "label": "Termination for convenience",
+    "clause_type": "termination",
+    "quote": "3.2.1 Licensee is acquired by a third party;",
+    "severity": "high",
+    "explanation": "The Licensor can terminate the agreement immediately if the Licensee is acquired by a third party, giving the Licensor a unilateral termination right that could disrupt the Licensee\u2019s operations without compensation.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "flagged": [],
+  "decisions": [
+   {
+    "id": "F1",
+    "decision": "approve"
+   },
+   {
+    "id": "F2",
+    "decision": "approve"
+   }
+  ],
+  "approved": [
+   {
+    "id": "F1",
+    "playbook_issue": "anti_assignment",
+    "label": "Restriction on assignment",
+    "clause_type": "assignment",
+    "quote": "4.3 Non-Transferable Agreement. Licensed Users may not assign this Agreement and/or any rights and/or obligations hereunder without the prior written consent",
+    "severity": "high",
+    "explanation": "The clause prohibits the Licensee from assigning the agreement without Licensor\u2019s consent, limiting the Licensee\u2019s flexibility to transfer rights or obligations, which is unfavorable.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   },
+   {
+    "id": "F2",
+    "playbook_issue": "termination_for_convenience",
+    "label": "Termination for convenience",
+    "clause_type": "termination",
+    "quote": "3.2.1 Licensee is acquired by a third party;",
+    "severity": "high",
+    "explanation": "The Licensor can terminate the agreement immediately if the Licensee is acquired by a third party, giving the Licensor a unilateral termination right that could disrupt the Licensee\u2019s operations without compensation.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "redlines": [
+   {
+    "finding_id": "F1",
+    "playbook_issue": "anti_assignment",
+    "label": "Restriction on assignment",
+    "original": "4.3 Non-Transferable Agreement. Licensed Users may not assign this Agreement and/or any rights and/or obligations hereunder without the prior written consent",
+    "revised": "4.3 Non-Transferable Agreement. Licensed Users may not assign this Agreement and/or any rights and/or obligations hereunder without the prior written consent of Licensor, except that either party may assign to an affiliate or in connection with a merger, acquisition, or sale of the business without such consent; all other assignments require consent that shall not be unreasonably withheld.",
+    "rationale": "Allows assignment to affiliates and successors in mergers or sales without consent while preserving consent for other assignments."
+   },
+   {
+    "finding_id": "F2",
+    "playbook_issue": "termination_for_convenience",
+    "label": "Termination for convenience",
+    "original": "3.2.1 Licensee is acquired by a third party;",
+    "revised": "3.2.1 Licensee may terminate this Agreement for convenience upon at least 90 days\u2019 written notice to Licensor, and Licensor may terminate this Agreement for convenience upon at least 90 days\u2019 written notice to Licensee; in either event, Licensee shall pay Licensor for work performed and for costs reasonably incurred up to the effective date of termination.",
+    "rationale": "Added mutual termination for convenience with 90\u2011day notice and payment for work performed and committed costs."
+   }
+  ],
+  "email": {
+   "subject": "Request for Amendments to Assignment and Termination Clauses",
+   "body": "Dear [Licensor],\n\nI hope you are well. We value our partnership and would like to discuss a few clauses in the Agreement that could enhance our mutual flexibility and fairness.\n\n1. **Assignment Restriction** \u2013 The current clause states: \"4.3 Non-Transferable Agreement. Licensed Users may not assign this Agreement and/or any rights and/or obligations hereunder without the prior written consent\". This limits our ability to transfer rights or obligations, which could be necessary for strategic partnerships or restructuring. We propose the revised wording: \"4.3 Non-Transferable Agreement. Licensed Users may not assign this Agreement and/or any rights and/or obligations hereunder without the prior written consent of Licensor, except that either party may assign to an affiliate or in connection with a merger, acquisition, or sale of the business without such consent; all other assignments require consent that shall not be unreasonably withheld.\".\n\n2. **Termination for Convenience** \u2013 The current text reads: \"3.2.1 Licensee is acquired by a third party;\" giving Licensor unilateral termination power upon acquisition. This could disrupt our operations without compensation. We suggest: \"3.2.1 Licensee may terminate this Agreement for convenience upon at least 90 days\u2019 written notice to Licensor, and Licensor may terminate this Agreement for convenience upon at least 90 days\u2019 written notice to Licensee; in either event, Licensee shall pay Licensor for work performed and for costs reasonably incurred up to the effective date of termination.\".\n\nThese adjustments would provide balanced flexibility and protect both parties\u2019 interests. We are open to discussing these proposals further at your convenience.\n\nThank you for your consideration.\n\nBest regards,\n[Your name]",
+   "tone": "collaborative",
+   "finding_ids": [
+    "F1",
+    "F2"
+   ]
+  },
+  "trace": [
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": true,
+    "tokens": 1404,
+    "ms": 556
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "liability cap"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 8
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "record_finding",
+    "args": {
+     "explanation": "The clause prohibits the Licensee from assigning the agreement without Licensor\u2019s consent, limiting the Licensee\u2019s flexibility to transfer rights or obligations, which is unfavorable.",
+     "playbook_issue": "anti_assignment",
+     "quote": "4.3 Non-Transferable Agreement. Licensed Users may not assign this Agreement and/or any rights and/or obligations hereunder without the prior written consent",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1753,
+    "ms": 580
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "record_finding",
+    "args": {
+     "explanation": "The clause prohibits the Licensee from assigning the agreement without Licensor\u2019s consent, limiting the Licensee\u2019s flexibility to transfer rights or obligations, which is unfavorable.",
+     "playbook_issue": "anti_assignment",
+     "quote": "4.3 Non-Transferable Agreement. Licensed Users may not assign this Agreement and/or any rights and/or obligations hereunder without the prior written consent",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "summary": "accepted F1 (verbatim)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 0,
+    "grounding": "verbatim",
+    "accepted": true
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "minimum purchase commitment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1794,
+    "ms": 555
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "minimum purchase commitment"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "automatic renewal"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1467,
+    "ms": 462
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "automatic renewal"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 3
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination for convenience"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1536,
+    "ms": 634
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination for convenience"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "cap on liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2001,
+    "ms": 6770
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "cap on liability"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 2
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2466,
+    "ms": 17715
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination for convenience"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2510,
+    "ms": 19029
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "termination for convenience"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 9
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "record_finding",
+    "args": {
+     "explanation": "The Licensor can terminate the agreement immediately if the Licensee is acquired by a third party, giving the Licensor a unilateral termination right that could disrupt the Licensee\u2019s operations without compensation.",
+     "playbook_issue": "termination_for_convenience",
+     "quote": "3.2.1 Licensee is acquired by a third party;",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2855,
+    "ms": 8952
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "record_finding",
+    "args": {
+     "explanation": "The Licensor can terminate the agreement immediately if the Licensee is acquired by a third party, giving the Licensor a unilateral termination right that could disrupt the Licensee\u2019s operations without compensation.",
+     "playbook_issue": "termination_for_convenience",
+     "quote": "3.2.1 Licensee is acquired by a third party;",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "summary": "accepted F2 (verbatim)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 0,
+    "grounding": "verbatim",
+    "accepted": true
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2471,
+    "ms": 19920
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "liability cap"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 8
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "maximum liability"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2508,
+    "ms": 17823
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "query": "maximum liability"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 4
+   },
+   {
+    "kind": "limit",
+    "phase": "review",
+    "detail": "token_budget"
+   },
+   {
+    "kind": "ground",
+    "kept": 2,
+    "dropped": 0,
+    "detail": "2 findings have verified quotes; 0 dropped"
+   },
+   {
+    "kind": "review",
+    "detail": "human: 2 approved, 0 edited, 0 rejected"
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_redline",
+    "args": {
+     "clause": "4.3 Non-Transferable Agreement. Licensed Users may not assign this Agreement and/or any rights and/or obligations hereunder without the prior written consent",
+     "issue": "anti_assignment",
+     "position": "standard"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 662,
+    "ms": 4783
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_redline",
+    "args": {
+     "clause": "4.3 Non-Transferable Agreement. Licensed Users may not assign this Agreement and/or any rights and/or obligations hereunder without the prior written consent",
+     "issue": "anti_assignment",
+     "position": "standard"
+    },
+    "summary": "redline for anti_assignment",
+    "ok": true,
+    "tokens": 410,
+    "ms": 2557
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_redline",
+    "args": {
+     "clause": "3.2.1 Licensee is acquired by a third party;",
+     "issue": "termination_for_convenience",
+     "position": "standard"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 817,
+    "ms": 7748
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_redline",
+    "args": {
+     "clause": "3.2.1 Licensee is acquired by a third party;",
+     "issue": "termination_for_convenience",
+     "position": "standard"
+    },
+    "summary": "redline for termination_for_convenience",
+    "ok": true,
+    "tokens": 382,
+    "ms": 719
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_email",
+    "args": {
+     "tone": "collaborative"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 947,
+    "ms": 9832
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_email",
+    "args": {
+     "tone": "collaborative"
+    },
+    "summary": "email 'Request for Amendments to Assignment and Termination Clauses' (260 words)",
+    "ok": true,
+    "tokens": 903,
+    "ms": 2854
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "finish",
+    "args": {
+     "": ""
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 938,
+    "ms": 8926
+   },
+   {
+    "kind": "done",
+    "status": "completed (token_budget)",
+    "steps": 15,
+    "tokens": 27824,
+    "seconds": 130.5
+   }
+  ],
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  },
+  "wall_seconds": 130.8
+ },
+ "score": {
+  "expected": [
+   "anti_assignment",
+   "change_of_control",
+   "liability_cap",
+   "termination_for_convenience"
+  ],
+  "found": [
+   "anti_assignment",
+   "termination_for_convenience"
+  ],
+  "tp": [
+   "anti_assignment",
+   "termination_for_convenience"
+  ],
+  "fp": [],
+  "fn": [
+   "change_of_control",
+   "liability_cap"
+  ],
+  "evidence_matched": [
+   "anti_assignment"
+  ],
+  "record_attempts": 2,
+  "quote_checked": 2,
+  "quote_ok": 2,
+  "tool_calls": 14,
+  "invalid_calls": 0,
+  "llm_turns": 15,
+  "repaired_turns": 1,
+  "checks": {
+   "searched_before_recording": true,
+   "recorded_when_issues_exist": true,
+   "drafter_redlined_every_approved": true,
+   "drafter_wrote_email": true
+  },
+  "finalize_fallback": false,
+  "review_limit": "token_budget",
+  "status": "completed (token_budget)",
+  "steps": 15,
+  "tokens": 27824,
+  "seconds": 130.47,
+  "wall_seconds": 130.8
+ },
+ "meta": {
+  "date": "2026-12-11T16:34:49",
+  "model": "openai/gpt-oss-20b",
+  "search_mode": "bm25",
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  }
+ }
+}

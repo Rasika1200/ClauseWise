@@ -1,0 +1,574 @@
+{
+ "scenario": {
+  "id": "card-02",
+  "source": "cfpb",
+  "title": "BJ's Mastercard (Capital One) credit card agreement",
+  "doc_type": "credit_card",
+  "side": "cardholder",
+  "file": "data/demo_contracts/compare/Credit-Card-Agreement-for-BJs-Mastercard-Cards-in-Capital-One-N.A.-360159.pdf",
+  "expected": {
+   "cash_advance_cost": [
+    "Cash Advance Either $5 or 5% of the amount of each cash advance, whichever is greater"
+   ],
+   "late_fee": [
+    "Late Payment Up to $40"
+   ],
+   "change_of_terms": [
+    "At any time, we may add, delete or change any term of this Agreement"
+   ]
+  }
+ },
+ "result": {
+  "run_id": "4ab6dbc83dbd",
+  "contract": "card-02",
+  "doc_type": "credit_card",
+  "side": "cardholder",
+  "status": "completed",
+  "review_steps": 10,
+  "draft_steps": 4,
+  "tokens": 22231,
+  "seconds": 183.23,
+  "findings": [
+   {
+    "id": "F1",
+    "playbook_issue": "cash_advance_cost",
+    "label": "Cash advance APR and fee",
+    "clause_type": "fees",
+    "quote": "Either $5 or 5% of the amount of each cash advance, whichever is greater.",
+    "severity": "high",
+    "explanation": "The contract imposes a cash advance fee that is 5% of the amount, which meets the playbook\u2019s threshold for a red flag.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   },
+   {
+    "id": "F2",
+    "playbook_issue": "change_of_terms",
+    "label": "Unilateral change of terms",
+    "clause_type": "amendment",
+    "quote": "At any time, we may add, delete or change any term of this Agreement, unless the law prohibits us from doing so. We will give you notice of any changes as required by law.",
+    "severity": "high",
+    "explanation": "The issuer can unilaterally change any term of the agreement at any time, which burdens the cardholder by allowing arbitrary changes.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "flagged": [],
+  "decisions": [
+   {
+    "id": "F1",
+    "decision": "approve"
+   },
+   {
+    "id": "F2",
+    "decision": "approve"
+   }
+  ],
+  "approved": [
+   {
+    "id": "F1",
+    "playbook_issue": "cash_advance_cost",
+    "label": "Cash advance APR and fee",
+    "clause_type": "fees",
+    "quote": "Either $5 or 5% of the amount of each cash advance, whichever is greater.",
+    "severity": "high",
+    "explanation": "The contract imposes a cash advance fee that is 5% of the amount, which meets the playbook\u2019s threshold for a red flag.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   },
+   {
+    "id": "F2",
+    "playbook_issue": "change_of_terms",
+    "label": "Unilateral change of terms",
+    "clause_type": "amendment",
+    "quote": "At any time, we may add, delete or change any term of this Agreement, unless the law prohibits us from doing so. We will give you notice of any changes as required by law.",
+    "severity": "high",
+    "explanation": "The issuer can unilaterally change any term of the agreement at any time, which burdens the cardholder by allowing arbitrary changes.",
+    "grounding": {
+     "status": "verbatim",
+     "coverage": 1.0
+    },
+    "who_is_restricted": "our side"
+   }
+  ],
+  "redlines": [
+   {
+    "finding_id": "F1",
+    "playbook_issue": "cash_advance_cost",
+    "label": "Cash advance APR and fee",
+    "original": "Either $5 or 5% of the amount of each cash advance, whichever is greater.",
+    "revised": "Either $5 or 3% of the amount of each cash advance, whichever is greater, and the cash advance APR shall be equal to the purchase APR.",
+    "rationale": "Replaces the 5% fee with 3% and aligns the APR with the purchase APR as requested."
+   },
+   {
+    "finding_id": "F2",
+    "playbook_issue": "change_of_terms",
+    "label": "Unilateral change of terms",
+    "original": "At any time, we may add, delete or change any term of this Agreement, unless the law prohibits us from doing so. We will give you notice of any changes as required by law.",
+    "revised": "At any time, we may add, delete or change any term of this Agreement, unless the law prohibits us from doing so. We will give you notice of any changes at least 45 days in advance, and you may reject such changes and pay off the balance at the existing terms.",
+    "rationale": "Added 45\u2011day notice requirement and right to reject changes and repay at old rate."
+   }
+  ],
+  "email": {
+   "subject": "Request for Revision of Credit Card Agreement Terms",
+   "body": "Dear Bank Representative,\n\nI hope this message finds you well. I am writing to discuss a few provisions in the Agreement that I believe could be adjusted to better reflect a collaborative and fair relationship.\n\n1. **Cash advance fee and APR**\n   The Agreement states: \"Either $5 or 5% of the amount of each cash advance, whichever is greater.\" This fee is higher than the industry playbook threshold and imposes a significant cost on cardholders. I propose the following revision: \"Either $5 or 3% of the amount of each cash advance, whichever is greater, and the cash advance APR shall be equal to the purchase APR.\" This change would reduce the fee burden while aligning the APR with purchase terms.\n\n2. **Unilateral change of terms**\n   The Agreement currently reads: \"At any time, we may add, delete or change any term of this Agreement, unless the law prohibits us from doing so. We will give you notice of any changes as required by law.\" This clause allows the issuer to alter terms without sufficient notice, creating uncertainty for cardholders. I suggest the following wording: \"At any time, we may add, delete or change any term of this Agreement, unless the law prohibits us from doing so. We will give you notice of any changes at least 45 days in advance, and you may reject such changes and pay off the balance at the existing terms.\" This would provide cardholders with adequate time to respond and maintain the integrity of the Agreement.\n\nI believe these adjustments will foster a more transparent and equitable partnership. Thank you for considering these proposals. I look forward to your response.\n\nSincerely,\n[Your name]",
+   "tone": "collaborative",
+   "finding_ids": [
+    "F1",
+    "F2"
+   ]
+  },
+  "trace": [
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "penalty APR"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1047,
+    "ms": 5693
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "penalty APR"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 12
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "record_finding",
+    "args": {
+     "explanation": "The contract imposes a cash advance fee that is 5% of the amount, which meets the playbook\u2019s threshold for a red flag.",
+     "playbook_issue": "cash_advance_cost",
+     "quote": "Either $5 or 5% of the amount of each cash advance, whichever is greater.",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1635,
+    "ms": 11989
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "record_finding",
+    "args": {
+     "explanation": "The contract imposes a cash advance fee that is 5% of the amount, which meets the playbook\u2019s threshold for a red flag.",
+     "playbook_issue": "cash_advance_cost",
+     "quote": "Either $5 or 5% of the amount of each cash advance, whichever is greater.",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "summary": "accepted F1 (verbatim)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 0,
+    "grounding": "verbatim",
+    "accepted": true
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "hint": "Search for penalty APR",
+     "method": "bm25",
+     "passages": [],
+     "query": "penalty APR"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1657,
+    "ms": 12783
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "hint": "Search for penalty APR",
+     "method": "bm25",
+     "passages": [],
+     "query": "penalty APR"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 7
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "hint": "Search for arbitration",
+     "method": "bm25",
+     "passages": [],
+     "query": "arbitration"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1767,
+    "ms": 13916
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "hint": "Search for arbitration",
+     "method": "bm25",
+     "passages": [],
+     "query": "arbitration"
+    },
+    "summary": "0 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 7
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "query": "foreign transaction fee"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1820,
+    "ms": 12649
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "query": "foreign transaction fee"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 8
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "hint": "search for late fee",
+     "method": "bm25",
+     "passages": [],
+     "query": "Late Payment"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 1895,
+    "ms": 15166
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "hint": "search for late fee",
+     "method": "bm25",
+     "passages": [],
+     "query": "Late Payment"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 7
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "hint": "search for issuer may change terms",
+     "method": "bm25",
+     "passages": [],
+     "query": "change of terms"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2455,
+    "ms": 18157
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "hint": "search for issuer may change terms",
+     "method": "bm25",
+     "passages": [],
+     "query": "change of terms"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 15
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "foreign transaction fee"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2480,
+    "ms": 17770
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "search_contract",
+    "args": {
+     "method": "bm25",
+     "passages": [],
+     "query": "foreign transaction fee"
+    },
+    "summary": "3 passages (bm25)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 5
+   },
+   {
+    "kind": "plan",
+    "phase": "review",
+    "decision": "record_finding",
+    "args": {
+     "explanation": "The issuer can unilaterally change any term of the agreement at any time, which burdens the cardholder by allowing arbitrary changes.",
+     "playbook_issue": "change_of_terms",
+     "quote": "At any time, we may add, delete or change any term of this Agreement, unless the law prohibits us from doing so. We will give you notice of any changes as required by law.",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 2702,
+    "ms": 20141
+   },
+   {
+    "kind": "tool",
+    "phase": "review",
+    "name": "record_finding",
+    "args": {
+     "explanation": "The issuer can unilaterally change any term of the agreement at any time, which burdens the cardholder by allowing arbitrary changes.",
+     "playbook_issue": "change_of_terms",
+     "quote": "At any time, we may add, delete or change any term of this Agreement, unless the law prohibits us from doing so. We will give you notice of any changes as required by law.",
+     "severity": "high",
+     "who_is_restricted": "our side"
+    },
+    "summary": "accepted F2 (verbatim)",
+    "ok": true,
+    "tokens": 0,
+    "ms": 0,
+    "grounding": "verbatim",
+    "accepted": true
+   },
+   {
+    "kind": "error",
+    "phase": "review",
+    "detail": "Error code: 400 - {'error': {'message': \"Parsing failed. The model generated output that could not be parsed. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_re",
+    "ms": 18046
+   },
+   {
+    "kind": "ground",
+    "kept": 2,
+    "dropped": 0,
+    "detail": "2 findings have verified quotes; 0 dropped"
+   },
+   {
+    "kind": "review",
+    "detail": "human: 2 approved, 0 edited, 0 rejected"
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_redline",
+    "args": {
+     "clause": "Either $5 or 5% of the amount of each cash advance, whichever is greater.",
+     "issue": "cash_advance_cost",
+     "position": "standard"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 651,
+    "ms": 5618
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_redline",
+    "args": {
+     "clause": "Either $5 or 5% of the amount of each cash advance, whichever is greater.",
+     "issue": "cash_advance_cost",
+     "position": "standard"
+    },
+    "summary": "redline for cash_advance_cost",
+    "ok": true,
+    "tokens": 342,
+    "ms": 2598
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_redline",
+    "args": {
+     "clause": "At any time, we may add, delete or change any term of this Agreement, unless the law prohibits us from doing so. We will give you notice of any changes as required by law.",
+     "issue": "change_of_terms",
+     "position": "standard"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 773,
+    "ms": 5620
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_redline",
+    "args": {
+     "clause": "At any time, we may add, delete or change any term of this Agreement, unless the law prohibits us from doing so. We will give you notice of any changes as required by law.",
+     "issue": "change_of_terms",
+     "position": "standard"
+    },
+    "summary": "redline for change_of_terms",
+    "ok": true,
+    "tokens": 392,
+    "ms": 2545
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "draft_email",
+    "args": {
+     "tone": "collaborative"
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 882,
+    "ms": 7426
+   },
+   {
+    "kind": "tool",
+    "phase": "draft",
+    "name": "draft_email",
+    "args": {
+     "tone": "collaborative"
+    },
+    "summary": "email 'Request for Revision of Credit Card Agreement Terms' (276 words)",
+    "ok": true,
+    "tokens": 819,
+    "ms": 3202
+   },
+   {
+    "kind": "plan",
+    "phase": "draft",
+    "decision": "finish",
+    "args": {
+     "": ""
+    },
+    "thought": "",
+    "salvaged": false,
+    "tokens": 914,
+    "ms": 9833
+   },
+   {
+    "kind": "done",
+    "status": "completed",
+    "steps": 14,
+    "tokens": 22231,
+    "seconds": 183.2
+   }
+  ],
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  },
+  "wall_seconds": 183.5
+ },
+ "score": {
+  "expected": [
+   "cash_advance_cost",
+   "change_of_terms",
+   "late_fee"
+  ],
+  "found": [
+   "cash_advance_cost",
+   "change_of_terms"
+  ],
+  "tp": [
+   "cash_advance_cost",
+   "change_of_terms"
+  ],
+  "fp": [],
+  "fn": [
+   "late_fee"
+  ],
+  "evidence_matched": [
+   "cash_advance_cost",
+   "change_of_terms"
+  ],
+  "record_attempts": 2,
+  "quote_checked": 2,
+  "quote_ok": 2,
+  "tool_calls": 12,
+  "invalid_calls": 0,
+  "llm_turns": 13,
+  "repaired_turns": 0,
+  "checks": {
+   "searched_before_recording": true,
+   "recorded_when_issues_exist": true,
+   "drafter_redlined_every_approved": true,
+   "drafter_wrote_email": true
+  },
+  "finalize_fallback": false,
+  "review_limit": "",
+  "status": "completed",
+  "steps": 14,
+  "tokens": 22231,
+  "seconds": 183.23,
+  "wall_seconds": 183.5
+ },
+ "meta": {
+  "date": "2026-12-11T16:41:35",
+  "model": "openai/gpt-oss-20b",
+  "search_mode": "bm25",
+  "limits": {
+   "max_review_steps": 12,
+   "max_draft_steps": 6,
+   "review_token_budget": 22000,
+   "total_token_budget": 32000,
+   "time_budget_s": 240.0
+  }
+ }
+}

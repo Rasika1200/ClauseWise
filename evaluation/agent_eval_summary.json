@@ -1,5 +1,5 @@
 {
- "n_runs": 16,
+ "n_runs": 20,
  "n_scenarios": 20,
  "dates": [
   "2026-12-08",
@@ -10,20 +10,20 @@
  "model": "openai/gpt-oss-20b",
  "issues": {
   "all": {
-   "runs": 16,
-   "expected": 55,
-   "found": 16,
-   "tp": 15,
-   "precision": 0.9375,
-   "recall": 0.2727272727272727
+   "runs": 20,
+   "expected": 72,
+   "found": 25,
+   "tp": 24,
+   "precision": 0.96,
+   "recall": 0.3333333333333333
   },
   "cuad_buyer": {
-   "runs": 8,
-   "expected": 27,
-   "found": 7,
-   "tp": 7,
+   "runs": 9,
+   "expected": 31,
+   "found": 9,
+   "tp": 9,
    "precision": 1.0,
-   "recall": 0.25925925925925924
+   "recall": 0.2903225806451613
   },
   "cuad_vendor": {
    "runs": 8,
@@ -34,18 +34,18 @@
    "recall": 0.2857142857142857
   },
   "cards": {
-   "runs": 0,
-   "expected": 0,
-   "found": 0,
-   "tp": 0,
-   "precision": null,
-   "recall": null
+   "runs": 3,
+   "expected": 13,
+   "found": 7,
+   "tp": 7,
+   "precision": 1.0,
+   "recall": 0.5384615384615384
   }
  },
  "per_issue": {
   "anti_assignment": {
-   "expected": 13,
-   "found_correctly": 7,
+   "expected": 14,
+   "found_correctly": 8,
    "false_positive": 0
   },
   "auto_renewal": {
@@ -59,7 +59,7 @@
    "false_positive": 0
   },
   "liability_cap": {
-   "expected": 4,
+   "expected": 5,
    "found_correctly": 1,
    "false_positive": 0
   },
@@ -69,8 +69,8 @@
    "false_positive": 0
   },
   "termination_for_convenience": {
-   "expected": 9,
-   "found_correctly": 1,
+   "expected": 10,
+   "found_correctly": 2,
    "false_positive": 0
   },
   "ip_assignment": {
@@ -94,7 +94,7 @@
    "false_positive": 0
   },
   "change_of_control": {
-   "expected": 2,
+   "expected": 3,
    "found_correctly": 0,
    "false_positive": 0
   },
@@ -102,63 +102,98 @@
    "expected": 1,
    "found_correctly": 0,
    "false_positive": 1
+  },
+  "arbitration": {
+   "expected": 1,
+   "found_correctly": 1,
+   "false_positive": 0
+  },
+  "balance_transfer_fee": {
+   "expected": 1,
+   "found_correctly": 0,
+   "false_positive": 0
+  },
+  "cash_advance_cost": {
+   "expected": 3,
+   "found_correctly": 3,
+   "false_positive": 0
+  },
+  "change_of_terms": {
+   "expected": 3,
+   "found_correctly": 1,
+   "false_positive": 0
+  },
+  "foreign_transaction_fee": {
+   "expected": 1,
+   "found_correctly": 1,
+   "false_positive": 0
+  },
+  "late_fee": {
+   "expected": 3,
+   "found_correctly": 0,
+   "false_positive": 0
+  },
+  "penalty_apr": {
+   "expected": 1,
+   "found_correctly": 1,
+   "false_positive": 0
   }
  },
  "evidence_match": {
-  "matched": 13,
-  "of_tp": 15
+  "matched": 18,
+  "of_tp": 24
  },
  "quote_grounding": {
-  "ok": 16,
-  "checked": 18,
-  "record_attempts": 18
+  "ok": 25,
+  "checked": 27,
+  "record_attempts": 27
  },
  "ungrounded_reaching_review": 0,
  "tool_calls": {
-  "total": 199,
-  "invalid": 0
+  "total": 254,
+  "invalid": 2
  },
  "repaired": {
-  "turns": 8,
-  "of": 214
+  "turns": 9,
+  "of": 273
  },
  "checks": {
-  "searched_before_recording": 16,
-  "recorded_when_issues_exist": 13,
-  "drafter_redlined_every_approved": 16,
-  "drafter_wrote_email": 16
+  "searched_before_recording": 20,
+  "recorded_when_issues_exist": 17,
+  "drafter_redlined_every_approved": 20,
+  "drafter_wrote_email": 20
  },
- "all_checks": 13,
+ "all_checks": 17,
  "finalize_fallback": 0,
  "statuses": {
-  "completed (token_budget)": 7,
-  "completed": 1,
+  "completed (token_budget)": 10,
+  "completed": 2,
   "no_findings": 2,
   "completed (step_limit)": 5,
   "error": 1
  },
  "review_limits": {
   "step_limit": 5,
-  "token_budget": 8,
+  "token_budget": 11,
   "time_limit": 0
  },
  "steps": {
-  "mean": 13.4375,
+  "mean": 13.75,
   "median": 14.0
  },
  "tokens": {
-  "mean": 24774.75,
+  "mean": 25209.95,
   "median": 26576.0,
-  "total": 396396
+  "total": 504199
  },
  "seconds_in_nodes": {
-  "mean": 153.64124999999999,
+  "mean": 157.3635,
   "median": 155.99
  },
  "wall_seconds": {
-  "mean": 153.8375,
+  "mean": 157.585,
   "median": 156.14999999999998,
-  "max": 209.4
+  "max": 221.6
  },
  "runs": [
   {
@@ -601,6 +636,129 @@
    "wall_seconds": 192.1,
    "quote_ok": 2,
    "quote_checked": 2
+  },
+  {
+   "id": "cuad-buyer-09",
+   "title": "HertzGroupRealtyTrustInc_20190920_S-11A_EX-10.8_11816941_EX-10.8_Trademark License Agreement",
+   "side": "buyer",
+   "expected": [
+    "anti_assignment",
+    "change_of_control",
+    "liability_cap",
+    "termination_for_convenience"
+   ],
+   "found": [
+    "anti_assignment",
+    "termination_for_convenience"
+   ],
+   "tp": [
+    "anti_assignment",
+    "termination_for_convenience"
+   ],
+   "fp": [],
+   "fn": [
+    "change_of_control",
+    "liability_cap"
+   ],
+   "status": "completed (token_budget)",
+   "steps": 15,
+   "tokens": 27824,
+   "wall_seconds": 130.8,
+   "quote_ok": 2,
+   "quote_checked": 2
+  },
+  {
+   "id": "card-01",
+   "title": "Disney Visa (Chase) cardmember agreement",
+   "side": "cardholder",
+   "expected": [
+    "arbitration",
+    "balance_transfer_fee",
+    "cash_advance_cost",
+    "change_of_terms",
+    "foreign_transaction_fee",
+    "late_fee",
+    "penalty_apr"
+   ],
+   "found": [
+    "arbitration",
+    "cash_advance_cost",
+    "foreign_transaction_fee",
+    "penalty_apr"
+   ],
+   "tp": [
+    "arbitration",
+    "cash_advance_cost",
+    "foreign_transaction_fee",
+    "penalty_apr"
+   ],
+   "fp": [],
+   "fn": [
+    "balance_transfer_fee",
+    "change_of_terms",
+    "late_fee"
+   ],
+   "status": "completed (token_budget)",
+   "steps": 17,
+   "tokens": 32637,
+   "wall_seconds": 221.6,
+   "quote_ok": 4,
+   "quote_checked": 4
+  },
+  {
+   "id": "card-02",
+   "title": "BJ's Mastercard (Capital One) credit card agreement",
+   "side": "cardholder",
+   "expected": [
+    "cash_advance_cost",
+    "change_of_terms",
+    "late_fee"
+   ],
+   "found": [
+    "cash_advance_cost",
+    "change_of_terms"
+   ],
+   "tp": [
+    "cash_advance_cost",
+    "change_of_terms"
+   ],
+   "fp": [],
+   "fn": [
+    "late_fee"
+   ],
+   "status": "completed",
+   "steps": 14,
+   "tokens": 22231,
+   "wall_seconds": 183.5,
+   "quote_ok": 2,
+   "quote_checked": 2
+  },
+  {
+   "id": "card-03",
+   "title": "Bass Pro Shops CLUB card (Capital One) credit card agreement",
+   "side": "cardholder",
+   "expected": [
+    "cash_advance_cost",
+    "change_of_terms",
+    "late_fee"
+   ],
+   "found": [
+    "cash_advance_cost"
+   ],
+   "tp": [
+    "cash_advance_cost"
+   ],
+   "fp": [],
+   "fn": [
+    "change_of_terms",
+    "late_fee"
+   ],
+   "status": "completed (token_budget)",
+   "steps": 14,
+   "tokens": 25111,
+   "wall_seconds": 154.4,
+   "quote_ok": 1,
+   "quote_checked": 1
   }
  ]
 }
